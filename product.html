@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff8f6">
+    <title>Shop all products | RedStore India</title>
+    <script>
+        tailwind = {config:{theme:{extend:{colors:{brand:"#FF5A2B",ink:"#1E293B",peach:"#FFF8F6"},fontFamily:{sans:["Plus Jakarta Sans","sans-serif"]}}}}};
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=redstore-store-3">
+    <link rel="stylesheet" href="store.css?v=redstore-backend-1">
+</head>
+<body class="store-page">
+    <header class="site-header store-header">
+        <div class="home-container site-header-inner">
+            <a class="home-brand" href="index.html" aria-label="RedStore India home">
+                <span class="home-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg></span>
+                <span class="home-brand-copy"><span class="home-brand-name"><span>RED</span>STORE</span><span class="home-brand-tagline" id="CategoryTagline">SPORTS &amp; WATCHES</span></span>
+            </a>
+            <nav class="site-nav" id="SiteNav" aria-label="Main navigation">
+                <a href="index.html">Home</a><a class="active" href="product.html" aria-current="page">Products</a>
+                <a href="product.html?storeCategory=sports&amp;category=Watches">Categories</a><a href="index.html#brand-story">About</a><a href="index.html#footer">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a class="cart-action" href="cart.html" aria-label="Shopping cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 9H6"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg><span class="cart-count">0</span></a>
+                <button class="account-action" type="button" data-open-account aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg><span>Account</span></button>
+                <button class="mobile-menu-toggle" id="MenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="SiteNav"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="store-search-wrap">
+        <div class="store-container">
+            <div class="category-combo store-category-combo" role="group" aria-label="Shop categories">
+                <button type="button" class="category-combo-button is-active" data-store-category="sports" aria-pressed="true"><span>⚽</span>Sports &amp; Watches</button>
+                <button type="button" class="category-combo-button" data-store-category="grocery" aria-pressed="false"><span>🥑</span>Grocery &amp; Fresh</button>
+                <button type="button" class="category-combo-button" data-store-category="tech" aria-pressed="false"><span>💻</span>Computers &amp; Tech</button>
+                <button type="button" class="category-combo-button" data-store-category="books" aria-pressed="false"><span>📚</span>Books &amp; Study</button>
+                <button type="button" class="category-combo-button" data-store-category="home" aria-pressed="false"><span>🏡</span>Home &amp; Living</button>
+                <button type="button" class="category-combo-button" data-store-category="all" aria-pressed="false"><span>🛍️</span>All Categories</button>
+            </div>
+            <form class="store-search-form" data-catalog-search role="search">
+                <label class="sr-only" for="CatalogCategory">Choose a category</label>
+                <select id="CatalogCategory" name="category">
+                    <option value="all">All product types</option><option value="Watches">Watches</option><option value="Shoes">Shoes</option><option value="Clothing">Clothing</option><option value="Jackets">Jackets</option><option value="Groceries">Groceries</option><option value="Computers">Computers</option><option value="Accessories">Accessories</option><option value="Audio">Audio</option><option value="Smartphones">Smartphones</option><option value="Books">Books</option><option value="Study Essentials">Study Essentials</option><option value="Home &amp; Living">Home &amp; Living</option><option value="Furniture">Furniture</option><option value="Appliances">Appliances</option>
+                </select>
+                <label class="sr-only" for="CatalogQuery">Search RedStore products</label>
+                <input id="CatalogQuery" name="q" type="search" placeholder="Search products, e.g. watch for men under 1000" autocomplete="off">
+                <button class="store-button" type="submit">Search</button>
+            </form>
+            <div class="quick-searches" id="CategorySearchChips" data-category-chips aria-label="Quick product searches">
+                <span class="quick-searches-label">Popular:</span>
+                <button class="quick-search-chip" type="button" data-search-chip="watch for men under 1000">watch for men under 1000</button>
+                <button class="quick-search-chip" type="button" data-search-chip="watch for women">watch for women</button>
+                <button class="quick-search-chip" type="button" data-search-chip="female watch">female watch</button>
+                <button class="quick-search-chip" type="button" data-search-chip="premium watch under 100000">premium watch under 100000</button>
+                <button class="quick-search-chip" type="button" data-search-chip="budget watch">budget watch</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="store-main">
+        <section class="store-container" aria-labelledby="CatalogTitle">
+            <div class="catalog-intro">
+                <div>
+                    <span class="store-eyebrow" id="CatalogEyebrow">REDSTORE INDIA · SPORTS &amp; WATCHES</span>
+                    <h1 class="store-page-title" id="CatalogTitle">Find your next favorite</h1>
+                    <p class="store-lead" id="CatalogLead">Shop performance-ready watches, footwear, apparel, and training layers. Every price is shown in Indian rupees.</p>
+                </div>
+                <div class="catalog-intro-actions">
+                    <button class="store-button store-button-secondary" type="button" data-open-intake hidden>＋ Developer intake</button>
+                </div>
+            </div>
+            <div class="catalog-controls">
+                <p class="catalog-status" id="CatalogStatus" aria-live="polite">Loading products…</p>
+                <label class="sr-only" for="SortProducts">Sort products</label>
+                <select class="sort-select" id="SortProducts">
+                    <option value="featured">Featured first</option><option value="price-low">Price: low to high</option>
+                    <option value="price-high">Price: high to low</option><option value="rating">Top rated</option><option value="discount">Biggest discount</option>
+                </select>
+            </div>
+            <div class="store-product-grid" id="ProductGrid" aria-live="polite"></div>
+            <button class="store-button store-load-more" id="LoadMoreProducts" type="button" hidden>Load more products</button>
+            <div class="store-sentinel" id="ProductSentinel" aria-hidden="true"></div>
+        </section>
+    </main>
+
+    <footer class="store-footer">
+        <div class="store-container store-footer-inner">
+            <a class="home-brand" href="index.html"><span class="home-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg></span><span class="home-brand-copy"><span class="home-brand-name"><span>RED</span>STORE</span><span class="home-brand-tagline">ATHLETE'S CHOICE</span></span></a>
+            <p>Products, prices, and stock are served from RedStore's MongoDB-backed catalog.</p>
+            <p><a href="cart.html">View cart</a> · <a href="account.html">Account</a></p>
+        </div>
+    </footer>
+
+    <dialog class="store-dialog" id="ProductDialog" aria-label="Product details">
+        <div class="store-dialog-shell"><button class="store-dialog-close" type="button" data-close-dialog aria-label="Close product details">×</button><div id="ProductDialogContent"></div></div>
+    </dialog>
+    <dialog class="store-dialog add-product-dialog" id="AddProductDialog" aria-label="Add a product">
+        <div class="store-dialog-shell">
+            <button class="store-dialog-close" type="button" data-close-dialog aria-label="Close add product form">×</button>
+            <form class="add-product-form" id="VendorIntakeForm" enctype="multipart/form-data">
+                <h2>Developer product intake</h2><p class="form-intro">The analyzer classifies the submission and stores it in the RedStore database.</p>
+                <label>Product name<input name="name" maxlength="120" required></label>
+                <label>Product type<input name="productType" maxlength="60" placeholder="Watches, Groceries, Computers…" required></label>
+                <label>Region / origin<input name="region" maxlength="80" placeholder="India" required></label>
+                <label>Price range<input name="priceRange" maxlength="80" placeholder="Budget / Under ₹5,000" required></label>
+                <label>Live price (₹)<input name="price" type="number" min="1" step="1" required></label>
+                <label>M.R.P. (₹)<input name="mrp" type="number" min="1" step="1" required></label>
+                <label>Stock quantity<input name="stockCount" type="number" min="0" step="1" value="0" required></label>
+                <label>Front photo<input name="front" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
+                <label>Side photo<input name="side" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
+                <label>Back photo<input name="back" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
+                <label class="form-wide">Optional product video<input name="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+                <label class="form-wide">Raw vendor details<textarea name="rawDetails" rows="4" maxlength="4000" required></textarea></label>
+                <button class="store-button" type="submit">Analyze &amp; save product</button>
+            </form>
+        </div>
+    </dialog>
+    <dialog class="account-dialog" id="AccountDialog" aria-label="Sign in or create a RedStore account">
+        <div class="account-dialog-shell">
+            <button class="account-dialog-close" type="button" data-close-dialog aria-label="Close account dialog">×</button>
+            <iframe src="account.html?embedded=1" title="RedStore account login and registration"></iframe>
+        </div>
+    </dialog>
+    <div class="store-toast" id="StoreToast" role="status" aria-live="polite"></div>
+    <script src="store.js?v=redstore-backend-1" defer></script>
+</body>
+</html>

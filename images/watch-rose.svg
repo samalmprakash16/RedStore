@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" fill="none">
+  <defs>
+    <linearGradient id="strap" x1="210" y1="18" x2="270" y2="382" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6D6CD"/>
+      <stop offset="1" stop-color="#D8917D"/>
+    </linearGradient>
+    <linearGradient id="case" x1="174" y1="124" x2="306" y2="272" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBE8E1"/>
+      <stop offset="1" stop-color="#D98D79"/>
+    </linearGradient>
+    <filter id="shadow" x="125" y="65" width="230" height="270" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <ellipse cx="240" cy="320" rx="88" ry="17" fill="#7C2D12" opacity=".12" filter="url(#shadow)"/>
+  <path d="M207 18h66l-10 115h-46L207 18Zm0 249h66l10 115h-86l10-115Z" fill="url(#strap)"/>
+  <path d="M219 39h42M217 65h46M215 91h50M219 315h42M217 341h46M215 367h50" stroke="#FFF8F6" stroke-linecap="round" stroke-opacity=".72" stroke-width="4"/>
+  <circle cx="240" cy="200" r="87" fill="#9A3412" opacity=".14"/>
+  <circle cx="240" cy="196" r="82" fill="url(#case)" stroke="#B96F5D" stroke-width="5"/>
+  <circle cx="240" cy="196" r="68" fill="#FFF8F6" stroke="#F2C6B9" stroke-width="2"/>
+  <circle cx="240" cy="196" r="4" fill="#FF5A2B"/>
+  <path d="M240 196v-38M240 196l28 22" stroke="#7C2D12" stroke-linecap="round" stroke-width="4"/>
+  <path d="M240 142v8m0 92v8m54-54h-8m-92 0h-8m46-46v5m32 9-4 4m-60 60-4 4m76 0-4-4m-60-60-4-4" stroke="#B96F5D" stroke-linecap="round" stroke-width="3"/>
+  <path d="M321 178h9v37h-9" fill="#D8917D"/>
+  <path d="M240 174v-15m0 74v-15m22-22h-15m-44 0h15" stroke="#FF5A2B" stroke-linecap="round" stroke-width="2"/>
+</svg>

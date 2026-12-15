@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff8f6">
+    <title>Your cart | RedStore India</title>
+    <script>
+        tailwind = {config:{theme:{extend:{colors:{brand:"#FF5A2B",ink:"#1E293B",peach:"#FFF8F6"},fontFamily:{sans:["Plus Jakarta Sans","sans-serif"]}}}}};
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=redstore-store-3">
+    <link rel="stylesheet" href="store.css?v=redstore-backend-1">
+</head>
+<body class="store-page">
+    <header class="site-header store-header">
+        <div class="home-container site-header-inner">
+            <a class="home-brand" href="index.html" aria-label="RedStore India home">
+                <span class="home-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg></span>
+                <span class="home-brand-copy"><span class="home-brand-name"><span>RED</span>STORE</span><span class="home-brand-tagline" id="CategoryTagline">SPORTS &amp; WATCHES</span></span>
+            </a>
+            <nav class="site-nav" id="SiteNav" aria-label="Main navigation">
+                <a href="index.html">Home</a><a href="product.html">Products</a><a href="product.html?storeCategory=sports&amp;category=Watches">Categories</a>
+                <a href="index.html#brand-story">About</a><a href="index.html#footer">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a class="cart-action" href="cart.html" aria-label="Shopping cart, 0 items" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 9H6"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg><span class="cart-count">0</span></a>
+                <button class="account-action" type="button" data-open-account aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg><span>Account</span></button>
+                <button class="mobile-menu-toggle" id="MenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="SiteNav"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="store-main store-container">
+        <section class="catalog-intro">
+            <div><span class="store-eyebrow">YOUR REDSTORE BAG</span><h1 class="store-page-title">Shopping cart</h1><p class="store-lead">Your cart is kept in this browser tab while you shop.</p></div>
+            <a class="store-button store-button-secondary" href="product.html">Continue shopping</a>
+        </section>
+        <div class="cart-layout">
+            <section class="cart-panel" aria-label="Cart items">
+                <div class="cart-panel-heading"><h2>Items in your cart</h2><span id="CartItemCount">0 items</span></div>
+                <div id="CartItems"></div>
+            </section>
+            <aside class="order-summary" aria-label="Order summary">
+                <h2>Order summary</h2>
+                <div class="summary-row"><span>Subtotal</span><strong id="CartSubtotal">₹0</strong></div>
+                <div class="summary-row"><span>Delivery</span><strong id="CartShipping">FREE</strong></div>
+                <div class="summary-row summary-total"><span>Total</span><strong id="CartTotal">₹0</strong></div>
+                <p class="summary-note">Prices include all applicable taxes. Free delivery on orders of ₹999 or more. This demo does not collect payment details.</p>
+                <button class="store-button" type="button" data-checkout>Continue to checkout</button>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="store-footer">
+        <div class="store-container store-footer-inner">
+            <a class="home-brand" href="index.html"><span class="home-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg></span><span class="home-brand-copy"><span class="home-brand-name"><span>RED</span>STORE</span><span class="home-brand-tagline">ATHLETE'S CHOICE</span></span></a>
+            <p>RedStore India · No order or payment is submitted.</p>
+            <p><a href="product.html">Shop products</a> · <a href="account.html">Account</a></p>
+        </div>
+    </footer>
+    <dialog class="account-dialog" id="AccountDialog" aria-label="Sign in or create a RedStore account">
+        <div class="account-dialog-shell">
+            <button class="account-dialog-close" type="button" data-close-dialog aria-label="Close account dialog">×</button>
+            <iframe src="account.html?embedded=1" title="RedStore account login and registration"></iframe>
+        </div>
+    </dialog>
+    <div class="store-toast" id="StoreToast" role="status" aria-live="polite"></div>
+    <script src="store.js?v=redstore-backend-1" defer></script>
+</body>
+</html>

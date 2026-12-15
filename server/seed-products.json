@@ -1,0 +1,1515 @@
+[
+  {
+    "name": "Men's Classic Steel Watch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "men",
+    "tier": "budget",
+    "price": 899,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1599,
+    "stockCount": 5,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 284,
+    "media": {
+      "frontUrl": "/images/watch-classic.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Men's Classic Steel Watch",
+      "Watches"
+    ],
+    "description": "A clean, everyday steel-finish watch made for dependable daily wear. The lightweight profile pairs easily with training gear and casual outfits, while the clear dial keeps time easy to read.",
+    "featured": true
+  },
+  {
+    "name": "Women's Rose Dial Watch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "women",
+    "tier": "budget",
+    "price": 1299,
+    "priceRange": "Under ₹1,500",
+    "mrp": 2499,
+    "stockCount": 12,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 196,
+    "media": {
+      "frontUrl": "/images/watch-rose.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Women's Rose Dial Watch",
+      "Watches"
+    ],
+    "description": "A polished rose-tone watch with a comfortable strap and a refined, easy-to-style face. A versatile choice for everyday wear, work, and weekend plans.",
+    "featured": true
+  },
+  {
+    "name": "Smart Training Watch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 54999,
+    "priceRange": "Above ₹15,000",
+    "mrp": 74999,
+    "stockCount": 19,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 412,
+    "media": {
+      "frontUrl": "/images/watch.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Smart Training Watch",
+      "Watches"
+    ],
+    "description": "A premium training companion with a bright display, activity tracking, and a comfortable all-day fit. Built to make workouts and daily routines easier to follow.",
+    "featured": true
+  },
+  {
+    "name": "Ladies Everyday Analog Watch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "women",
+    "tier": "budget",
+    "price": 799,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1299,
+    "stockCount": 26,
+    "inStock": true,
+    "rating": 4.4,
+    "reviews": 163,
+    "media": {
+      "frontUrl": "/images/watch-rose.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Ladies Everyday Analog Watch",
+      "Watches"
+    ],
+    "description": "A lightweight analog watch with a simple dial and a soft, comfortable strap. Its understated design makes it an easy everyday accessory.",
+    "featured": true
+  },
+  {
+    "name": "Performance Running Shoes",
+    "region": "India",
+    "category": "Shoes",
+    "storeCategory": "sports",
+    "subLabel": "Shoes",
+    "gender": "men",
+    "tier": "premium",
+    "price": 2499,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 3999,
+    "stockCount": 8,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 128,
+    "media": {
+      "frontUrl": "/images/shoes2.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Performance Running Shoes",
+      "Shoes"
+    ],
+    "description": "Responsive cushioning and a breathable upper support comfortable movement through runs, gym sessions, and active days. A grippy outsole helps keep your stride confident.",
+    "featured": true
+  },
+  {
+    "name": "Daily Training Sneakers",
+    "region": "India",
+    "category": "Shoes",
+    "storeCategory": "sports",
+    "subLabel": "Shoes",
+    "gender": "women",
+    "tier": "budget",
+    "price": 1799,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 2999,
+    "stockCount": 15,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 96,
+    "media": {
+      "frontUrl": "/images/shoes11.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Daily Training Sneakers",
+      "Shoes"
+    ],
+    "description": "Versatile everyday trainers with a flexible feel and a cushioned sole. Made for warm-ups, walks, and daily movement.",
+    "featured": true
+  },
+  {
+    "name": "Red Printed Training T-Shirt",
+    "region": "India",
+    "category": "Clothing",
+    "storeCategory": "sports",
+    "subLabel": "Clothing",
+    "gender": "men",
+    "tier": "budget",
+    "price": 799,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1299,
+    "stockCount": 22,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 84,
+    "media": {
+      "frontUrl": "/images/shirt1.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Red Printed Training T-Shirt",
+      "Clothing"
+    ],
+    "description": "A soft, breathable training tee with a bold RedStore print. The easy athletic fit works for workouts, warm-ups, and everyday wear.",
+    "featured": true
+  },
+  {
+    "name": "Women's Active Performance Tee",
+    "region": "India",
+    "category": "Clothing",
+    "storeCategory": "sports",
+    "subLabel": "Clothing",
+    "gender": "women",
+    "tier": "budget",
+    "price": 699,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1199,
+    "stockCount": 29,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 73,
+    "media": {
+      "frontUrl": "/images/shirt2.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Women's Active Performance Tee",
+      "Clothing"
+    ],
+    "description": "A lightweight active tee designed for comfortable movement. The breathable fabric and versatile cut make it a reliable workout staple.",
+    "featured": true
+  },
+  {
+    "name": "Everyday Training Jacket",
+    "region": "India",
+    "category": "Jackets",
+    "storeCategory": "sports",
+    "subLabel": "Jackets",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 3299,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 4999,
+    "stockCount": 11,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 72,
+    "media": {
+      "frontUrl": "/images/jack3.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Everyday Training Jacket",
+      "Jackets"
+    ],
+    "description": "A lightweight outer layer for cool mornings and post-training commutes. The practical zip-front design adds coverage without feeling bulky.",
+    "featured": false
+  },
+  {
+    "name": "Budget Sports Watch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "men",
+    "tier": "budget",
+    "price": 599,
+    "priceRange": "Under ₹1,500",
+    "mrp": 999,
+    "stockCount": 18,
+    "inStock": true,
+    "rating": 4.3,
+    "reviews": 147,
+    "media": {
+      "frontUrl": "/images/watch.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Budget Sports Watch",
+      "Watches"
+    ],
+    "description": "A straightforward sports-inspired watch at an everyday price. Its easy-read face and comfortable fit make it a useful daily essential.",
+    "featured": false
+  },
+  {
+    "name": "Premium Ladies Dial Watch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "women",
+    "tier": "premium",
+    "price": 8999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 12999,
+    "stockCount": 25,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 218,
+    "media": {
+      "frontUrl": "/images/watch-rose.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Premium Ladies Dial Watch",
+      "Watches"
+    ],
+    "description": "A refined premium watch with a graceful dial and a comfortable finish. Designed to move from weekday wear to special occasions with ease.",
+    "featured": false
+  },
+  {
+    "name": "Men's Lightweight Windbreaker",
+    "region": "India",
+    "category": "Jackets",
+    "storeCategory": "sports",
+    "subLabel": "Jackets",
+    "gender": "men",
+    "tier": "premium",
+    "price": 2799,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 4299,
+    "stockCount": 7,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 88,
+    "media": {
+      "frontUrl": "/images/jack3.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Men's Lightweight Windbreaker",
+      "Jackets"
+    ],
+    "description": "A light wind-resistant layer for outdoor warm-ups and changing weather. Easy to layer and simple to pack for your next session.",
+    "featured": false
+  },
+  {
+    "name": "Women's Pace Running Shoes",
+    "region": "India",
+    "category": "Shoes",
+    "storeCategory": "sports",
+    "subLabel": "Shoes",
+    "gender": "women",
+    "tier": "premium",
+    "price": 2999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 4599,
+    "stockCount": 14,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 137,
+    "media": {
+      "frontUrl": "/images/shoes2.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Women's Pace Running Shoes",
+      "Shoes"
+    ],
+    "description": "Supportive running shoes with a cushioned ride and a breathable upper. Designed for comfortable daily miles and active weekends.",
+    "featured": false
+  },
+  {
+    "name": "Unisex Essential Gym Tee",
+    "region": "India",
+    "category": "Clothing",
+    "storeCategory": "sports",
+    "subLabel": "Clothing",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 549,
+    "priceRange": "Under ₹1,500",
+    "mrp": 899,
+    "stockCount": 21,
+    "inStock": true,
+    "rating": 4.4,
+    "reviews": 102,
+    "media": {
+      "frontUrl": "/images/shirt4.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Unisex Essential Gym Tee",
+      "Clothing"
+    ],
+    "description": "An easy-care gym essential with a comfortable, relaxed fit. Wear it for training, travel, or everyday errands.",
+    "featured": false
+  },
+  {
+    "name": "Luxury Pro Smartwatch",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 99999,
+    "priceRange": "Above ₹15,000",
+    "mrp": 124999,
+    "stockCount": 28,
+    "inStock": true,
+    "rating": 4.9,
+    "reviews": 356,
+    "media": {
+      "frontUrl": "/images/watch.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Luxury Pro Smartwatch",
+      "Watches"
+    ],
+    "description": "A premium smartwatch for athletes who want rich activity insights in a polished everyday design. A bright display and versatile tracking tools keep your goals close.",
+    "featured": false
+  },
+  {
+    "name": "Women's Active Training Jacket",
+    "region": "India",
+    "category": "Jackets",
+    "storeCategory": "sports",
+    "subLabel": "Jackets",
+    "gender": "women",
+    "tier": "premium",
+    "price": 2199,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 3499,
+    "stockCount": 10,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 91,
+    "media": {
+      "frontUrl": "/images/jack3.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Women's Active Training Jacket",
+      "Jackets"
+    ],
+    "description": "A comfortable training layer with a clean silhouette and easy movement. Wear it on the way to the gym or during outdoor warm-ups.",
+    "featured": false
+  },
+  {
+    "name": "Affordable Daily Running Shoes",
+    "region": "India",
+    "category": "Shoes",
+    "storeCategory": "sports",
+    "subLabel": "Shoes",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 1499,
+    "priceRange": "Under ₹1,500",
+    "mrp": 2499,
+    "stockCount": 17,
+    "inStock": true,
+    "rating": 4.4,
+    "reviews": 184,
+    "media": {
+      "frontUrl": "/images/shoes11.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Affordable Daily Running Shoes",
+      "Shoes"
+    ],
+    "description": "A budget-friendly pair for daily walks and first runs. The flexible sole and cushioned footbed keep everyday movement comfortable.",
+    "featured": false
+  },
+  {
+    "name": "Premium Dri-Fit Training Shirt",
+    "region": "India",
+    "category": "Clothing",
+    "storeCategory": "sports",
+    "subLabel": "Clothing",
+    "gender": "men",
+    "tier": "premium",
+    "price": 1599,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 2499,
+    "stockCount": 24,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 113,
+    "media": {
+      "frontUrl": "/images/shirt2.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Premium Dri-Fit Training Shirt",
+      "Clothing"
+    ],
+    "description": "A performance-focused training shirt with a light, breathable feel. Designed to stay comfortable through focused sessions and active days.",
+    "featured": false
+  },
+  {
+    "name": "Fresh Fruit & Snack Box",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 499,
+    "priceRange": "Under ₹1,500",
+    "mrp": 699,
+    "stockCount": 6,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 186,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Fresh Fruit & Snack Box",
+      "Groceries"
+    ],
+    "description": "A cheerful mix of everyday fresh picks for quick snacks and easy meal prep. A convenient grocery favorite for a well-stocked home.",
+    "featured": false
+  },
+  {
+    "name": "Everyday Pantry Essentials",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 799,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1099,
+    "stockCount": 13,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 142,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Everyday Pantry Essentials",
+      "Groceries"
+    ],
+    "description": "Useful pantry staples for everyday cooking and quick meals. Keep the basics close and make your next grocery top-up simple.",
+    "featured": false
+  },
+  {
+    "name": "Everyday Performance Laptop",
+    "region": "India",
+    "category": "Computers",
+    "storeCategory": "tech",
+    "subLabel": "Computers",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 54999,
+    "priceRange": "Above ₹15,000",
+    "mrp": 64999,
+    "stockCount": 20,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 227,
+    "media": {
+      "frontUrl": "/images/mac1.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Everyday Performance Laptop",
+      "Computers"
+    ],
+    "description": "A capable everyday computer for study, work, and creative projects. A balanced choice for staying productive at home or on the move.",
+    "featured": false
+  },
+  {
+    "name": "Budget Study Laptop",
+    "region": "India",
+    "category": "Computers",
+    "storeCategory": "tech",
+    "subLabel": "Computers",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 44999,
+    "priceRange": "Above ₹15,000",
+    "mrp": 52999,
+    "stockCount": 27,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 91,
+    "media": {
+      "frontUrl": "/images/mac1.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "laptop under 50000",
+      "student laptop",
+      "study laptop",
+      "Budget Study Laptop",
+      "Computers"
+    ],
+    "description": "An everyday laptop option for study, browsing, and office tasks. Review the listed configuration and software requirements before purchase.",
+    "featured": false
+  },
+  {
+    "name": "Smartphone Essentials",
+    "region": "India",
+    "category": "Smartphones",
+    "storeCategory": "tech",
+    "subLabel": "Smartphones",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 24999,
+    "priceRange": "Above ₹15,000",
+    "mrp": 29999,
+    "stockCount": 9,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 318,
+    "media": {
+      "frontUrl": "/images/phone1.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Smartphone Essentials",
+      "Smartphones"
+    ],
+    "description": "A versatile smartphone pick for staying connected, capturing everyday moments, and keeping your favorite apps close at hand.",
+    "featured": false
+  },
+  {
+    "name": "Study Guide Collection",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 599,
+    "priceRange": "Under ₹1,500",
+    "mrp": 899,
+    "stockCount": 16,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 108,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Study Guide Collection",
+      "Books"
+    ],
+    "description": "A useful collection for focused study sessions, fresh ideas, and steady progress. Keep your learning essentials organized and ready.",
+    "featured": false
+  },
+  {
+    "name": "Reading & Notebook Set",
+    "region": "India",
+    "category": "Study Essentials",
+    "storeCategory": "books",
+    "subLabel": "Study Essentials",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 399,
+    "priceRange": "Under ₹1,500",
+    "mrp": 599,
+    "stockCount": 23,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 97,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Reading & Notebook Set",
+      "Study Essentials"
+    ],
+    "description": "A practical set for reading, note-taking, and planning your next project. An easy everyday companion for your desk or backpack.",
+    "featured": false
+  },
+  {
+    "name": "Compact Home Refrigerator",
+    "region": "India",
+    "category": "Appliances",
+    "storeCategory": "home",
+    "subLabel": "Appliances",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 18999,
+    "priceRange": "Above ₹15,000",
+    "mrp": 22999,
+    "stockCount": 5,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 164,
+    "media": {
+      "frontUrl": "/images/fridge1.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Compact Home Refrigerator",
+      "Appliances"
+    ],
+    "description": "A compact home appliance designed to keep everyday essentials organized and close at hand. A practical upgrade for a comfortable home.",
+    "featured": false
+  },
+  {
+    "name": "Home & Living Essentials",
+    "region": "India",
+    "category": "Home & Living",
+    "storeCategory": "home",
+    "subLabel": "Home & Living",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 1299,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1799,
+    "stockCount": 12,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 121,
+    "media": {
+      "frontUrl": "/images/fridge1.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "Home & Living Essentials",
+      "Home & Living"
+    ],
+    "description": "Thoughtful everyday essentials to help make home routines simpler. Explore useful details for a welcoming, well-organized space.",
+    "featured": false
+  },
+  {
+    "name": "Apple-Compatible Smart Watch Band",
+    "region": "India",
+    "category": "Watches",
+    "storeCategory": "sports",
+    "subLabel": "Watches",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 899,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1299,
+    "stockCount": 19,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 67,
+    "media": {
+      "frontUrl": "/images/watch.jpg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "apple",
+      "apple watch",
+      "watch band",
+      "smartwatch accessory",
+      "Apple-Compatible Smart Watch Band",
+      "Watches"
+    ],
+    "description": "A comfortable replacement band designed for compatible smartwatch models. Check your device size and connector before ordering.",
+    "featured": false
+  },
+  {
+    "name": "Fresh Indian Apples",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 249,
+    "priceRange": "Under ₹1,500",
+    "mrp": 329,
+    "stockCount": 26,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 203,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "apple",
+      "apples",
+      "fresh fruit",
+      "fruit",
+      "grocery",
+      "Fresh Indian Apples",
+      "Groceries"
+    ],
+    "description": "Crisp, naturally sweet apples selected for everyday snacking, lunch boxes, and simple fruit bowls. Wash before serving.",
+    "featured": false
+  },
+  {
+    "name": "Premium Basmati Rice · 5 kg",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 699,
+    "priceRange": "Under ₹1,500",
+    "mrp": 899,
+    "stockCount": 8,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 176,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "basmati",
+      "rice",
+      "chawal",
+      "grocery",
+      "pantry staples",
+      "Premium Basmati Rice · 5 kg",
+      "Groceries"
+    ],
+    "description": "Aromatic long-grain basmati rice for biryani, pilaf, and everyday family meals. Store in a cool, dry place.",
+    "featured": false
+  },
+  {
+    "name": "Toor Dal · 1 kg",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 199,
+    "priceRange": "Under ₹1,500",
+    "mrp": 249,
+    "stockCount": 15,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 148,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "toor dal",
+      "arhar dal",
+      "lentils",
+      "dal",
+      "grocery",
+      "Toor Dal · 1 kg",
+      "Groceries"
+    ],
+    "description": "A pantry staple for comforting dals and everyday Indian cooking. Rinse well and cook until tender.",
+    "featured": false
+  },
+  {
+    "name": "Traditional Cow Ghee · 500 ml",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 549,
+    "priceRange": "Under ₹1,500",
+    "mrp": 699,
+    "stockCount": 22,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 117,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "ghee",
+      "cow ghee",
+      "clarified butter",
+      "cooking",
+      "Traditional Cow Ghee · 500 ml",
+      "Groceries"
+    ],
+    "description": "A richly aromatic cooking essential for everyday recipes and festive meals. Keep the jar tightly closed after use.",
+    "featured": false
+  },
+  {
+    "name": "Everyday Dry Fruit Mix · 500 g",
+    "region": "India",
+    "category": "Groceries",
+    "storeCategory": "grocery",
+    "subLabel": "Groceries",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 499,
+    "priceRange": "Under ₹1,500",
+    "mrp": 649,
+    "stockCount": 29,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 94,
+    "media": {
+      "frontUrl": "/images/grocery-basket.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "almonds",
+      "badam",
+      "cashews",
+      "kaju",
+      "walnuts",
+      "akhrot",
+      "dry fruits",
+      "snacks",
+      "Everyday Dry Fruit Mix · 500 g",
+      "Groceries"
+    ],
+    "description": "A handy mix of popular dry fruits for snack breaks, travel, and topping breakfast bowls. Keep sealed for freshness.",
+    "featured": false
+  },
+  {
+    "name": "Compact Mechanical Keyboard",
+    "region": "India",
+    "category": "Accessories",
+    "storeCategory": "tech",
+    "subLabel": "Accessories",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 2999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 3999,
+    "stockCount": 11,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 132,
+    "media": {
+      "frontUrl": "/images/tech-setup.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "mechanical keyboard",
+      "wireless keyboard",
+      "keyboard",
+      "computer accessories",
+      "Compact Mechanical Keyboard",
+      "Accessories"
+    ],
+    "description": "A compact keyboard with tactile-feeling keys for focused work and everyday typing. Check your preferred layout and connection before purchase.",
+    "featured": false
+  },
+  {
+    "name": "Wireless Precision Mouse",
+    "region": "India",
+    "category": "Accessories",
+    "storeCategory": "tech",
+    "subLabel": "Accessories",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 799,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1199,
+    "stockCount": 18,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 189,
+    "media": {
+      "frontUrl": "/images/tech-setup.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "wireless mouse",
+      "gaming mouse",
+      "mouse",
+      "computer accessories",
+      "Wireless Precision Mouse",
+      "Accessories"
+    ],
+    "description": "A comfortable wireless mouse for everyday navigation, study, and office work. Includes an easy-to-use compact design.",
+    "featured": false
+  },
+  {
+    "name": "NVMe SSD · 1 TB",
+    "region": "India",
+    "category": "Computers",
+    "storeCategory": "tech",
+    "subLabel": "Computers",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 6999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 8999,
+    "stockCount": 25,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 102,
+    "media": {
+      "frontUrl": "/images/tech-setup.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "ssd",
+      "1tb ssd",
+      "nvme ssd",
+      "storage drive",
+      "computer",
+      "NVMe SSD · 1 TB",
+      "Computers"
+    ],
+    "description": "A high-capacity solid-state storage upgrade for compatible computers. Confirm the form factor and interface supported by your device.",
+    "featured": false
+  },
+  {
+    "name": "24-inch IPS Monitor",
+    "region": "India",
+    "category": "Computers",
+    "storeCategory": "tech",
+    "subLabel": "Computers",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 8999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 11999,
+    "stockCount": 7,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 88,
+    "media": {
+      "frontUrl": "/images/tech-setup.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "monitor",
+      "ips monitor",
+      "24 inch monitor",
+      "computer display",
+      "24-inch IPS Monitor",
+      "Computers"
+    ],
+    "description": "A 24-inch IPS display suited to study, home office, and everyday entertainment. Confirm available desk space and connection ports.",
+    "featured": false
+  },
+  {
+    "name": "Everyday TWS Earbuds",
+    "region": "India",
+    "category": "Audio",
+    "storeCategory": "tech",
+    "subLabel": "Audio",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 1999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 2999,
+    "stockCount": 14,
+    "inStock": true,
+    "rating": 4.4,
+    "reviews": 211,
+    "media": {
+      "frontUrl": "/images/tech-setup.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "earbuds",
+      "tws",
+      "wireless headphones",
+      "audio",
+      "Everyday TWS Earbuds",
+      "Audio"
+    ],
+    "description": "Compact true-wireless earbuds for calls, commutes, and everyday listening. Battery life varies with volume and usage.",
+    "featured": false
+  },
+  {
+    "name": "Atomic Habits · Paperback",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 499,
+    "priceRange": "Under ₹1,500",
+    "mrp": 699,
+    "stockCount": 21,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 624,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "atomic habits",
+      "james clear",
+      "self help",
+      "productivity",
+      "book",
+      "Atomic Habits · Paperback",
+      "Books"
+    ],
+    "description": "A practical reading pick about building helpful routines through small, consistent changes. Paperback edition; check the listing for edition details.",
+    "featured": false
+  },
+  {
+    "name": "Deep Work · Paperback",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 399,
+    "priceRange": "Under ₹1,500",
+    "mrp": 599,
+    "stockCount": 28,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 342,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "deep work",
+      "cal newport",
+      "productivity",
+      "focus",
+      "book",
+      "Deep Work · Paperback",
+      "Books"
+    ],
+    "description": "A focused read about attention, meaningful work, and building better concentration habits. Paperback edition.",
+    "featured": false
+  },
+  {
+    "name": "The Psychology of Money",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 299,
+    "priceRange": "Under ₹1,500",
+    "mrp": 499,
+    "stockCount": 10,
+    "inStock": true,
+    "rating": 4.8,
+    "reviews": 415,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "psychology of money",
+      "money",
+      "finance",
+      "morgan housel",
+      "book",
+      "The Psychology of Money",
+      "Books"
+    ],
+    "description": "An accessible collection of stories and lessons about how people think about money and financial decisions.",
+    "featured": false
+  },
+  {
+    "name": "Clean Code · Programming Guide",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 699,
+    "priceRange": "Under ₹1,500",
+    "mrp": 999,
+    "stockCount": 17,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 208,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "clean code",
+      "programming book",
+      "software development",
+      "coding",
+      "book",
+      "Clean Code · Programming Guide",
+      "Books"
+    ],
+    "description": "A programming reference focused on readable code and maintainable software practices. Suitable for readers with some coding experience.",
+    "featured": false
+  },
+  {
+    "name": "Python Programming Guide",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 599,
+    "priceRange": "Under ₹1,500",
+    "mrp": 849,
+    "stockCount": 24,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 159,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "python book",
+      "python",
+      "coding",
+      "programming book",
+      "study",
+      "Python Programming Guide",
+      "Books"
+    ],
+    "description": "A beginner-friendly guide to Python fundamentals, examples, and practice exercises. Check the edition for the version and topics covered.",
+    "featured": false
+  },
+  {
+    "name": "UPSC Exam Preparation Set",
+    "region": "India",
+    "category": "Books",
+    "storeCategory": "books",
+    "subLabel": "Books",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 999,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1399,
+    "stockCount": 6,
+    "inStock": true,
+    "rating": 4.7,
+    "reviews": 93,
+    "media": {
+      "frontUrl": "/images/books-study.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "upsc books",
+      "exam prep",
+      "competitive exam",
+      "study guide",
+      "civil services",
+      "UPSC Exam Preparation Set",
+      "Books"
+    ],
+    "description": "A curated set of study materials for exam preparation and revision. Review the included titles and editions before ordering.",
+    "featured": false
+  },
+  {
+    "name": "Adjustable LED Desk Lamp",
+    "region": "India",
+    "category": "Home & Living",
+    "storeCategory": "home",
+    "subLabel": "Home & Living",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 899,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1299,
+    "stockCount": 13,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 114,
+    "media": {
+      "frontUrl": "/images/home-living.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "desk lamp",
+      "study lamp",
+      "led lamp",
+      "table lamp",
+      "home",
+      "Adjustable LED Desk Lamp",
+      "Home & Living"
+    ],
+    "description": "An adjustable desk lamp for reading, study, and focused work. Position it on a stable surface and use a compatible power source.",
+    "featured": false
+  },
+  {
+    "name": "Ergonomic Office Chair",
+    "region": "India",
+    "category": "Furniture",
+    "storeCategory": "home",
+    "subLabel": "Furniture",
+    "gender": "unisex",
+    "tier": "premium",
+    "price": 8999,
+    "priceRange": "₹1,501₹₹15,000",
+    "mrp": 11999,
+    "stockCount": 20,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 76,
+    "media": {
+      "frontUrl": "/images/home-living.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "ergonomic chair",
+      "office chair",
+      "study chair",
+      "gaming chair",
+      "furniture",
+      "Ergonomic Office Chair",
+      "Furniture"
+    ],
+    "description": "A supportive adjustable chair for home-office and study setups. Assembly is required; check room dimensions before purchase.",
+    "featured": false
+  },
+  {
+    "name": "Cotton Bedsheet Set",
+    "region": "India",
+    "category": "Home & Living",
+    "storeCategory": "home",
+    "subLabel": "Home & Living",
+    "gender": "unisex",
+    "tier": "midrange",
+    "price": 1299,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1799,
+    "stockCount": 27,
+    "inStock": true,
+    "rating": 4.6,
+    "reviews": 132,
+    "media": {
+      "frontUrl": "/images/home-living.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "bedsheet",
+      "cotton bedsheet",
+      "bed linen",
+      "home",
+      "Cotton Bedsheet Set",
+      "Home & Living"
+    ],
+    "description": "A comfortable cotton bedsheet set for everyday use. Check the listed size and wash-care instructions to match your bedding.",
+    "featured": false
+  },
+  {
+    "name": "Memory Foam Pillow",
+    "region": "India",
+    "category": "Home & Living",
+    "storeCategory": "home",
+    "subLabel": "Home & Living",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 999,
+    "priceRange": "Under ₹1,500",
+    "mrp": 1499,
+    "stockCount": 9,
+    "inStock": true,
+    "rating": 4.4,
+    "reviews": 86,
+    "media": {
+      "frontUrl": "/images/home-living.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "pillow",
+      "memory foam pillow",
+      "bedroom",
+      "home essentials",
+      "Memory Foam Pillow",
+      "Home & Living"
+    ],
+    "description": "A supportive memory-foam pillow designed for everyday rest. Allow it to air out after unpacking and follow the care instructions.",
+    "featured": false
+  },
+  {
+    "name": "Kitchen Storage Organizer",
+    "region": "India",
+    "category": "Home & Living",
+    "storeCategory": "home",
+    "subLabel": "Home & Living",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 499,
+    "priceRange": "Under ₹1,500",
+    "mrp": 799,
+    "stockCount": 16,
+    "inStock": true,
+    "rating": 4.3,
+    "reviews": 101,
+    "media": {
+      "frontUrl": "/images/home-living.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "kitchen organizer",
+      "storage box",
+      "organizer",
+      "kitchen",
+      "home",
+      "Kitchen Storage Organizer",
+      "Home & Living"
+    ],
+    "description": "A practical organizer for keeping frequently used kitchen items together. Measure your shelf or counter space before ordering.",
+    "featured": false
+  },
+  {
+    "name": "Insulated Water Bottle · 750 ml",
+    "region": "India",
+    "category": "Home & Living",
+    "storeCategory": "home",
+    "subLabel": "Home & Living",
+    "gender": "unisex",
+    "tier": "budget",
+    "price": 699,
+    "priceRange": "Under ₹1,500",
+    "mrp": 999,
+    "stockCount": 23,
+    "inStock": true,
+    "rating": 4.5,
+    "reviews": 145,
+    "media": {
+      "frontUrl": "/images/home-living.svg",
+      "sideUrl": "",
+      "backUrl": "",
+      "videoUrl": ""
+    },
+    "keywords": [
+      "water bottle",
+      "flask",
+      "insulated bottle",
+      "home",
+      "travel",
+      "Insulated Water Bottle · 750 ml",
+      "Home & Living"
+    ],
+    "description": "A reusable insulated bottle for daily commutes, study, and travel. Hand-wash the lid and check care instructions to maintain the finish.",
+    "featured": false
+  }
+]

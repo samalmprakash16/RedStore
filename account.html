@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff8f6">
+    <title>Account - RedStore India</title>
+    <script>
+        tailwind = {config:{theme:{extend:{colors:{brand:"#FF5A2B",ink:"#1E293B",peach:"#FFF8F6"},fontFamily:{sans:["Plus Jakarta Sans","sans-serif"]}}}}};
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css?v=account-backend-1">
+    <link rel="stylesheet" href="store.css?v=redstore-backend-1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+</head>
+<body class="store-account-page">
+<main class="account-page">
+    <section class="auth-card" aria-label="RedStore account">
+        <div class="auth-brand">
+            <svg class="auth-brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 8h14l1 13H4L5 8Z" fill="currentColor"></path>
+                <path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+            </svg>
+            <span>RedStore</span>
+        </div>
+        <div class="auth-tabs" id="AuthTabs" role="tablist" aria-label="Choose account action">
+            <span class="auth-tab-indicator" aria-hidden="true"></span>
+            <button class="auth-tab" id="LoginTab" type="button" role="tab" aria-selected="true" aria-controls="LoginPanel" data-auth-tab="login">Login</button>
+            <button class="auth-tab" id="RegisterTab" type="button" role="tab" aria-selected="false" aria-controls="RegisterPanel" data-auth-tab="register">Create Account</button>
+        </div>
+        <div class="form-container" id="AuthPanels">
+            <div class="form-slider" id="FormSlider">
+                <section class="auth-panel login-panel" id="LoginPanel" role="tabpanel" aria-labelledby="LoginTab">
+                    <h1>Welcome back</h1>
+                    <p class="auth-intro">Sign in to your RedStore account</p>
+                    <form id="LoginForm">
+                        <label for="LoginEmail">Email Address</label>
+                        <input id="LoginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        <label for="LoginPassword">Password</label>
+                        <div class="password-field">
+                            <input id="LoginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-toggle-password="LoginPassword">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="auth-utility-row">
+                            <label class="remember-option" for="RememberMe"><input id="RememberMe" type="checkbox"><span>Remember me</span></label>
+                            <button class="forgot-link" type="button" data-forgot-password>Forgot password?</button>
+                        </div>
+                        <button class="btn auth-submit" type="submit">Login</button>
+                    </form>
+                    <p class="auth-message" id="LoginMessage" role="status" aria-live="polite"></p>
+                </section>
+                <section class="auth-panel register-panel" id="RegisterPanel" role="tabpanel" aria-labelledby="RegisterTab" aria-hidden="true" inert>
+                    <h1>Create your account</h1>
+                    <p class="auth-intro">Join RedStore and start shopping</p>
+                    <form id="RegisterForm">
+                        <label for="RegisterName">Full name</label>
+                        <input id="RegisterName" name="name" type="text" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="100" required>
+                        <label for="RegisterEmail">Email Address</label>
+                        <input id="RegisterEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        <label for="RegisterPassword">Password</label>
+                        <div class="password-field">
+                            <input id="RegisterPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-toggle-password="RegisterPassword">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <label for="ConfirmPassword">Confirm password</label>
+                        <div class="password-field">
+                            <input id="ConfirmPassword" name="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-toggle-password="ConfirmPassword">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <button class="btn auth-submit" type="submit">Create account</button>
+                    </form>
+                    <p class="auth-message" id="RegisterMessage" role="status" aria-live="polite"></p>
+                </section>
+            </div>
+        </div>
+        <section class="account-session" id="SessionPanel" hidden>
+            <h1>You're signed in</h1>
+            <p id="SessionName"></p>
+            <p id="SessionEmail"></p>
+            <p>Role: <strong id="SessionRole"></strong></p>
+            <p class="auth-message" id="SessionMessage" role="status" aria-live="polite"></p>
+            <button class="btn auth-submit" id="LogoutButton" type="button">Sign out</button>
+        </section>
+    </section>
+</main>
+<script src="account.js?v=account-backend-1" defer></script>
+</body>
+</html>
