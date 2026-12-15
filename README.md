@@ -1,43 +1,88 @@
 # RedStore India
 
-RedStore is served by one Express application. Product records, catalog searches, product pricing, stock, user accounts, OTP state, feedback, account-deletion audit entries, and uploaded product media are managed by the backend; the browser does not persist catalog data or user preferences.
+RedStore India is a full-stack e-commerce demo with a responsive storefront, an Express API, and MongoDB persistence. Product photos and videos are saved on the server under `storage/media`; product, user, OTP, feedback, and account-deletion records are stored in MongoDB.
+
+## Requirements
+
+- Node.js 20.19 or newer
+- MongoDB locally, or a MongoDB Atlas cluster
 
 ## Run locally
 
-1. Install Node.js 20.19 or newer and use MongoDB Atlas or MongoDB Community Server.
-2. Copy `.env.example` to `.env` and set `MONGODB_URI` to your database connection string.
-3. Set `JWT_SECRET` to a new random value of at least 32 characters. Optionally set `DEVELOPER_EMAIL` and `DEVELOPER_PASSWORD` to bootstrap the first developer account.
-4. Run `npm install`, then `npm start`.
-5. Open `http://localhost:5000`.
+In PowerShell, from the project directory:
 
-The first successful database connection inserts the starter catalog from `server/seed-products.json`. Public registration always creates a customer; configuring an existing account's email as `DEVELOPER_EMAIL` grants it developer access, or a user's database role can be changed directly.
+```powershell
+npm install
+Copy-Item .env.example .env
+```
 
-## Account verification and Google sign-in
+Edit `.env` before starting the server:
 
-New password accounts are saved as unverified. After registering, sign in with the same email and password; RedStore sends a 6-digit email code, valid for 10 minutes. Codes are hashed in MongoDB, expire automatically in application logic, allow at most five guesses, and are limited to five sends per 15-minute window with a 60-second resend delay. A successful code marks the account verified and creates a database-backed session. Sign-outs update the user record and session history; account deletion requires an active sign-in, deletes the user, and records a pseudonymized deletion audit entry.
+- Set `MONGODB_URI` to your local MongoDB URI or Atlas connection string.
+- Set `JWT_SECRET` to a private random value at least 32 characters long.
+- Keep `COOKIE_SECURE=false` for local HTTP. Set it to `true` when serving over HTTPS.
+- Keep all credentials in `.env`; do not commit or share them.
 
-Configure SMTP in `.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM`) to deliver verification emails and feedback notifications. Feedback is saved in MongoDB even if email delivery fails; the API records the notification status and reports that failure to the visitor. The notification recipient defaults to `samalmprakash16@gmail.com` and can be changed with `FEEDBACK_TO`. OTP sending reports a configuration error until valid SMTP settings are provided.
+For Atlas, create a database user and allow your development machine in the cluster's network access settings. Put the Atlas connection string in `MONGODB_URI`; URL-encode special characters in the database username or password.
 
-For Google sign-in, create an OAuth 2.0 **Web application** client in Google Cloud, add `http://localhost:5000` to its authorized JavaScript origins (and your production origin when deployed), and set its client ID as `GOOGLE_CLIENT_ID`. Only the client ID is exposed to the browser; do not put a Google client secret in frontend code. Google sign-in stays unavailable until this value is configured.
+Start the app:
 
-The navbar settings panel provides light/dark appearance, terms, and help/feedback. The selected mode is applied immediately; signed-in users also save it to MongoDB, while guest preferences remain in memory for the current page only. OTP challenge state is stored in the `otpCodes` collection; feedback submissions and notification status are stored in `feedbacks`. Account removals leave a deletion audit entry containing a keyed email hash rather than the original email address.
+```powershell
+npm start
+```
 
-Set `DEV_PASSKEY` to a private random passkey of at least 16 characters for the in-page developer unlock. The passkey is checked by the server, not embedded in the frontend.
+Open the address printed by the server (the example `.env` uses `http://localhost:5000`). If `PORT` is unset, the server uses port `3000`.
 
-Product photos and optional videos are written under `storage/media/` and served from `/media/`. Back up this directory with MongoDB. For a multi-instance deployment, replace the local disk upload adapter with a private object-storage bucket and configure its public-read/CDN URLs.
+The first successful database connection seeds the starter catalog if the `products` collection is empty. Optional `DEVELOPER_EMAIL` and `DEVELOPER_PASSWORD` values create a developer account on first startup. `DEV_PASSKEY` configures the separate developer-unlock flow and must be at least 16 characters.
 
-## API
+For automatic server reloads during development:
 
-- `GET /api/products/search?q=&category=&storeCategory=&page=&pageSize=` returns ranked, honest database-backed pagination.
-- `GET /api/products/:id` returns the current product, including media and inventory.
-- `POST /api/products` accepts multipart vendor intake and is restricted to developer/admin sessions.
-- `PATCH /api/products/:id` updates INR price, M.R.P., and/or stock for developer/admin sessions.
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/otp/send`, and `POST /api/auth/otp/verify` manage password registration and email-verified sign-in.
-- `POST /api/auth/google` verifies a Google identity token; `POST /api/auth/logout` persists sign-out; `DELETE /api/auth/account` permanently deletes the signed-in account; `GET /api/auth/me` reads the active database-backed session.
-- `PATCH /api/auth/preferences` saves the signed-in user's appearance preference.
-- `POST /api/feedback` validates, stores, and emails a support/feedback message.
-- `GET /api/auth/config` returns the public Google client ID needed by the browser sign-in button.
-- `POST /api/auth/developer-unlock` checks the server-side `DEV_PASSKEY` and issues a developer session.
-- `GET /api/health` reports whether MongoDB is connected.
+```powershell
+npm run dev
+```
 
-Run the focused search and analyzer tests with `npm test`.
+Run the test suite:
+
+```powershell
+npm test
+```
+
+## Optional integrations
+
+### Email (OTP and feedback notifications)
+
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM` in `.env`. For Gmail, use `smtp.gmail.com`, port `587`, `SMTP_SECURE=false`, and a Google App Password (not your regular Gmail password). Set `FEEDBACK_TO` to the support inbox. Never put SMTP credentials in frontend code or share them in chat.
+
+Without SMTP configuration, OTP email delivery is unavailable. Feedback is still stored in MongoDB, but its email notification is marked as failed and the API response reports that status.
+
+### Google sign-in
+
+Set `GOOGLE_CLIENT_ID` to a Google OAuth web client ID. Configure the local and production origins in the Google OAuth client settings.
+
+## API overview
+
+All API routes use the `/api` prefix. Authenticated requests use an HTTP-only session cookie.
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check server and MongoDB availability |
+| `GET` | `/api/products/search?q=&category=&page=&pageSize=` | Search and paginate catalog products |
+| `GET` | `/api/products/:id` | Get a product |
+| `POST` | `/api/products` | Add a product with media (developer/admin only; multipart fields `front`, `side`, `back`, optional `video`) |
+| `PATCH` | `/api/products/:id` | Update price, M.R.P., or stock (developer/admin only) |
+| `POST` | `/api/auth/register` | Register a customer |
+| `POST` | `/api/auth/login` | Start password sign-in and request OTP verification |
+| `POST` | `/api/auth/otp/send` | Send or resend the email OTP |
+| `POST` | `/api/auth/otp/verify` | Verify OTP and complete sign-in |
+| `POST` | `/api/auth/google` | Sign in with a verified Google credential |
+| `GET` | `/api/auth/config` | Return the public Google client ID for the storefront |
+| `GET` | `/api/auth/me` | Read the current signed-in user |
+| `POST` | `/api/auth/logout` | Sign out |
+| `DELETE` | `/api/auth/account` | Delete the signed-in account |
+| `PATCH` | `/api/auth/preferences` | Save the signed-in user's light/dark preference |
+| `POST` | `/api/auth/developer-unlock` | Unlock the configured developer account |
+| `POST` | `/api/feedback` | Save feedback and attempt a support email notification |
+
+The database uses `products`, `users`, `otpCodes`, `feedbacks`, and `accountdeletions` collections. Guest appearance choices and cart contents are kept in page memory; catalog data and authenticated sessions are handled by the server.
+
+Product media currently lives on the server's local disk in `storage/media`. Back up this directory alongside the database. For multi-instance or production deployments, use durable object storage instead of local disk.
