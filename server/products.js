@@ -11,7 +11,9 @@ import {parseSearchQuery, rankProducts} from "./search.js";
 const router = Router();
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mediaDirectory = path.resolve(projectRoot, "storage", "media");
-await fs.mkdir(mediaDirectory, {recursive: true});
+if (process.env.VERCEL !== "1") {
+    await fs.mkdir(mediaDirectory, {recursive: true});
+}
 
 const acceptedMimes = new Set([
     "image/jpeg", "image/png", "image/webp", "image/avif",
@@ -111,6 +113,13 @@ router.get("/:id", async (req, res) => {
 });
 
 router.post("/", requireSession, requireDeveloper, (req, res, next) => {
+    if (process.env.VERCEL === "1") {
+        return res.status(503).json({
+            error: "Vendor media uploads need persistent object storage, which is not configured for this Vercel deployment."
+        });
+    }
+    return next();
+}, (req, res, next) => {
     upload(req, res, async error => {
         if (error) {
             const files = Object.values(req.files || {}).flat();

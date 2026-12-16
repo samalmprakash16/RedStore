@@ -47,6 +47,18 @@ Run the test suite:
 npm test
 ```
 
+## Deploy to Vercel
+
+The root `index.js` exports the Express app for Vercel. The configured build command copies the storefront HTML and images into `public/`, which Vercel serves as static assets. Set these environment variables in the Vercel project settings for each environment you deploy:
+
+- `MONGODB_URI`: your MongoDB Atlas connection string
+- `JWT_SECRET`: a private random value at least 32 characters long
+- `COOKIE_SECURE=true`: sessions use secure cookies over Vercel HTTPS
+
+Add the optional SMTP, Google, and developer variables described above if you need those features. Do not commit environment secrets. `PORT` is managed by Vercel.
+
+Vendor media uploads are intentionally disabled on Vercel until persistent object storage is configured; serverless local files are not durable. They continue to work with local disk storage when running the app yourself.
+
 ## Optional integrations
 
 ### Email (OTP and feedback notifications)

@@ -18,10 +18,27 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const mediaRoot = path.resolve(projectRoot, "storage", "media");
 const port = Number(process.env.PORT) || 3000;
 const sessionCookie = "redstore_session";
+const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/redstore_india";
+let databasePromise;
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw new Error("JWT_SECRET must be set to a random secret of at least 32 characters.");
 }
+
+function ensureDatabase() {
+    if (mongoose.connection.readyState === 1) return Promise.resolve();
+    if (!databasePromise) {
+        databasePromise = connectDatabase(mongoUri).catch(error => {
+            databasePromise = null;
+            throw error;
+        });
+    }
+    return databasePromise;
+}
+
+mongoose.connection.on("disconnected", () => {
+    databasePromise = null;
+});
 
 app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
@@ -50,12 +67,23 @@ app.use("/api", rateLimit({
     legacyHeaders: false
 }));
 
-app.get("/api/health", (_req, res) => {
-    const connected = mongoose.connection.readyState === 1;
-    res.status(connected ? 200 : 503).json({
-        status: connected ? "ok" : "database-unavailable",
-        database: connected ? "connected" : "disconnected"
-    });
+app.get("/api/health", async (_req, res) => {
+    try {
+        await ensureDatabase();
+        return res.json({status: "ok", database: "connected"});
+    } catch (error) {
+        console.error("MongoDB health check failed.", error.message);
+        return res.status(503).json({status: "database-unavailable", database: "disconnected"});
+    }
+});
+
+app.use("/api", async (_req, _res, next) => {
+    try {
+        await ensureDatabase();
+        next();
+    } catch (error) {
+        next(error);
+    }
 });
 
 app.use("/media", express.static(mediaRoot, {
@@ -139,20 +167,27 @@ app.use((error, _req, res, next) => {
     return res.status(status).json({error: message});
 });
 
-const server = app.listen(port, () => {
-    console.info(`RedStore API and web app listening on http://127.0.0.1:${port}`);
-    connectDatabase(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/redstore_india")
-        .then(() => console.info("MongoDB connected; catalog API is ready."))
-        .catch(error => console.error("MongoDB connection failed. Set MONGODB_URI and start MongoDB.", error.message));
-});
+const isDirectExecution = process.argv[1] &&
+    path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-async function shutdown(signal) {
-    console.info(`Received ${signal}; shutting down RedStore.`);
-    server.close(async () => {
-        await disconnectDatabase();
-        process.exit(0);
+if (isDirectExecution) {
+    const server = app.listen(port, () => {
+        console.info(`RedStore API and web app listening on http://127.0.0.1:${port}`);
+        ensureDatabase()
+            .then(() => console.info("MongoDB connected; catalog API is ready."))
+            .catch(error => console.error("MongoDB connection failed. Set MONGODB_URI and start MongoDB.", error.message));
     });
+
+    async function shutdown(signal) {
+        console.info(`Received ${signal}; shutting down RedStore.`);
+        server.close(async () => {
+            await disconnectDatabase();
+            process.exit(0);
+        });
+    }
+
+    process.on("SIGINT", () => void shutdown("SIGINT"));
+    process.on("SIGTERM", () => void shutdown("SIGTERM"));
 }
 
-process.on("SIGINT", () => void shutdown("SIGINT"));
-process.on("SIGTERM", () => void shutdown("SIGTERM"));
+export default app;
