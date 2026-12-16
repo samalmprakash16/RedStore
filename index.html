@@ -132,6 +132,17 @@
         .chip-label { flex: 0 0 auto; color: #94a3b8; font-size: 10px; font-weight: 800; }
         .chip { flex: 0 0 auto; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 10px; font-weight: 650; }
         .chip:hover { border-color: var(--primary); color: var(--primary); background: var(--soft-bg); }
+        .brand-shop { display: grid; gap: 7px; padding-top: 10px; }
+        .brand-shop-heading { display: flex; align-items: baseline; gap: 9px; }
+        .brand-shop-heading strong { color: var(--ink); font-size: 10px; font-weight: 850; }
+        .brand-shop-heading span, .brand-filter-empty { color: var(--muted); font-size: 9px; }
+        .brand-pills { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; }
+        .brand-pill { flex: 0 0 auto; min-height: 29px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 9px; font-weight: 750; }
+        .brand-pill:hover, .brand-pill.active { border-color: var(--primary); color: var(--primary); background: var(--soft-bg); }
+        .brand-name-pill { display: inline-flex; align-items: center; gap: 6px; }
+        .brand-name-pill small { color: var(--muted); font-size: 8px; }
+        .brand-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 20px; margin: 6px 0; color: var(--muted); font-size: 9px; font-weight: 700; }
+        .brand-badge { display: inline-flex; align-items: center; padding: 4px 7px; border-radius: 999px; color: var(--primary); background: var(--soft-bg); font-size: 8px; font-weight: 850; }
         .hero {
             position: relative; overflow: hidden; background: radial-gradient(ellipse at 82% 18%, var(--hero-glow) 0%, transparent 42%), linear-gradient(115deg, var(--hero-start), var(--hero-mid) 53%, var(--hero-end));
             transition: background .35s ease;
@@ -206,13 +217,13 @@
         .about-band p { max-width: 700px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
         footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); background: var(--surface); font-size: 10px; }
         .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .dev-trigger { border: 0; color: #94a3b8; background: transparent; font-size: 10px; }
-        .dev-trigger:hover { color: var(--primary); }
         .modal { width: min(760px, calc(100% - 28px)); max-width: none; max-height: min(92dvh, 900px); padding: 0; overflow: auto; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 90px rgb(15 23 42 / 28%); }
         .modal::backdrop { background: rgb(15 23 42 / 52%); backdrop-filter: blur(4px); }
         .modal-inner { position: relative; padding: 27px; }
         .modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 20px; line-height: 1; }
         .modal-close:hover { color: var(--primary); border-color: var(--primary); }
+        .view-back { min-height: 36px; margin: 0 0 16px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); font-size: 11px; font-weight: 800; }
+        .view-back:hover { color: var(--primary); border-color: var(--primary); }
         .modal h2 { margin: 0 0 7px; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
         .modal-subtitle { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
         .auth-brand { display: flex; justify-content: center; align-items: center; gap: 9px; margin: 4px 0 19px; color: var(--primary); font-size: 20px; font-weight: 900; }
@@ -239,13 +250,29 @@
         .detail-stage { min-height: 280px; display: grid; place-items: center; border-radius: 16px; background: var(--soft-bg); }
         .detail-stage img { width: 100%; height: 280px; object-fit: contain; mix-blend-mode: multiply; }
         .detail-stage video { width: 100%; max-height: 300px; border-radius: 14px; }
+        .detail-stage.is-spinnable { touch-action: pan-y; cursor: grab; }
+        .detail-stage.is-spinnable:active { cursor: grabbing; }
         .angle-list { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
         .angle-button { display: grid; min-width: 53px; min-height: 45px; place-items: center; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 9px; font-weight: 750; }
         .angle-button img { width: 42px; height: 38px; object-fit: contain; }
+        .spin-controls { display: grid; gap: 9px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+        .spin-controls[hidden] { display: none; }
+        .spin-range-row { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; font-weight: 800; }
+        .spin-range-row input { flex: 1; accent-color: var(--primary); }
+        .spin-toggle { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: 10px; font-weight: 750; }
+        .spin-note { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
         .detail-copy h2 { margin-top: 5px; }
         .detail-description { margin: 17px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
         .detail-stock { display: grid; gap: 5px; margin: 13px 0; color: var(--muted); font-size: 10px; }
         .detail-stock strong { color: #15803d; font-size: 12px; }
+        .specifications { grid-column: 1 / -1; margin-top: 5px; }
+        .specifications h3 { margin: 10px 0; font-size: 17px; font-weight: 900; }
+        .spec-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .spec-table th, .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+        .spec-table th { width: 35%; color: var(--ink); background: var(--soft-bg); font-weight: 800; }
+        .spec-table td { color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
         .dev-edit { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); }
         .dev-edit button { grid-column: 1/-1; }
         .vendor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
@@ -393,6 +420,11 @@
                 <button class="primary-button" type="submit">Search</button>
             </form>
             <div class="chips" id="quickChips" aria-label="Quick product searches"></div>
+            <section class="brand-shop" aria-label="Shop by Brand and Scale">
+                <div class="brand-shop-heading"><strong>Shop by Brand &amp; Scale</strong><span id="brandFilterMessage" aria-live="polite">Loading brands…</span></div>
+                <div class="brand-pills" id="brandScalePills" role="group" aria-label="Filter by brand scale"></div>
+                <div class="brand-pills" id="brandNamePills" role="group" aria-label="Filter by brand name"></div>
+            </section>
         </div>
     </section>
 
@@ -448,23 +480,23 @@
     <footer id="footer">
         <div class="shell footer-row">
             <span>© 2026 RedStore India · Prices shown in Indian rupees.</span>
-            <button class="dev-trigger" id="devOpen" type="button" aria-label="Developer access">Dev</button>
         </div>
     </footer>
 
     <div class="drawer-shade" id="cartShade" hidden></div>
     <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-modal="true" role="dialog" hidden>
-        <div class="drawer-head"><h2>Your cart <span id="drawerCartCount">(0)</span></h2><button class="icon-button" id="cartClose" type="button" aria-label="Close cart">×</button></div>
+        <div class="drawer-head"><button class="view-back" type="button" data-view-back="cartDrawer">← Back</button><h2>Your cart <span id="drawerCartCount">(0)</span></h2><button class="icon-button" id="cartClose" type="button" aria-label="Close cart">×</button></div>
         <div class="drawer-items" id="cartItems"></div>
         <div class="cart-summary"><div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><button class="primary-button" id="checkoutButton" type="button" style="width:100%">Continue to checkout</button><p class="tax-note">Inclusive of all taxes. Checkout is not enabled yet.</p></div>
     </aside>
 
     <dialog class="modal" id="productDialog" aria-label="Product details">
-        <div class="modal-inner"><button class="modal-close" type="button" data-close="productDialog" aria-label="Close details">×</button><div id="productDetail"></div></div>
+        <div class="modal-inner"><button class="view-back" type="button" data-view-back="productDialog">← Back</button><button class="modal-close" type="button" data-close="productDialog" aria-label="Close details">×</button><div id="productDetail"></div></div>
     </dialog>
 
     <dialog class="modal" id="accountDialog" aria-label="Account login and registration">
         <div class="modal-inner">
+            <button class="view-back" type="button" data-view-back="accountDialog">← Back</button>
             <button class="modal-close" type="button" data-close="accountDialog" aria-label="Close account">×</button>
             <div class="auth-brand"><span class="brand-mark" aria-hidden="true">R</span><span>RedStore Account</span></div>
             <div class="auth-switch" id="authSwitch" role="tablist">
@@ -506,13 +538,14 @@
                 <p class="form-message" id="otpMessage" role="status"></p>
             </section>
             <section id="signedInPanel" hidden>
-                <h2>Signed in</h2><p class="modal-subtitle" id="signedInText"></p><button class="secondary-button" id="logoutButton" type="button">Sign out</button><button class="secondary-button" id="deleteAccountButton" type="button">Delete account</button>
+                <h2>Signed in</h2><p class="modal-subtitle" id="signedInText"></p><button class="primary-button" id="adminPanelOpen" type="button" hidden>Open Admin Panel</button><button class="secondary-button" id="logoutButton" type="button">Sign out</button><button class="secondary-button" id="deleteAccountButton" type="button">Delete account</button>
             </section>
         </div>
     </dialog>
 
     <dialog class="modal settings-modal" id="settingsDialog" aria-label="Store settings">
         <div class="modal-inner">
+            <button class="view-back" type="button" data-view-back="settingsDialog">← Back</button>
             <button class="modal-close" type="button" data-close="settingsDialog" aria-label="Close settings">×</button>
             <h2 class="settings-title">Settings</h2>
             <p class="modal-subtitle">Personalize RedStore and get help from our team.</p>
@@ -571,31 +604,60 @@
         </div>
     </dialog>
 
-    <dialog class="modal" id="devUnlockDialog" aria-label="Developer access">
+    <dialog class="modal" id="vendorDialog" aria-label="Private Admin Panel">
         <div class="modal-inner">
-            <button class="modal-close" type="button" data-close="devUnlockDialog" aria-label="Close developer access">×</button>
-            <h2>Developer access</h2><p class="modal-subtitle">Enter the server-configured developer passkey. It is checked by the backend and is never saved in browser storage.</p>
-            <form class="form-grid" id="devUnlockForm"><label>Developer passkey<input class="passkey-input" name="passkey" type="password" autocomplete="off" required></label><button class="primary-button" type="submit">Unlock developer tools</button></form>
-            <p class="form-message" id="devUnlockMessage" role="status"></p>
-        </div>
-    </dialog>
-
-    <dialog class="modal" id="vendorDialog" aria-label="Developer vendor intake">
-        <div class="modal-inner">
-            <button class="modal-close" type="button" data-close="vendorDialog" aria-label="Close product intake">×</button>
-            <h2>Developer product intake</h2><p class="modal-subtitle">The backend analyzes the submission and stores product records and media.</p>
+            <button class="view-back" type="button" data-view-back="vendorDialog">← Back</button>
+            <button class="modal-close" type="button" data-close="vendorDialog" aria-label="Close Admin Panel">×</button>
+            <h2>Admin Panel</h2><p class="modal-subtitle">Add business-owner products. Category and brand scale are classified automatically unless you choose an override. Hosted HTTPS media works on Vercel; local uploads work only when running the server locally.</p>
             <form class="form-grid vendor-grid" id="vendorForm" enctype="multipart/form-data">
                 <label>Product name<input name="name" maxlength="120" required></label>
-                <label>Product type<input name="productType" maxlength="60" placeholder="Watch, laptop, pantry item…" required></label>
-                <label>Region / origin<input name="region" maxlength="80" placeholder="India" required></label>
+                <label>Product type (optional)<input name="productType" maxlength="60" placeholder="Watch, laptop, pantry item…"></label>
+                <label>Category override
+                    <select name="storeCategory">
+                        <option value="auto" selected>Auto-detect from product and vendor notes</option>
+                        <option value="sports">Sports &amp; Watches</option>
+                        <option value="grocery">Grocery &amp; Fresh</option>
+                        <option value="tech">Computers &amp; Tech</option>
+                        <option value="books">Books &amp; Study</option>
+                        <option value="home">Home &amp; Living</option>
+                    </select>
+                </label>
+                <label>Brand / regional label<input name="brandName" maxlength="120" placeholder="e.g. Konkan Harvest" required></label>
+                <label>Brand scale override
+                    <select name="brandScale">
+                        <option value="auto" selected>Auto-detect from price, category and signals</option>
+                        <option value="small-scale">Small-Scale / Local Artisan</option>
+                        <option value="d2c">Indian D2C</option>
+                        <option value="mainstream">Mainstream / Official Brand</option>
+                        <option value="luxury">Luxury Boutique</option>
+                    </select>
+                </label>
+                <label>Brand origin<input name="brandOrigin" maxlength="120" placeholder="City, state, or country"></label>
+                <label>Region / origin<input name="region" maxlength="80" placeholder="City, state, or country" required></label>
                 <label>Price range<input name="priceRange" maxlength="80" placeholder="Budget / Under ₹5,000" required></label>
                 <label>Selling price (₹)<input name="price" type="number" min="1" step="1" required></label>
                 <label>M.R.P. (₹)<input name="mrp" type="number" min="1" step="1" required></label>
                 <label>Stock count<input name="stockCount" type="number" min="0" step="1" value="0" required></label>
-                <label>Front photo<input name="front" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
-                <label>Side photo<input name="side" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
-                <label>Back photo<input name="back" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
-                <label class="wide">Optional product video<input name="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+                <label class="wide">Front image HTTPS URL<input name="frontUrl" type="url" placeholder="https://your-storage.example/front.webp"></label>
+                <label>Side image HTTPS URL<input name="sideUrl" type="url" placeholder="Optional"></label>
+                <label>Back image HTTPS URL<input name="backUrl" type="url" placeholder="Optional"></label>
+                <label class="wide">Product video HTTPS URL<input name="videoUrl" type="url" placeholder="Optional"></label>
+                <label class="wide">360° frame URLs<textarea name="rotationUrls" rows="2" placeholder="Optional: paste frame URLs separated by commas or new lines"></textarea></label>
+                <label>Front photo upload (local only)<input name="front" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+                <label>Side photo upload (local only)<input name="side" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+                <label>Back photo upload (local only)<input name="back" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+                <label>Product video upload (local only)<input name="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+                <label>Manufacturing date<input name="mfgDate" type="date"></label>
+                <label>Best before / Expiry or Guarantee<input name="expiryOrWarranty" maxlength="120" placeholder="Expiry date or guarantee details"></label>
+                <label>Model release year<input name="modelReleaseYear" maxlength="20" placeholder="e.g. 2025"></label>
+                <label>Brand / Manufacturer<input name="brand" maxlength="120" placeholder="Uses brand label if left blank"></label>
+                <label>Country of origin<input name="countryOfOrigin" maxlength="80" placeholder="India"></label>
+                <label>Material / Build / Ingredients<input name="material" maxlength="240"></label>
+                <label>Dimensions &amp; Net weight / Quantity<input name="dimensionsWeight" maxlength="160"></label>
+                <label>Warranty / Guarantee period<input name="warrantyPeriod" maxlength="120"></label>
+                <label>SKU / Model number<input name="sku" maxlength="100"></label>
+                <label class="wide">Care / Usage instructions<textarea name="careInstructions" rows="2" maxlength="500"></textarea></label>
+                <label class="wide">In-box / Package contents<textarea name="inBoxContents" rows="2" maxlength="500"></textarea></label>
                 <label class="wide">Raw vendor details<textarea name="rawDetails" rows="4" maxlength="4000" required></textarea></label>
                 <button class="primary-button" type="submit">Analyze &amp; Save Product</button>
             </form>
@@ -617,7 +679,9 @@
             all: {label:"All Categories", icon:"🛍️", theme:["#FF5A2B","#E0481F","#FFF8F6","#FFE2DC","#FFF2EE"], tagline:"ONE STORE · EVERY CATEGORY", badge:"DISCOVER MORE · ALL IN ONE PLACE", title:"Everything You Love", highlight:"In One Store", subtitle:"Explore sports, fresh groceries, computers, books, and home essentials in one easy-to-shop RedStore collection.", art:"/images/Foot.png", card:"One Store, More Choice", detail:"Picks across every category", cardTwo:"Made for Every Day", cardTwoDetail:"Explore every category", stats:[["5","Store Categories"],["4.8 ★","Customer Picks"],["Easy","One-Stop Shop"]], chips:["watch for men under 1000","fresh groceries","laptop under 50000","books under 1000","home essentials"]}
         };
         const categoryOrder = ["sports","grocery","computers","books","home","all"];
-        const state = {category:"sports",colorMode:"light",query:"",page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,toastTimer:null};
+        const brandScaleLabels = {"small-scale":"Small-Scale",d2c:"D2C",mainstream:"Mainstream",luxury:"Luxury"};
+        const brandScaleOptions = [["","All brands"],["small-scale","Small-Scale"],["d2c","D2C"],["mainstream","Mainstream"],["luxury","Luxury"]];
+        const state = {category:"sports",colorMode:"light",query:"",brandName:"",brandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
         const $ = id => document.getElementById(id);
         const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
         const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:0});
@@ -638,6 +702,43 @@
             const el=$("toast"); el.textContent=message; el.classList.toggle("error",error); el.classList.add("show");
             clearTimeout(state.toastTimer); state.toastTimer=setTimeout(()=>el.classList.remove("show"),3500);
         }
+        function showOverlay(id,replace=false) {
+            if(replace&&state.overlays.length){
+                const previous=state.overlays[state.overlays.length-1];
+                hideOverlay(previous);
+                state.overlays[state.overlays.length-1]=id;
+                history.replaceState({...history.state,redStoreOverlay:id},"",location.href);
+            } else {
+                state.overlays.push(id);
+                history.pushState({...history.state,redStoreOverlay:id},"",location.href);
+            }
+            if(id==="cartDrawer"){
+                $("cartShade").hidden=false;$("cartDrawer").hidden=false;document.body.style.overflow="hidden";
+            } else if(!$(id).open) $(id).showModal();
+        }
+        function hideOverlay(id) {
+            if(id==="cartDrawer"){
+                $("cartShade").hidden=true;$("cartDrawer").hidden=true;document.body.style.overflow="";
+                return;
+            }
+            const dialog=$(id);
+            if(dialog?.open)dialog.close();
+            if(id==="productDialog")stop360Rotation();
+        }
+        function closeOverlay(id) {
+            const index=state.overlays.lastIndexOf(id);
+            if(index<0)return;
+            if(index===state.overlays.length-1&&history.state?.redStoreOverlay===id){
+                history.back();
+                return;
+            }
+            state.overlays.splice(index,1);
+            hideOverlay(id);
+        }
+        window.addEventListener("popstate",()=>{
+            const id=state.overlays.pop();
+            if(id)hideOverlay(id);
+        });
         function applyCategoryColors() {
             const data=categories[state.category], root=document.documentElement;
             root.style.setProperty("--primary",data.theme[0]);root.style.setProperty("--primary-hover",data.theme[1]);root.style.setProperty("--ring-color",data.theme[0]);
@@ -678,14 +779,44 @@
             $("categoryPills").innerHTML=categoryOrder.map(id=>`<button type="button" class="category-pill" data-category="${id}" aria-pressed="${id===state.category}"><span aria-hidden="true">${categories[id].icon}</span>${categories[id].label}</button>`).join("");
             setTheme(state.category);
         }
+        function renderBrandFilters() {
+            $("brandScalePills").innerHTML=brandScaleOptions.map(([scale,label])=>{
+                const active=state.brandScale===scale&&!state.brandName;
+                return `<button type="button" class="brand-pill${active?" active":""}" data-brand-scale="${scale}" aria-pressed="${active}">${label}</button>`;
+            }).join("");
+            $("brandNamePills").innerHTML=state.brands.length?state.brands.map(brand=>{
+                const selected=state.brandName===brand.brandName&&state.brandScale===brand.brandScale;
+                return `<button type="button" class="brand-pill brand-name-pill${selected?" active":""}" data-brand-name="${escapeHtml(brand.brandName)}" data-brand-scale="${escapeHtml(brand.brandScale)}" aria-pressed="${selected}">${escapeHtml(brand.brandName)} <small>${escapeHtml(brandScaleLabels[brand.brandScale]||"")}</small></button>`;
+            }).join(""):'<span class="brand-filter-empty">No listed brands in this selection yet.</span>';
+        }
+        async function loadBrands() {
+            const request=++state.brandRequest;
+            const params=new URLSearchParams({storeCategory:backendCategory(state.category)});
+            if(state.brandScale)params.set("brandScale",state.brandScale);
+            $("brandFilterMessage").textContent="Loading brands…";
+            try {
+                const result=await api(`/brands?${params}`);
+                if(request!==state.brandRequest)return;
+                state.brands=Array.isArray(result.brands)?result.brands:[];
+                $("brandFilterMessage").textContent=state.brands.length?`${state.brands.length} brands in this selection`:"No listed brands in this selection";
+                renderBrandFilters();
+            } catch(error) {
+                if(request!==state.brandRequest)return;
+                state.brands=[];
+                $("brandFilterMessage").textContent=`Brands unavailable: ${error.message}`;
+                renderBrandFilters();
+            }
+        }
         function discount(product) { return Number(product.mrp)>0?Math.max(0,Math.round((1-Number(product.price)/Number(product.mrp))*100)):0; }
         function card(product) {
             const id=escapeHtml(product._id), name=escapeHtml(product.name), image=escapeHtml(imageFor(product));
             const rating=Number(product.rating)?`<span>★ ${Number(product.rating).toFixed(1)} <small>(${Number(product.reviews||0).toLocaleString("en-IN")})</small></span>`:"<span>Not rated yet</span>";
+            const brandCaption=product.brandName?`<div class="brand-caption"><span>${escapeHtml(product.brandName)}</span>${product.brandBadge?`<span class="brand-badge">${escapeHtml(product.brandBadge)}</span>`:""}</div>`:"";
             return `<article class="product-card" data-product-card="${id}" tabindex="0">
                 <div class="product-visual"><span class="discount-badge">${discount(product)}% OFF</span><img src="${image}" alt="${name}" loading="lazy"></div>
                 <div class="product-content">
                     <div class="product-meta"><span>${escapeHtml(product.category||product.subLabel||"Product")}</span><span class="region-tag">${escapeHtml(product.region||"India")}</span></div>
+                    ${brandCaption}
                     <h3 class="product-title">${name}</h3>
                     <p class="product-description">${escapeHtml(product.description||"Explore product details and current availability.")}</p>
                     <div class="price-line"><strong class="price-current">${money(product.price)}</strong><del class="price-mrp">M.R.P. ${money(product.mrp)}</del><span class="price-off">${discount(product)}% OFF</span></div>
@@ -698,7 +829,8 @@
         function statusText() {
             const shown=state.products.size, total=state.total;
             $("resultStatus").innerHTML=state.loading?"Loading products…":`Showing <strong>${Math.min(shown,total)}</strong> of <strong>${total}</strong> matching results`;
-            $("queryStatus").textContent=state.query?`Search: “${state.query}”`:"";
+            const activeFilters=[state.query?`Search: “${state.query}”`:"",state.brandName?`Brand: ${state.brandName}`:"",state.brandScale?`Scale: ${brandScaleLabels[state.brandScale]||state.brandScale}`:""].filter(Boolean);
+            $("queryStatus").textContent=activeFilters.join(" · ");
             $("loadMore").hidden=!state.hasMore;
             $("allDone").hidden=state.hasMore||state.loading;
             $("allDone").textContent=`Showing all ${total} matching results`;
@@ -710,12 +842,14 @@
             state.loading=true;statusText();
             try {
                 const params=new URLSearchParams({q:state.query,category:state.category,page:String(state.page),pageSize:String(PAGE_SIZE)});
+                if(state.brandName)params.set("brandName",state.brandName);
+                if(state.brandScale)params.set("brandScale",state.brandScale);
                 const result=await api(`/products/search?${params}`);
                 if(request!==state.request)return;
                 const items=Array.isArray(result.items)?result.items:[];
                 items.forEach(item=>state.products.set(String(item._id),item));
                 state.total=Number(result.totalResults)||0;state.hasMore=Boolean(result.hasMore);state.page=Number(result.page)+1;
-                if(result.storeCategory){const detected=frontCategory(result.storeCategory);if(categories[detected]&&detected!==state.category){setTheme(detected);}}
+                if(result.storeCategory){const detected=frontCategory(result.storeCategory);if(categories[detected]&&detected!==state.category){setTheme(detected);loadBrands();}}
                 $("productGrid").innerHTML=state.products.size?Array.from(state.products.values()).map(card).join(""):'<div class="empty-state"><h3>No matching products</h3><p>Try another search or choose a different category.</p></div>';
             } catch(error) {
                 if(request===state.request){$("productGrid").innerHTML=`<div class="empty-state"><h3>Catalog unavailable</h3><p>${escapeHtml(error.message)}</p></div>`;state.hasMore=false;toast(error.message,true);}
@@ -741,22 +875,81 @@
             else {$("cartItems").innerHTML=entries.map(([id,item])=>{total+=Number(item.product.price)*item.quantity;return `<article class="cart-row"><div class="cart-thumb"><img src="${escapeHtml(imageFor(item.product))}" alt="${escapeHtml(item.product.name)}"></div><div><h3>${escapeHtml(item.product.name)}</h3><p>${money(item.product.price)} each</p><div class="quantity-controls"><button type="button" data-quantity="-1" data-id="${escapeHtml(id)}" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" data-id="${escapeHtml(id)}" aria-label="Increase quantity">+</button><button class="remove-link" type="button" data-remove="${escapeHtml(id)}">Remove</button></div></div><strong>${money(Number(item.product.price)*item.quantity)}</strong></article>`;}).join("");}
             $("cartSubtotal").textContent=money(total);updateBadge();
         }
-        function openCart(){renderCart();$("cartShade").hidden=false;$("cartDrawer").hidden=false;document.body.style.overflow="hidden";}
-        function closeCart(){$("cartShade").hidden=true;$("cartDrawer").hidden=true;document.body.style.overflow="";}
+        function openCart(){renderCart();showOverlay("cartDrawer");}
+        function closeCart(){closeOverlay("cartDrawer");}
         async function openDetails(id) {
             try {
                 const product=(await api(`/products/${encodeURIComponent(id)}`)).product;
                 state.products.set(String(product._id),product);
-                renderDetails(product);$("productDialog").showModal();
+                renderDetails(product);showOverlay("productDialog");
             } catch(error){toast(error.message,true);}
         }
         function renderDetails(product) {
+            stop360Rotation();
             const media=product.media||{}, images=[["frontUrl","Front"],["sideUrl","Side"],["backUrl","Back"]].filter(([key])=>media[key]);
             const first=images[0]?.[0], image=first?media[first]:imageFor(product);
             const angles=images.map(([key,label])=>`<button class="angle-button" type="button" data-angle="${escapeHtml(media[key])}"><img src="${escapeHtml(media[key])}" alt="">${label}</button>`).join("");
             const video=media.videoUrl?`<button class="angle-button" type="button" data-video="${escapeHtml(media.videoUrl)}">Play video</button>`:"";
-            const editor=state.developer?`<form class="dev-edit" id="livePriceForm" data-id="${escapeHtml(product._id)}"><label class="field-label">Live price ₹<input type="number" name="price" min="1" step="1" value="${Number(product.price)}" required></label><label class="field-label">M.R.P. ₹<input type="number" name="mrp" min="1" step="1" value="${Number(product.mrp)}" required></label><label class="field-label">Stock count<input type="number" name="stockCount" min="0" step="1" value="${Number(product.stockCount)}" required></label><button class="primary-button" type="submit">Update live price &amp; stock</button></form>`:"";
-            $("productDetail").innerHTML=`<div class="product-detail"><div><div class="detail-stage" id="detailStage"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}"></div><div class="angle-list">${angles}${video}</div></div><div class="detail-copy"><span class="section-kicker">${escapeHtml(product.category||product.subLabel||"Product")} · ${escapeHtml(product.region||"India")}</span><h2>${escapeHtml(product.name)}</h2><div class="rating-line">${Number(product.rating)?`★ ${Number(product.rating).toFixed(1)} (${Number(product.reviews||0).toLocaleString("en-IN")} ratings)`:"Not rated yet"}</div><div class="price-line"><strong class="price-current">${money(product.price)}</strong><del class="price-mrp">M.R.P. ${money(product.mrp)}</del><span class="price-off">${discount(product)}% OFF</span></div><small class="tax-note">Inclusive of all taxes</small><p class="detail-description"><strong>About this item</strong><br>${escapeHtml(product.description||"Product details are not available.")}</p><div class="detail-stock"><strong>${product.inStock?`${Number(product.stockCount).toLocaleString("en-IN")} in stock`:"Out of stock"}</strong><span>Region: ${escapeHtml(product.region||"India")}</span><span>Delivery estimates at checkout.</span></div><button class="primary-button" type="button" data-add="${escapeHtml(product._id)}" ${product.inStock?"":"disabled"}>Add to Cart</button>${editor}</div></div>`;
+            state.rotationFrames=Array.isArray(media.rotationUrls)&&media.rotationUrls.length
+                ?media.rotationUrls.filter(url=>typeof url==="string"&&url)
+                :images.map(([key])=>media[key]).filter(Boolean);
+            state.rotationFrames=[...new Set(state.rotationFrames)];
+            state.rotationAngle=0;
+            const scaleChoice=product.brandScaleMode==="manual"?product.brandScale:"auto";
+            const scaleOptions=[["auto","Auto-detect"],["small-scale","Small-Scale"],["d2c","D2C"],["mainstream","Mainstream"],["luxury","Luxury"]];
+            const editor=state.developer?`<form class="dev-edit" id="livePriceForm" data-id="${escapeHtml(product._id)}"><label class="field-label">Live price ₹<input type="number" name="price" min="1" step="1" value="${Number(product.price)}" required></label><label class="field-label">M.R.P. ₹<input type="number" name="mrp" min="1" step="1" value="${Number(product.mrp)}" required></label><label class="field-label">Stock count<input type="number" name="stockCount" min="0" step="1" value="${Number(product.stockCount)}" required></label><label class="field-label">Brand scale override<select name="brandScale">${scaleOptions.map(([scale,label])=>`<option value="${scale}" ${scale===scaleChoice?"selected":""}>${label}</option>`).join("")}</select></label><button class="primary-button" type="submit">Update price, stock &amp; scale</button></form><button class="secondary-button" type="button" data-product-delete="${escapeHtml(product._id)}">Delete product</button>`:"";
+            const specs=product.specifications||{};
+            const value=key=>escapeHtml(specs[key]||"Not provided");
+            const grocery=product.storeCategory==="grocery";
+            const brandName=product.brandName||specs.brand||"Not provided";
+            const brandScale=product.brandScale?`${brandScaleLabels[product.brandScale]||product.brandScale}${product.brandBadge?` · ${product.brandBadge}`:""}`:"Not provided";
+            const detailRows=[
+                ["Brand Name",escapeHtml(brandName)],
+                ["Brand Scale",escapeHtml(brandScale)],
+                ["Manufacturing Date (Mfg. Date)",value("mfgDate")],
+                [grocery?"Best Before / Expiry Date":"Model Release Year",value(grocery?"expiryOrWarranty":"modelReleaseYear")],
+                ["Brand Origin (City / State / Country)",escapeHtml(product.brandOrigin||"Not provided")],
+                ["Brand / Manufacturer Details",value("brand")],
+                ["Country of Origin",value("countryOfOrigin")],
+                ["Regional Source",escapeHtml(product.region||"Not provided")],
+                ["Material / Build / Ingredients",value("material")],
+                ["Dimensions & Net Weight / Quantity",value("dimensionsWeight")],
+                ["Warranty / Guarantee Period",value("warrantyPeriod")],
+                ["Care / Usage Instructions",value("careInstructions")],
+                ["SKU / Model Number",value("sku")],
+                ["In-Box / Package Contents",value("inBoxContents")]
+            ];
+            const specificationTable=detailRows.map(([label,content])=>`<tr><th scope="row">${label}</th><td>${content}</td></tr>`).join("");
+            const noSpin=state.rotationFrames.length<2;
+            $("productDetail").innerHTML=`<div class="product-detail"><div><div class="detail-stage" id="detailStage"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}"></div><div class="angle-list">${angles}<button class="angle-button" type="button" data-360-view>360° View</button>${video}</div><div class="spin-controls" id="spinControls" hidden><label class="spin-range-row"><span>0°</span><input id="rotationSlider" type="range" min="0" max="359" value="0" aria-label="Rotate product view"><output id="rotationDegree" for="rotationSlider">0°</output><span>360°</span></label><label class="spin-toggle"><input id="autoRotate" type="checkbox" ${noSpin?"disabled":""}> Auto-Rotate (360° Spin)</label>${noSpin?'<p class="spin-note">Add at least two hosted product angle or rotation-frame images to enable 360° rotation.</p>':'<p class="spin-note">Drag the product image or move the slider to rotate through the available views.</p>'}</div></div><div class="detail-copy"><span class="section-kicker">${escapeHtml(product.category||product.subLabel||"Product")} · ${escapeHtml(product.region||"India")}</span><h2>${escapeHtml(product.name)}</h2><div class="rating-line">${Number(product.rating)?`★ ${Number(product.rating).toFixed(1)} (${Number(product.reviews||0).toLocaleString("en-IN")} ratings)`:"Not rated yet"}</div><div class="price-line"><strong class="price-current">${money(product.price)}</strong><del class="price-mrp">M.R.P. ${money(product.mrp)}</del><span class="price-off">${discount(product)}% OFF</span></div><small class="tax-note">Inclusive of all taxes</small><p class="detail-description"><strong>About this item</strong><br>${escapeHtml(product.description||"Product details are not available.")}</p><div class="detail-stock"><strong>${product.inStock?`${Number(product.stockCount).toLocaleString("en-IN")} in stock`:"Out of stock"}</strong><span>Region: ${escapeHtml(product.region||"India")}</span><span>Delivery estimates at checkout.</span></div><button class="primary-button" type="button" data-add="${escapeHtml(product._id)}" ${product.inStock?"":"disabled"}>Add to Cart</button>${editor}</div><section class="specifications" aria-labelledby="specificationsHeading"><h3 id="specificationsHeading">Technical Specifications &amp; Product Details</h3><div class="spec-table-wrap"><table class="spec-table"><tbody>${specificationTable}</tbody></table></div></section></div>`;
+            $("rotationSlider").disabled=noSpin;
+            const stage=$("detailStage");
+            stage.addEventListener("pointerdown",event=>{
+                if($("spinControls").hidden||noSpin||event.target.closest("input"))return;
+                stage.dataset.dragX=String(event.clientX);stage.setPointerCapture(event.pointerId);
+            });
+            stage.addEventListener("pointermove",event=>{
+                if(!stage.hasPointerCapture(event.pointerId)||!stage.dataset.dragX)return;
+                const delta=event.clientX-Number(stage.dataset.dragX);stage.dataset.dragX=String(event.clientX);
+                set360Angle(state.rotationAngle-delta);
+            });
+            stage.addEventListener("pointerup",()=>{delete stage.dataset.dragX;});
+            stage.addEventListener("pointercancel",()=>{delete stage.dataset.dragX;});
+        }
+        function render360Frame() {
+            const slider=$("rotationSlider"), image=$("detail360Image"), degree=$("rotationDegree");
+            if(!slider||!image||!degree||!state.rotationFrames.length)return;
+            const index=Math.floor((state.rotationAngle%360)/360*state.rotationFrames.length)%state.rotationFrames.length;
+            image.src=state.rotationFrames[index];
+            slider.value=String(state.rotationAngle%360);
+            degree.value=`${state.rotationAngle%360}°`;degree.textContent=degree.value;
+        }
+        function set360Angle(value) {
+            state.rotationAngle=(Math.round(Number(value))%360+360)%360;
+            render360Frame();
+        }
+        function stop360Rotation() {
+            if(state.rotationTimer){clearInterval(state.rotationTimer);state.rotationTimer=null;}
         }
         let otpCountdownInterval = null;
         function setAuthTab(register) {
@@ -772,8 +965,9 @@
         function showAccount(user) {
             state.user=user;state.developer=Boolean(user&&["developer","admin"].includes(user.role));
             $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("otpPanel").hidden=true;$("authSwitch").hidden=true;$("signedInPanel").hidden=!user;
+            $("adminPanelOpen").hidden=!state.developer;
             if(user){
-                $("signedInText").textContent=`${user.fullName} · ${user.email}${state.developer?" · Developer access enabled":""}`;
+                $("signedInText").textContent=`${user.fullName} · ${user.email}${state.developer?" · Admin access enabled":""}`;
                 if(["light","dark"].includes(user.themePreference))setColorMode(user.themePreference);
             }
         }
@@ -812,7 +1006,7 @@
             }
             const message=$("themePreferenceMessage");
             if(!message.textContent)message.textContent=state.user?"Your appearance preference is saved to your account.":"Sign in to save your appearance preference to your profile.";
-            $("settingsDialog").showModal();
+            showOverlay("settingsDialog");
         }
         async function submitFeedback(form) {
             const button=form.querySelector('button[type="submit"]'), message=$("feedbackMessage");
@@ -862,7 +1056,7 @@
         async function googleSignIn(credential) {
             try {
                 const result=await api("/auth/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential,remember:$("loginForm").elements.remember.checked})});
-                showAccount(result.user);$("accountDialog").close();toast("Signed in with Google.");
+                showAccount(result.user);closeOverlay("accountDialog");toast("Signed in with Google.");
             } catch(error){$("loginMessage").textContent=error.message;$("registerMessage").textContent=error.message;}
         }
         async function initializeGoogleSignIn() {
@@ -886,40 +1080,79 @@
             try {await api("/auth/account",{method:"DELETE"});state.user=null;state.developer=false;showAccount(null);$("signedInPanel").hidden=true;$("authSwitch").hidden=false;setAuthTab(false);toast("Your account was deleted.");}
             catch(error){toast(error.message,true);}finally{button.disabled=false;}
         }
-        async function unlockDeveloper(form) {
-            const button=form.querySelector('button[type="submit"]');button.disabled=true;const message=$("devUnlockMessage");message.textContent="";
-            try {const result=await api("/auth/developer-unlock",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({passkey:new FormData(form).get("passkey")})});showAccount(result.user);$("devUnlockDialog").close();$("vendorDialog").showModal();toast("Developer access unlocked.");}
-            catch(error){message.textContent=error.message;}finally{button.disabled=false;form.reset();}
-        }
         async function submitVendor(form) {
             if(!state.developer){toast("Developer access is required.",true);return;}
             const button=form.querySelector('button[type="submit"]');button.disabled=true;$("vendorMessage").textContent="";
-            try {const result=await api("/products",{method:"POST",body:new FormData(form)});form.reset();$("vendorDialog").close();toast(`${result.product.name} saved to the catalog.`);state.query="";$("searchInput").value="";await loadProducts(true);}
+            try {const result=await api("/products",{method:"POST",body:new FormData(form)});form.reset();closeOverlay("vendorDialog");toast(`${result.product.name} saved to the catalog.`);state.category="all";state.query="";state.brandName="";state.brandScale="";$("searchInput").value="";setTheme("all");renderBrandFilters();loadBrands();await loadProducts(true);}
             catch(error){$("vendorMessage").textContent=error.message;}finally{button.disabled=false;}
         }
         async function updateProduct(form) {
             if(!state.developer){toast("Developer access is required.",true);return;}
-            const body=Object.fromEntries(new FormData(form).entries());for(const key of Object.keys(body))body[key]=Number(body[key]);
+            const body=Object.fromEntries(new FormData(form).entries());for(const key of Object.keys(body))if(key!=="brandScale")body[key]=Number(body[key]);
             const button=form.querySelector('button[type="submit"]');button.disabled=true;
-            try {const {product}=await api(`/products/${encodeURIComponent(form.dataset.id)}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});state.products.set(String(product._id),product);renderDetails(product);await loadProducts(true);toast("Price and stock were updated in the catalog.");}
+            try {const {product}=await api(`/products/${encodeURIComponent(form.dataset.id)}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});state.products.set(String(product._id),product);renderDetails(product);loadBrands();await loadProducts(true);toast("Price, stock and brand scale were updated in the catalog.");}
             catch(error){toast(error.message,true);}finally{button.disabled=false;}
         }
-        function closeDialog(id){const dialog=$(id);if(dialog?.open)dialog.close();}
+        async function deleteProduct(id) {
+            if(!state.developer){toast("Admin access is required.",true);return;}
+            if(!window.confirm("Permanently delete this catalog product? This cannot be undone."))return;
+            try {
+                await api(`/products/${encodeURIComponent(id)}`,{method:"DELETE"});
+                state.products.delete(id);state.cart.delete(id);renderCart();
+                if(state.brandName){state.brandName="";renderBrandFilters();}
+                closeOverlay("productDialog");loadBrands();await loadProducts(true);toast("Product deleted from the catalog.");
+            } catch(error){toast(error.message,true);}
+        }
+        function closeDialog(id){closeOverlay(id);}
         renderCategoryPills();
+        renderBrandFilters();
         setColorMode("light");
-        $("categoryPills").addEventListener("click",event=>{const button=event.target.closest("[data-category]");if(!button)return;setTheme(button.dataset.category);state.query="";$("searchInput").value="";loadProducts(true);});
+        $("categoryPills").addEventListener("click",event=>{const button=event.target.closest("[data-category]");if(!button)return;setTheme(button.dataset.category);state.query="";state.brandName="";$("searchInput").value="";renderBrandFilters();loadBrands();loadProducts(true);});
+        $("brandScalePills").addEventListener("click",event=>{
+            const button=event.target.closest("[data-brand-scale]");if(!button)return;
+            const scale=button.dataset.brandScale;
+            state.brandScale=state.brandScale===scale&&!state.brandName?"":scale;
+            state.brandName="";
+            renderBrandFilters();loadBrands();loadProducts(true);
+        });
+        $("brandNamePills").addEventListener("click",event=>{
+            const button=event.target.closest("[data-brand-name]");if(!button)return;
+            const selected=state.brandName===button.dataset.brandName;
+            state.brandName=selected?"":button.dataset.brandName;
+            state.brandScale=selected?state.brandScale:button.dataset.brandScale;
+            renderBrandFilters();loadBrands();loadProducts(true);
+        });
         $("quickChips").addEventListener("click",event=>{const button=event.target.closest("[data-query]");if(button)submitSearch(button.dataset.query);});
         $("searchForm").addEventListener("submit",event=>{event.preventDefault();submitSearch();});
         $("clearSearch").addEventListener("click",()=>submitSearch(""));
         $("loadMore").addEventListener("click",()=>{if(state.hasMore&&!state.loading)loadProducts(false);});
         $("productGrid").addEventListener("click",event=>{const add=event.target.closest("[data-add]");if(add){addToCart(add.dataset.add);return;}const details=event.target.closest("[data-details]");if(details){openDetails(details.dataset.details);return;}const card=event.target.closest("[data-product-card]");if(card)openDetails(card.dataset.productCard);});
         $("productGrid").addEventListener("keydown",event=>{const card=event.target.closest("[data-product-card]");if(card&&event.target===card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openDetails(card.dataset.productCard);}});
-        $("productDetail").addEventListener("click",event=>{const angle=event.target.closest("[data-angle]");if(angle)$("detailStage").innerHTML=`<img src="${escapeHtml(angle.dataset.angle)}" alt="Product view">`;const video=event.target.closest("[data-video]");if(video)$("detailStage").innerHTML=`<video controls playsinline src="${escapeHtml(video.dataset.video)}"></video>`;const add=event.target.closest("[data-add]");if(add)addToCart(add.dataset.add);});
+        $("productDetail").addEventListener("click",event=>{
+            const stage=$("detailStage"),angle=event.target.closest("[data-angle]");
+            const remove=event.target.closest("[data-product-delete]");if(remove){deleteProduct(remove.dataset.productDelete);return;}
+            if(angle){stop360Rotation();$("spinControls").hidden=true;stage.classList.remove("is-spinnable");stage.innerHTML=`<img src="${escapeHtml(angle.dataset.angle)}" alt="Product view">`;return;}
+            const video=event.target.closest("[data-video]");
+            if(video){stop360Rotation();$("spinControls").hidden=true;stage.classList.remove("is-spinnable");stage.innerHTML=`<video controls playsinline src="${escapeHtml(video.dataset.video)}"></video>`;return;}
+            if(event.target.closest("[data-360-view]")){
+                stop360Rotation();$("spinControls").hidden=false;stage.classList.add("is-spinnable");
+                stage.innerHTML='<img id="detail360Image" src="" alt="Rotating product view">';
+                render360Frame();return;
+            }
+            const add=event.target.closest("[data-add]");if(add)addToCart(add.dataset.add);
+        });
+        $("productDetail").addEventListener("input",event=>{if(event.target.id==="rotationSlider")set360Angle(event.target.value);});
+        $("productDetail").addEventListener("change",event=>{
+            if(event.target.id!=="autoRotate")return;
+            stop360Rotation();
+            if(event.target.checked)state.rotationTimer=setInterval(()=>set360Angle(state.rotationAngle+3),80);
+        });
         $("productDetail").addEventListener("submit",event=>{if(event.target.id==="livePriceForm"){event.preventDefault();updateProduct(event.target);}});
         $("cartOpen").addEventListener("click",openCart);$("cartClose").addEventListener("click",closeCart);$("cartShade").addEventListener("click",closeCart);
         $("cartItems").addEventListener("click",event=>{const remove=event.target.closest("[data-remove]");if(remove){state.cart.delete(remove.dataset.remove);renderCart();return;}const quantity=event.target.closest("[data-quantity]");if(quantity){const id=quantity.dataset.id,item=state.cart.get(id);if(!item)return;const next=item.quantity+Number(quantity.dataset.quantity);if(next<=0)state.cart.delete(id);else if(next<=Number(item.product.stockCount))state.cart.set(id,{...item,quantity:next});else toast("Only the available stock can be added.",true);renderCart();}});
         $("checkoutButton").addEventListener("click",()=>toast("Checkout is not enabled yet."));
-        $("accountOpen").addEventListener("click",()=>{$("accountDialog").showModal();if(state.user)showAccount(state.user);else{$("authSwitch").hidden=false;setAuthTab(false);}});
+        $("accountOpen").addEventListener("click",()=>{showOverlay("accountDialog");if(state.user)showAccount(state.user);else{$("authSwitch").hidden=false;setAuthTab(false);}});
+        $("adminPanelOpen").addEventListener("click",()=>{if(!state.developer){toast("Admin access is required.",true);return;}$("vendorMessage").textContent="";showOverlay("vendorDialog");});
         $("settingsOpen").addEventListener("click",openSettings);
         $("lightModeButton").addEventListener("click",()=>chooseColorMode("light"));
         $("darkModeButton").addEventListener("click",()=>chooseColorMode("dark"));
@@ -932,15 +1165,17 @@
         $("otpBackButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch(error){console.warn("Could not clear the pending sign-in attempt:",error.message);}clearInterval(otpCountdownInterval);otpCountdownInterval=null;setAuthTab(false);});
         $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});state.user=null;state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
         $("deleteAccountButton").addEventListener("click",deleteAccount);
-        $("devOpen").addEventListener("click",()=>{$("devUnlockMessage").textContent="";$("devUnlockDialog").showModal();});
-        $("devUnlockForm").addEventListener("submit",event=>{event.preventDefault();unlockDeveloper(event.currentTarget);});
         $("vendorForm").addEventListener("submit",event=>{event.preventDefault();submitVendor(event.currentTarget);});
         document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeDialog(button.dataset.close)));
-        document.querySelectorAll("dialog.modal").forEach(dialog=>dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();}));
+        document.querySelectorAll("[data-view-back]").forEach(button=>button.addEventListener("click",()=>closeOverlay(button.dataset.viewBack)));
+        document.querySelectorAll("dialog.modal").forEach(dialog=>{
+            dialog.addEventListener("cancel",event=>{event.preventDefault();closeOverlay(dialog.id);});
+            dialog.addEventListener("click",event=>{if(event.target===dialog)closeOverlay(dialog.id);});
+        });
         $("menuToggle").addEventListener("click",()=>{const open=$("mobileNav").classList.toggle("is-open");$("menuToggle").setAttribute("aria-expanded",String(open));$("menuToggle").setAttribute("aria-label",open?"Close menu":"Open menu");});
         $("mobileNav").addEventListener("click",event=>{if(event.target.closest("a")){$("mobileNav").classList.remove("is-open");$("menuToggle").setAttribute("aria-expanded","false");}});
-        document.addEventListener("keydown",event=>{if(event.ctrlKey&&event.shiftKey&&event.key.toLowerCase()==="d"){event.preventDefault();$("devUnlockDialog").showModal();}if(event.key==="Escape")closeCart();});
-        loadIdentity();loadProducts(true);initializeGoogleSignIn();
+        document.addEventListener("keydown",event=>{if(event.key==="Escape"&&state.overlays[state.overlays.length-1]==="cartDrawer")closeCart();});
+        loadIdentity();loadBrands();loadProducts(true);initializeGoogleSignIn();
     </script>
 </body>
 </html>

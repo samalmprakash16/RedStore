@@ -9,7 +9,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import authRouter from "./auth.js";
 import feedbackRouter from "./feedback.js";
-import productsRouter, {requireSession} from "./products.js";
+import productsRouter, {listBrands, requireSession} from "./products.js";
 import User from "./models/User.js";
 import {connectDatabase, disconnectDatabase} from "./db.js";
 
@@ -50,8 +50,8 @@ app.use(helmet({
             scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com", "https://accounts.google.com/gsi/client"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net"],
             fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"],
-            imgSrc: ["'self'", "data:", "blob:"],
-            mediaSrc: ["'self'", "blob:"],
+            imgSrc: ["'self'", "https:", "data:", "blob:"],
+            mediaSrc: ["'self'", "https:", "blob:"],
             connectSrc: ["'self'", "https://accounts.google.com", "https://oauth2.googleapis.com"],
             objectSrc: ["'none'"],
             frameAncestors: ["'self'"],
@@ -139,6 +139,7 @@ app.use("/api/feedback", (req, res, next) => {
     }
     return next();
 }, feedbackRouter);
+app.get("/api/brands", listBrands);
 app.use("/api/products", (req, res, next) => {
     if (mongoose.connection.readyState !== 1) {
         return res.status(503).json({error: "The product database is not connected. Check MONGODB_URI and MongoDB availability."});

@@ -11,6 +11,46 @@ export async function connectDatabase(uri) {
         await Product.insertMany(starterCatalog, {ordered: true});
         console.info(`Seeded MongoDB with ${starterCatalog.length} RedStore products.`);
     }
+    await Product.updateMany(
+        {specifications: {$exists: false}},
+        {$set: {specifications: {
+            mfgDate: "",
+            expiryOrWarranty: "",
+            modelReleaseYear: "",
+            brand: "",
+            countryOfOrigin: "",
+            material: "",
+            dimensionsWeight: "",
+            warrantyPeriod: "",
+            careInstructions: "",
+            sku: "",
+            inBoxContents: ""
+        }}}
+    );
+    await Product.updateMany(
+        {"media.rotationUrls": {$exists: false}},
+        {$set: {"media.rotationUrls": []}}
+    );
+    await Product.collection.updateMany(
+        {brandName: {$exists: false}},
+        [{$set: {brandName: {$ifNull: ["$specifications.brand", ""]}}}]
+    );
+    await Product.updateMany(
+        {brandScale: {$exists: false}},
+        {$set: {brandScale: "", brandScaleMode: "auto"}}
+    );
+    await Product.updateMany(
+        {brandScaleMode: {$exists: false}},
+        {$set: {brandScaleMode: "auto"}}
+    );
+    await Product.updateMany(
+        {brandOrigin: {$exists: false}},
+        {$set: {brandOrigin: ""}}
+    );
+    await Product.updateMany(
+        {brandBadge: {$exists: false}},
+        {$set: {brandBadge: ""}}
+    );
 
     const email = String(process.env.DEVELOPER_EMAIL || "").trim().toLowerCase();
     const password = String(process.env.DEVELOPER_PASSWORD || "");
@@ -25,7 +65,7 @@ export async function connectDatabase(uri) {
                 role: "developer"
             });
             console.info("Created the configured RedStore developer account.");
-        } else if (existing.role !== "developer") {
+        } else if (!["developer", "admin"].includes(existing.role)) {
             existing.role = "developer";
             await existing.save();
             console.info("Granted the configured RedStore account developer access.");

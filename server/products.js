@@ -7,6 +7,7 @@ import multer from "multer";
 import Product from "./models/Product.js";
 import {analyzeVendorSubmission} from "./analyzer.js";
 import {parseSearchQuery, rankProducts} from "./search.js";
+import {BRAND_BADGES, BRAND_SCALES, classifyBrandScale, normalizeBrandScale} from "./brand.js";
 
 const router = Router();
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,7 +28,22 @@ const upload = multer({
             callback(null, `${randomUUID()}${mediaExtensions[file.mimetype]}`);
         }
     }),
-    limits: {fileSize: 100 * 1024 * 1024, files: 4, fields: 20, fieldSize: 8000},
+    limits: {fileSize: 100 * 1024 * 1024, files: 4, fields: 32, fieldSize: 8000},
+    fileFilter: (_req, file, callback) => {
+        if (!acceptedMimes.has(file.mimetype)) {
+            const error = new Error("Upload JPEG, PNG, WebP or AVIF photos and MP4, WebM or MOV videos only.");
+            error.status = 400;
+            return callback(error);
+        }
+        return callback(null, true);
+    }
+}).fields([
+    {name: "front", maxCount: 1}, {name: "side", maxCount: 1},
+    {name: "back", maxCount: 1}, {name: "video", maxCount: 1}
+]);
+const memoryUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: {fileSize: 5 * 1024 * 1024, files: 4, fields: 30, fieldSize: 8000},
     fileFilter: (_req, file, callback) => {
         if (!acceptedMimes.has(file.mimetype)) {
             const error = new Error("Upload JPEG, PNG, WebP or AVIF photos and MP4, WebM or MOV videos only.");
@@ -57,12 +73,85 @@ function mediaUrl(file) {
     return file ? `/media/${encodeURIComponent(file.filename)}` : "";
 }
 
+export function validMediaUrl(value, fieldName = "Media URL") {
+    const candidate = String(value || "").trim();
+    if (!candidate) return "";
+    if (/^\/images\/[\w .()-]+$/i.test(candidate) || /^\/media\/[\w.-]+$/i.test(candidate)) {
+        return candidate;
+    }
+    let parsed;
+    try {
+        parsed = new URL(candidate);
+    } catch {
+        const error = new Error(`${fieldName} must be a secure HTTPS cloud URL or a supported local media path.`);
+        error.status = 400;
+        throw error;
+    }
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+        const error = new Error(`${fieldName} must be a secure HTTPS URL without embedded credentials.`);
+        error.status = 400;
+        throw error;
+    }
+    return parsed.href;
+}
+
+export function parseRotationUrls(value) {
+    const values = Array.isArray(value) ? value : String(value || "").split(/[\n,]+/);
+    const urls = values.map(item => validMediaUrl(item, "360° frame URL")).filter(Boolean);
+    if (urls.length > 36) {
+        const error = new Error("Provide no more than 36 rotation frame URLs.");
+        error.status = 400;
+        throw error;
+    }
+    return urls;
+}
+
+async function removeTemporaryUploads(files) {
+    await Promise.all(files.filter(file => file.path).map(file =>
+        fs.unlink(file.path).catch(error => {
+            console.error("Could not remove a temporary product upload.", error);
+        })
+    ));
+}
+
+function parseVendorMedia(req, res, next) {
+    if (!req.is("multipart/form-data")) return next();
+    const parse = process.env.VERCEL ? memoryUpload : upload;
+    if (!process.env.VERCEL) {
+        fs.mkdir(mediaDirectory, {recursive: true}).then(() => {
+            parse(req, res, error => {
+                if (error) {
+                    removeTemporaryUploads(Object.values(req.files || {}).flat())
+                        .then(() => next(error))
+                        .catch(next);
+                    return;
+                }
+                return next();
+            });
+        }).catch(next);
+        return;
+    }
+    parse(req, res, error => {
+        if (error) return next(error);
+        const files = Object.values(req.files || {}).flat();
+        if (files.length) {
+            return res.status(503).json({
+                error: "This Vercel deployment accepts cloud media URLs, not uploaded files. Add HTTPS image/video URLs instead."
+            });
+        }
+        return next();
+    });
+}
+
 router.get("/search", async (req, res) => {
     const q = String(req.query.q || "").trim().slice(0, 180);
     const category = String(req.query.category || "").trim().slice(0, 60);
     const requestedStoreCategory = String(req.query.storeCategory || "").trim();
     const storeCategory = ["sports", "grocery", "tech", "books", "home", "all"].includes(requestedStoreCategory)
         ? requestedStoreCategory : "";
+    const requestedBrandScale = String(req.query.brandScale || "").trim();
+    const brandScale = BRAND_SCALES.includes(requestedBrandScale) ? requestedBrandScale : "";
+    const brandName = String(req.query.brandName || "").trim().slice(0, 120);
     const page = Math.max(1, Math.floor(Number(req.query.page) || 1));
     const pageSize = Math.min(50, Math.max(1, Math.floor(Number(req.query.pageSize) || 8)));
     const parsed = parseSearchQuery(q);
@@ -79,6 +168,8 @@ router.get("/search", async (req, res) => {
     if (parsed.maxPrice !== null) filters.price = {$lte: parsed.maxPrice};
     if (parsed.gender) filters.gender = {$in: [parsed.gender, "unisex"]};
     if (parsed.tier) filters.tier = parsed.tier;
+    if (brandScale || parsed.brandScale) filters.brandScale = brandScale || parsed.brandScale;
+    if (brandName) filters.brandName = new RegExp(`^${brandName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
 
     const candidates = await Product.find(filters).lean();
     const ranked = rankProducts(candidates, parsed);
@@ -102,6 +193,38 @@ router.get("/search", async (req, res) => {
     });
 });
 
+export async function listBrands(req, res) {
+    const requestedStoreCategory = String(req.query.storeCategory || "").trim();
+    const storeCategory = ["sports", "grocery", "tech", "books", "home"].includes(requestedStoreCategory)
+        ? requestedStoreCategory : "";
+    const requestedScale = String(req.query.brandScale || "").trim();
+    const match = {
+        brandName: {$type: "string", $ne: ""},
+        brandScale: {$in: BRAND_SCALES}
+    };
+    if (storeCategory) match.storeCategory = storeCategory;
+    if (BRAND_SCALES.includes(requestedScale)) match.brandScale = requestedScale;
+    const brands = await Product.aggregate([
+        {$match: match},
+        {$group: {
+            _id: {
+                name: {$toLower: {$trim: {input: "$brandName"}}},
+                scale: "$brandScale"
+            },
+            brandName: {$first: "$brandName"},
+            brandScale: {$first: "$brandScale"},
+            brandOrigin: {$first: "$brandOrigin"},
+            brandBadge: {$first: "$brandBadge"},
+            productCount: {$sum: 1}
+        }},
+        {$sort: {brandScale: 1, brandName: 1}},
+        {$project: {_id: 0, brandName: 1, brandScale: 1, brandOrigin: 1, brandBadge: 1, productCount: 1}}
+    ]);
+    return res.json({brands});
+}
+
+router.get("/brands", listBrands);
+
 router.get("/:id", async (req, res) => {
     if (!/^[a-f\d]{24}$/i.test(req.params.id)) return res.status(404).json({error: "Product not found."});
     const product = await Product.findById(req.params.id).lean();
@@ -109,59 +232,45 @@ router.get("/:id", async (req, res) => {
     return res.json({product});
 });
 
-router.post("/", requireSession, requireDeveloper, async (req, res, next) => {
-    if (process.env.VERCEL) {
-        return res.status(503).json({
-            error: "Vendor media uploads need persistent object storage, which is not configured for this Vercel deployment."
-        });
-    }
-    try {
-        await fs.mkdir(mediaDirectory, {recursive: true});
-        return next();
-    } catch (error) {
-        return next(error);
-    }
-}, (req, res, next) => {
-    upload(req, res, async error => {
-        if (error) {
-            const files = Object.values(req.files || {}).flat();
-            await Promise.all(files.map(file => fs.unlink(file.path).catch(cleanupError => {
-                console.error("Could not remove a rejected media upload.", cleanupError);
-            })));
-            return next(error);
-        }
-        return next();
-    });
-}, async (req, res) => {
+router.post("/", requireSession, requireDeveloper, parseVendorMedia, async (req, res) => {
     const files = Object.values(req.files || {}).flat();
     try {
-        if (!req.files?.front?.[0] || !req.files?.side?.[0] || !req.files?.back?.[0]) {
-            await Promise.all(files.map(file => fs.unlink(file.path)));
-            return res.status(400).json({error: "Upload front, side, and back product photos. Video is optional."});
+        const categoryOverride = String(req.body.storeCategory || "auto").trim().toLowerCase();
+        const scaleOverride = String(req.body.brandScale || "auto").trim();
+        if (categoryOverride !== "auto" &&
+            !["sports", "grocery", "tech", "books", "home"].includes(categoryOverride)) {
+            await removeTemporaryUploads(files);
+            return res.status(400).json({error: "Choose Auto-detect or a supported product category."});
+        }
+        if (scaleOverride !== "auto" && scaleOverride !== "" && !normalizeBrandScale(scaleOverride)) {
+            await removeTemporaryUploads(files);
+            return res.status(400).json({error: "Choose Auto-detect or one of the supported brand scales."});
         }
         const submission = analyzeVendorSubmission(req.body, files);
+        const media = {
+            frontUrl: validMediaUrl(req.body.frontUrl, "Front image URL") || mediaUrl(req.files?.front?.[0]),
+            sideUrl: validMediaUrl(req.body.sideUrl, "Side image URL") || mediaUrl(req.files?.side?.[0]),
+            backUrl: validMediaUrl(req.body.backUrl, "Back image URL") || mediaUrl(req.files?.back?.[0]),
+            videoUrl: validMediaUrl(req.body.videoUrl, "Video URL") || mediaUrl(req.files?.video?.[0]),
+            rotationUrls: parseRotationUrls(req.body.rotationUrls)
+        };
+        if (!media.frontUrl) {
+            await removeTemporaryUploads(files);
+            return res.status(400).json({error: "Provide a front image URL or upload a front photo. Side and back views are optional."});
+        }
         if (!submission.name || !submission.region || !submission.category ||
+            !submission.brandName || !submission.brandScale ||
             !Number.isFinite(submission.price) || submission.price <= 0 ||
             !Number.isFinite(submission.mrp) || submission.mrp < submission.price ||
             !Number.isInteger(submission.stockCount) || submission.stockCount < 0 ||
             !submission.priceRange || !String(req.body.rawDetails || "").trim()) {
-            await Promise.all(files.map(file => fs.unlink(file.path).catch(cleanupError => {
-                console.error("Could not remove an invalid product upload.", cleanupError);
-            })));
-            return res.status(400).json({error: "Complete the required product, region, pricing, stock, and vendor-details fields."});
+            await removeTemporaryUploads(files);
+            return res.status(400).json({error: "Complete the required product, brand name and scale, region, pricing, stock, and vendor-details fields."});
         }
-        const media = {
-            frontUrl: mediaUrl(req.files?.front?.[0]),
-            sideUrl: mediaUrl(req.files?.side?.[0]),
-            backUrl: mediaUrl(req.files?.back?.[0]),
-            videoUrl: mediaUrl(req.files?.video?.[0])
-        };
         const product = await Product.create({...submission, media});
         return res.status(201).json({product});
     } catch (error) {
-        await Promise.all(files.map(file => fs.unlink(file.path).catch(cleanupError => {
-            console.error("Could not remove an unreferenced media upload.", cleanupError);
-        })));
+        await removeTemporaryUploads(files);
         throw error;
     }
 });
@@ -172,8 +281,13 @@ router.patch("/:id", requireSession, requireDeveloper, async (req, res) => {
     if (req.body.price !== undefined) updates.price = Number(req.body.price);
     if (req.body.mrp !== undefined) updates.mrp = Number(req.body.mrp);
     if (req.body.stockCount !== undefined) updates.stockCount = Number(req.body.stockCount);
-    if (!Object.keys(updates).length || Object.values(updates).some(value => !Number.isFinite(value))) {
-        return res.status(400).json({error: "Provide at least one valid price, M.R.P., or stock update."});
+    const requestedScale = req.body.brandScale === undefined ? undefined : String(req.body.brandScale);
+    if (requestedScale !== undefined && requestedScale !== "auto" && !normalizeBrandScale(requestedScale)) {
+        return res.status(400).json({error: "Choose Auto-detect or one of the supported brand scales."});
+    }
+    if ((!Object.keys(updates).length && requestedScale === undefined) ||
+        Object.values(updates).some(value => !Number.isFinite(value))) {
+        return res.status(400).json({error: "Provide a valid price, M.R.P., stock count, or brand scale update."});
     }
     const existing = await Product.findById(req.params.id);
     if (!existing) return res.status(404).json({error: "Product not found."});
@@ -187,8 +301,35 @@ router.patch("/:id", requireSession, requireDeveloper, async (req, res) => {
     existing.mrp = mrp;
     existing.stockCount = stockCount;
     existing.inStock = stockCount > 0;
+    if (requestedScale !== undefined) {
+        existing.brandScaleMode = requestedScale === "auto" ? "auto" : "manual";
+    }
+    if (requestedScale !== undefined || updates.price !== undefined) {
+        const mode = existing.brandScaleMode || "auto";
+        const scale = mode === "manual" && requestedScale !== "auto"
+            ? normalizeBrandScale(requestedScale) || existing.brandScale
+            : classifyBrandScale({
+                price,
+                storeCategory: existing.storeCategory,
+                brandName: existing.brandName,
+                signals: [
+                    existing.name, existing.category, existing.subLabel,
+                    existing.description, existing.priceRange,
+                    existing.specifications?.brand, existing.specifications?.material
+                ].join(" ")
+            });
+        existing.brandScale = scale;
+        existing.brandBadge = BRAND_BADGES[scale] || "";
+    }
     await existing.save();
     return res.json({product: existing});
+});
+
+router.delete("/:id", requireSession, requireDeveloper, async (req, res) => {
+    if (!/^[a-f\d]{24}$/i.test(req.params.id)) return res.status(404).json({error: "Product not found."});
+    const result = await Product.deleteOne({_id: req.params.id});
+    if (result.deletedCount !== 1) return res.status(404).json({error: "Product not found."});
+    return res.status(204).end();
 });
 
 export default router;

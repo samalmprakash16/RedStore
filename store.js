@@ -546,30 +546,9 @@
         try {
             const {user} = await apiRequest("/api/auth/me");
             currentUser = user;
-            updateRoleUi();
         } catch (error) {
             console.error("Could not check the current sign-in.", error);
         }
-    }
-
-    function updateRoleUi() {
-        const hasDeveloperRole = currentUser && ["developer", "admin"].includes(currentUser.role);
-        document.querySelectorAll("[data-developer-only]").forEach(element => {
-            element.hidden = !hasDeveloperRole;
-        });
-        document.querySelectorAll("[data-open-intake]").forEach(element => {
-            element.hidden = !hasDeveloperRole;
-        });
-        document.querySelectorAll(".site-nav").forEach(nav => {
-            let link = nav.querySelector("[data-developer-link]");
-            if (hasDeveloperRole && !link) {
-                link = document.createElement("a");
-                link.href = "product.html?intake=1";
-                link.textContent = "Developer intake";
-                link.dataset.developerLink = "";
-                nav.appendChild(link);
-            } else if (!hasDeveloperRole && link) link.remove();
-        });
     }
 
     function setupHeader() {
@@ -642,15 +621,6 @@
                 if (dialog && !dialog.open) dialog.showModal();
                 return;
             }
-            if (target.closest("[data-open-intake]")) {
-                if (!currentUser || !["developer", "admin"].includes(currentUser.role)) {
-                    showToast("Developer access is required.", true);
-                    return;
-                }
-                const dialog = byId("AddProductDialog");
-                if (dialog && !dialog.open) dialog.showModal();
-                return;
-            }
             if (target.closest("[data-close-dialog]")) closeDialog(target.closest("dialog"));
             if (target.closest("[data-checkout]")) showToast("Checkout is not enabled yet.");
         });
@@ -668,10 +638,6 @@
                     return;
                 }
                 setSearch(activeQuery);
-            }
-            if (event.target.matches("#VendorIntakeForm")) {
-                event.preventDefault();
-                void submitVendorForm(event.target);
             }
             if (event.target.matches("[data-live-price-form]")) {
                 event.preventDefault();
@@ -731,29 +697,6 @@
         if (productGrid) void loadCatalog(true);
     }
 
-    async function submitVendorForm(form) {
-        if (!currentUser || !["developer", "admin"].includes(currentUser.role)) {
-            showToast("Developer access is required.", true);
-            return;
-        }
-        const button = form.querySelector('button[type="submit"]');
-        if (button) button.disabled = true;
-        try {
-            const result = await apiRequest("/api/products", {method: "POST", body: new FormData(form)});
-            form.reset();
-            closeDialog(byId("AddProductDialog"));
-            showToast(`${result.product.name} was analyzed and saved to the catalog.`);
-            activeQuery = "";
-            if (byId("CatalogQuery")) byId("CatalogQuery").value = "";
-            if (productGrid) void loadCatalog(true);
-            if (featuredGrid) void loadFeatured();
-        } catch (error) {
-            showToast(error.message, true);
-        } finally {
-            if (button) button.disabled = false;
-        }
-    }
-
     async function updateProduct(form) {
         if (!currentUser || !["developer", "admin"].includes(currentUser.role)) {
             showToast("Developer access is required.", true);
@@ -795,9 +738,6 @@
         if (productGrid) await loadCatalog(true);
         if (featuredGrid) await loadFeatured();
         if (byId("CartItems")) await renderCart();
-        if (params.get("intake") === "1" && currentUser && ["developer", "admin"].includes(currentUser.role)) {
-            byId("AddProductDialog")?.showModal();
-        }
         const requestedProduct = params.get("product");
         if (requestedProduct) void openProduct(requestedProduct);
     }

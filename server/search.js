@@ -1,3 +1,5 @@
+import {inferBrandScale} from "./brand.js";
+
 export const CATEGORY_TERMS = {
     sports: [
         "watch", "analog watch", "digital watch", "smartwatch", "fitness band", "sport watch", "chronograph",
@@ -70,7 +72,9 @@ const FILTER_WORDS = new Set([
     "k", "lakh", "lakhs", "lac", "lacs", "men", "man", "male", "boy", "boys", "women", "woman", "female",
     "girl", "girls", "lady", "ladies", "mens", "womens", "budget", "cheap", "affordable", "inexpensive",
     "premium", "luxury", "luxurious", "midrange", "mid", "range", "best", "top", "rated", "trending", "new",
-    "arrival", "bestseller", "office", "college", "daily", "wear", "festive", "gift", "work", "home", "popular"
+    "arrival", "bestseller", "office", "college", "daily", "wear", "festive", "gift", "work", "home", "popular",
+    "brand", "scale", "small", "local", "artisan", "regional", "producer", "d2c", "direct", "consumer",
+    "mainstream", "official", "verified", "boutique"
 ]);
 
 export function normalizeText(value) {
@@ -97,6 +101,7 @@ export function parseSearchQuery(query) {
     const tier = has(["budget", "cheap", "affordable", "inexpensive"]) ? "budget" :
         has(["premium", "luxury", "luxurious"]) ? "premium" :
             has(["midrange", "mid", "range"]) ? "midrange" : "";
+    const brandScale = inferBrandScale("", normalized);
     const categoryTerms = Object.entries(CATEGORY_TERMS)
         .flatMap(([storeCategory, terms]) => terms.map(term => ({storeCategory, term})))
         .filter(({term}) => SEARCH_DICTIONARY.has(term) && normalized.includes(normalizeText(term)))
@@ -106,6 +111,7 @@ export function parseSearchQuery(query) {
         maxPrice,
         gender,
         tier,
+        brandScale,
         inferredStoreCategory: categoryTerms[0]?.storeCategory || "",
         terms: words.filter(word => !FILTER_WORDS.has(word) && !/^\d/.test(word))
     };
@@ -114,7 +120,8 @@ export function parseSearchQuery(query) {
 function productSearchText(product) {
     return normalizeText([
         product.name, product.category, product.subLabel, product.region,
-        product.description, ...(product.keywords || [])
+        product.description, product.brandName, product.brandScale, product.brandBadge, product.brandOrigin,
+        ...(product.keywords || [])
     ].join(" "));
 }
 
@@ -122,9 +129,11 @@ export function rankProducts(products, parsedQuery) {
     return products.map(product => {
         const text = productSearchText(product);
         const name = normalizeText(product.name);
+        const brand = normalizeText(product.brandName);
         const matchedTerms = parsedQuery.terms.filter(term => text.includes(term));
         if (matchedTerms.length !== parsedQuery.terms.length) return null;
-        const relevance = matchedTerms.reduce((score, term) => score + (name.includes(term) ? 4 : 1), 0);
+        const relevance = matchedTerms.reduce((score, term) =>
+            score + (brand.includes(term) ? 6 : name.includes(term) ? 4 : 1), 0);
         return {product, relevance};
     }).filter(Boolean).sort((a, b) =>
         b.relevance - a.relevance ||
@@ -134,7 +143,7 @@ export function rankProducts(products, parsedQuery) {
     ).map(result => result.product);
 }
 
-export function searchProducts(products, {q = "", category = "", storeCategory = ""} = {}) {
+export function searchProducts(products, {q = "", category = "", storeCategory = "", brandName = "", brandScale = ""} = {}) {
     const parsed = parseSearchQuery(q);
     const effectiveCategory = storeCategory || (parsed.inferredStoreCategory !== "all" ? parsed.inferredStoreCategory : "");
     const filtered = products.filter(product => {
@@ -143,6 +152,8 @@ export function searchProducts(products, {q = "", category = "", storeCategory =
         if (parsed.maxPrice !== null && product.price > parsed.maxPrice) return false;
         if (parsed.gender && product.gender !== parsed.gender && product.gender !== "unisex") return false;
         if (parsed.tier && product.tier !== parsed.tier) return false;
+        if ((brandScale || parsed.brandScale) && product.brandScale !== (brandScale || parsed.brandScale)) return false;
+        if (brandName && normalizeText(product.brandName) !== normalizeText(brandName)) return false;
         return true;
     });
     return rankProducts(filtered, parsed);

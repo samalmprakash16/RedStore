@@ -72,9 +72,6 @@
                     <h1 class="store-page-title" id="CatalogTitle">Find your next favorite</h1>
                     <p class="store-lead" id="CatalogLead">Shop performance-ready watches, footwear, apparel, and training layers. Every price is shown in Indian rupees.</p>
                 </div>
-                <div class="catalog-intro-actions">
-                    <button class="store-button store-button-secondary" type="button" data-open-intake hidden>＋ Developer intake</button>
-                </div>
             </div>
             <div class="catalog-controls">
                 <p class="catalog-status" id="CatalogStatus" aria-live="polite">Loading products…</p>
@@ -100,27 +97,6 @@
 
     <dialog class="store-dialog" id="ProductDialog" aria-label="Product details">
         <div class="store-dialog-shell"><button class="store-dialog-close" type="button" data-close-dialog aria-label="Close product details">×</button><div id="ProductDialogContent"></div></div>
-    </dialog>
-    <dialog class="store-dialog add-product-dialog" id="AddProductDialog" aria-label="Add a product">
-        <div class="store-dialog-shell">
-            <button class="store-dialog-close" type="button" data-close-dialog aria-label="Close add product form">×</button>
-            <form class="add-product-form" id="VendorIntakeForm" enctype="multipart/form-data">
-                <h2>Developer product intake</h2><p class="form-intro">The analyzer classifies the submission and stores it in the RedStore database.</p>
-                <label>Product name<input name="name" maxlength="120" required></label>
-                <label>Product type<input name="productType" maxlength="60" placeholder="Watches, Groceries, Computers…" required></label>
-                <label>Region / origin<input name="region" maxlength="80" placeholder="India" required></label>
-                <label>Price range<input name="priceRange" maxlength="80" placeholder="Budget / Under ₹5,000" required></label>
-                <label>Live price (₹)<input name="price" type="number" min="1" step="1" required></label>
-                <label>M.R.P. (₹)<input name="mrp" type="number" min="1" step="1" required></label>
-                <label>Stock quantity<input name="stockCount" type="number" min="0" step="1" value="0" required></label>
-                <label>Front photo<input name="front" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
-                <label>Side photo<input name="side" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
-                <label>Back photo<input name="back" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
-                <label class="form-wide">Optional product video<input name="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
-                <label class="form-wide">Raw vendor details<textarea name="rawDetails" rows="4" maxlength="4000" required></textarea></label>
-                <button class="store-button" type="submit">Analyze &amp; save product</button>
-            </form>
-        </div>
     </dialog>
     <dialog class="account-dialog" id="AccountDialog" aria-label="Sign in or create a RedStore account">
         <div class="account-dialog-shell">

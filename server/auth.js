@@ -38,13 +38,6 @@ const otpVerifyLimiter = rateLimit({
     legacyHeaders: false,
     message: {error: "Too many verification attempts. Please wait and try again."}
 });
-const developerUnlockLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 5,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    message: {error: "Too many developer unlock attempts. Wait and try again."}
-});
 const cookieName = "redstore_session";
 const otpCookieName = "redstore_otp_challenge";
 const otpLifetimeMs = 10 * 60 * 1000;
@@ -450,36 +443,6 @@ router.delete("/account", async (req, res) => {
     await deletion.save();
     clearAuthCookies(res);
     return res.status(204).end();
-});
-
-router.post("/developer-unlock", developerUnlockLimiter, async (req, res) => {
-    const expected = String(process.env.DEV_PASSKEY || "");
-    const provided = String(req.body.passkey || "");
-    const expectedBuffer = Buffer.from(expected);
-    const providedBuffer = Buffer.from(provided);
-    if (expected.length < 16) {
-        return res.status(503).json({error: "Developer unlock is not configured. Set DEV_PASSKEY in the server environment."});
-    }
-    if (expectedBuffer.length !== providedBuffer.length || !timingSafeEqual(expectedBuffer, providedBuffer)) {
-        return res.status(401).json({error: "That developer passkey is not correct."});
-    }
-
-    const email = String(process.env.DEVELOPER_EMAIL || "developer@redstore.local").trim().toLowerCase();
-    const user = await User.findOneAndUpdate(
-        {email},
-        {
-            $set: {role: "developer", isEmailVerified: true},
-            $setOnInsert: {
-                fullName: process.env.DEVELOPER_NAME || "RedStore Developer",
-                passwordHash: await bcrypt.hash(randomBytes(32).toString("hex"), 12)
-            }
-        },
-        {returnDocument: "after", upsert: true, runValidators: true, setDefaultsOnInsert: true}
-    );
-    await invalidateCurrentSession(req);
-    await createSession(res, user, false);
-    res.clearCookie(otpCookieName, cookieOptions(undefined));
-    return res.json({user: publicUser(user)});
 });
 
 router.get("/me", async (req, res) => {
