@@ -57,6 +57,8 @@ The root `index.js` exports the Express app for Vercel. The configured build com
 
 Add the optional SMTP, Google, and developer variables described above if you need those features. Do not commit environment secrets. `PORT` is managed by Vercel.
 
+If `JWT_SECRET` is missing, the storefront can still load, but authentication endpoints return `503` until the variable is configured and the deployment is redeployed.
+
 Vendor media uploads are intentionally disabled on Vercel until persistent object storage is configured; serverless local files are not durable. They continue to work with local disk storage when running the app yourself.
 
 ## Optional integrations

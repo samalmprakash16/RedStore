@@ -1,13 +1,8 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
-import fs from "node:fs/promises";
-import path from "node:path";
-import {fileURLToPath} from "node:url";
+import starterCatalog from "./seed-products.json" with {type: "json"};
 import Product from "./models/Product.js";
 import User from "./models/User.js";
-
-const here = path.dirname(fileURLToPath(import.meta.url));
-const starterCatalog = JSON.parse(await fs.readFile(path.join(here, "seed-products.json"), "utf8"));
 
 export async function connectDatabase(uri) {
     await mongoose.connect(uri, {serverSelectionTimeoutMS: 8000});
