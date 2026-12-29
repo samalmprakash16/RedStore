@@ -15,6 +15,7 @@ const userSchema = new mongoose.Schema({
     authProvider: {type: String, enum: ["password", "google"], default: "password", required: true},
     themePreference: {type: String, enum: ["light", "dark"], default: "light", required: true},
     googleId: {type: String, unique: true, sparse: true},
+    picture: {type: String, default: ""},
     isEmailVerified: {type: Boolean, default: false, required: true},
     pendingAuthTokenId: {type: String, select: false},
     pendingAuthExpiresAt: {type: Date},

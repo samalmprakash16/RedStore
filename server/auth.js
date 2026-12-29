@@ -85,6 +85,7 @@ function publicUser(user) {
         id: String(user._id),
         fullName: user.fullName,
         email: user.email,
+        picture: user.picture || "",
         role: user.role,
         isEmailVerified: user.isEmailVerified,
         authProvider: user.authProvider,
@@ -106,6 +107,21 @@ function equalDigest(left, right) {
 
 function validEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+export function hasValidGoogleIdentity(payload, clientId, now = Date.now()) {
+    const validIssuer = payload?.iss === "https://accounts.google.com" || payload?.iss === "accounts.google.com";
+    return Boolean(
+        clientId &&
+        payload?.aud === clientId &&
+        validIssuer &&
+        typeof payload.exp === "number" &&
+        payload.exp * 1000 > now &&
+        typeof payload.sub === "string" &&
+        payload.sub &&
+        validEmail(payload.email) &&
+        payload.email_verified === true
+    );
 }
 
 async function createSession(res, user, remember = false) {
@@ -354,7 +370,7 @@ router.post("/google", loginLimiter, async (req, res) => {
     if (!clientId) {
         return res.status(503).json({error: "Google sign-in is not configured. Set GOOGLE_CLIENT_ID on the server."});
     }
-    if (!credential) return res.status(400).json({error: "A Google identity credential is required."});
+    if (!credential) return res.status(401).json({error: "A Google identity credential is required."});
 
     let payload;
     try {
@@ -363,33 +379,33 @@ router.post("/google", loginLimiter, async (req, res) => {
     } catch {
         return res.status(401).json({error: "Google could not verify this sign-in. Please try again."});
     }
-    if (!payload?.sub || !payload.email || payload.email_verified !== true) {
-        return res.status(401).json({error: "Use a Google account with a verified email address."});
+    if (!hasValidGoogleIdentity(payload, clientId)) {
+        return res.status(401).json({error: "Google returned an invalid identity, audience, or unverified email. Please try again."});
     }
 
     let user = await User.findOne({googleId: payload.sub});
     if (!user) {
         user = await User.findOne({email: payload.email.toLowerCase()}).select("+passwordHash");
-        if (user) {
-            user.googleId = payload.sub;
-            user.authProvider = "google";
-            user.isEmailVerified = true;
-            if (payload.name) user.fullName = String(payload.name).slice(0, 100);
-            await user.save();
-        } else {
-            user = await User.create({
-                fullName: String(payload.name || payload.email).slice(0, 100),
-                email: payload.email.toLowerCase(),
-                passwordHash: await bcrypt.hash(randomBytes(32).toString("hex"), 12),
-                role: "customer",
-                authProvider: "google",
-                googleId: payload.sub,
-                isEmailVerified: true
-            });
-        }
-    } else if (!user.isEmailVerified) {
+    }
+    if (user) {
+        user.googleId = payload.sub;
+        user.email = payload.email.toLowerCase();
+        user.authProvider = "google";
         user.isEmailVerified = true;
+        if (payload.name) user.fullName = String(payload.name).slice(0, 100);
+        user.picture = typeof payload.picture === "string" ? payload.picture : "";
         await user.save();
+    } else {
+        user = await User.create({
+            fullName: String(payload.name || payload.email).slice(0, 100),
+            email: payload.email.toLowerCase(),
+            passwordHash: await bcrypt.hash(randomBytes(32).toString("hex"), 12),
+            role: "customer",
+            authProvider: "google",
+            googleId: payload.sub,
+            picture: typeof payload.picture === "string" ? payload.picture : "",
+            isEmailVerified: true
+        });
     }
 
     user.pendingAuthTokenId = undefined;

@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#fff8f6">
     <title>RedStore India | Shop your everyday favorites</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
             color-scheme: light;
@@ -99,6 +100,11 @@
         }
         .account-button, .primary-button, .load-button { color: white; background: var(--primary); box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 23%, transparent); }
         .account-button:hover, .primary-button:hover, .load-button:hover { transform: translateY(-2px); background: var(--primary-hover); }
+        .account-button { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .account-avatar { width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; color: var(--primary); background: white; font-size: 12px; font-weight: 900; }
+        .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .account-identity { display: grid; justify-items: start; max-width: 140px; line-height: 1.2; }
+        .account-email { max-width: 140px; overflow: hidden; color: rgb(255 255 255 / 80%); font-size: 9px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
         .secondary-button { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
         .secondary-button:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
         .hamburger {
@@ -244,7 +250,10 @@
         :root[data-color-mode="dark"] .form-message.success { color: #4ade80; }
         :root[data-color-mode="dark"] .form-message:not(.success):not(.warning) { color: #f87171; }
         :root[data-color-mode="dark"] .price-off, :root[data-color-mode="dark"] .detail-stock strong { color: #4ade80; }
-        .google-button-slot { display: flex; justify-content: center; min-height: 40px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+        .google-auth { margin-top: 12px; }
+        .auth-divider { display: flex; align-items: center; gap: 10px; margin: 13px 0; color: var(--muted); font-size: 10px; font-weight: 800; }
+        .auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+        .google-button-slot { display: flex; justify-content: center; align-items: center; min-height: 40px; color: var(--muted); font-size: 11px; }
         .google-button-slot iframe { max-width: 100%; }
         .product-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
         .detail-stage { min-height: 280px; display: grid; place-items: center; border-radius: 16px; background: var(--soft-bg); }
@@ -333,6 +342,8 @@
             .hamburger { display: flex; }
             .category-search { top: 68px; }
             .account-button { min-height: 39px; padding: 0 13px; font-size: 10px; }
+            .account-identity { max-width: 105px; }
+            .account-email { max-width: 105px; }
             .nav-actions { margin-left: auto; gap: 7px; }
             .hero-grid { min-height: initial; grid-template-columns: 1fr; gap: 0; padding-block: 38px 28px; }
             .hero h1 { max-width: 520px; font-size: clamp(42px, 12vw, 60px); }
@@ -368,6 +379,8 @@
             .nav-actions { gap: 3px; }
             .icon-button, .hamburger { width: 34px; height: 34px; }
             .account-button { min-height: 36px; padding-inline: 7px; font-size: 9px; }
+            .account-identity { max-width: 72px; }
+            .account-email { display: none; }
             .product-grid { gap: 8px; }
             .product-visual { height: 128px; }
             .product-visual img { height: 120px; }
@@ -398,7 +411,10 @@
                 <button class="icon-button" id="settingsOpen" type="button" aria-label="Open settings" title="Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"></path></svg>
                 </button>
-                <button class="account-button" id="accountOpen" type="button">Account</button>
+                <button class="account-button" id="accountOpen" type="button" aria-label="Account">
+                    <span class="account-avatar" id="accountAvatar" hidden><span id="accountInitial">A</span><img id="accountAvatarImage" alt="" hidden></span>
+                    <span class="account-identity"><span id="accountName">Account</span><span class="account-email" id="accountEmail" hidden></span></span>
+                </button>
                 <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
             </div>
         </div>
@@ -513,7 +529,6 @@
                     <button class="primary-button" type="submit">Continue to verification</button>
                 </form>
                 <p class="form-message" id="loginMessage" role="status"></p>
-                <div class="google-button-slot" id="googleLoginButton" aria-label="Continue with Google">Continue with Google</div>
             </section>
             <section id="registerPanel" hidden>
                 <h2>Create your account</h2><p class="modal-subtitle">Join RedStore India and start shopping.</p>
@@ -525,8 +540,11 @@
                     <button class="primary-button" type="submit">Create Account</button>
                 </form>
                 <p class="form-message" id="registerMessage" role="status"></p>
-                <div class="google-button-slot" id="googleRegisterButton" aria-label="Continue with Google">Continue with Google</div>
             </section>
+            <div class="google-auth" id="googleAuthPanel">
+                <div class="auth-divider" aria-hidden="true">OR</div>
+                <div class="google-button-slot" id="googleSignInBtn" aria-label="Continue with Google">Loading Google sign-in…</div>
+            </div>
             <section id="otpPanel" hidden>
                 <h2>Verify your email</h2><p class="modal-subtitle">Enter the 6-digit code sent to <strong id="otpEmail"></strong>.</p>
                 <form class="form-grid" id="otpForm">
@@ -681,7 +699,7 @@
         const categoryOrder = ["sports","grocery","computers","books","home","all"];
         const brandScaleLabels = {"small-scale":"Small-Scale",d2c:"D2C",mainstream:"Mainstream",luxury:"Luxury"};
         const brandScaleOptions = [["","All brands"],["small-scale","Small-Scale"],["d2c","D2C"],["mainstream","Mainstream"],["luxury","Luxury"]];
-        const state = {category:"sports",colorMode:"light",query:"",brandName:"",brandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
+        const state = {category:"sports",colorMode:"light",query:"",brandName:"",brandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,googleSigningIn:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
         const $ = id => document.getElementById(id);
         const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
         const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:0});
@@ -958,18 +976,34 @@
             $("loginTab").setAttribute("aria-selected",String(!register));$("registerTab").setAttribute("aria-selected",String(register));
             $("authSwitch").hidden=false;
             $("loginPanel").hidden=register;$("registerPanel").hidden=!register;$("otpPanel").hidden=true;$("signedInPanel").hidden=true;
+            $("googleAuthPanel").hidden=false;
             $("loginMessage").textContent="";$("loginMessage").classList.remove("success");
             $("registerMessage").textContent="";$("registerMessage").classList.remove("success");
             $("otpMessage").textContent="";
         }
         function showAccount(user) {
             state.user=user;state.developer=Boolean(user&&["developer","admin"].includes(user.role));
-            $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("otpPanel").hidden=true;$("authSwitch").hidden=true;$("signedInPanel").hidden=!user;
+            $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("otpPanel").hidden=true;$("authSwitch").hidden=true;$("googleAuthPanel").hidden=true;$("signedInPanel").hidden=!user;
             $("adminPanelOpen").hidden=!state.developer;
+            renderNavbarAccount(user);
             if(user){
                 $("signedInText").textContent=`${user.fullName} · ${user.email}${state.developer?" · Admin access enabled":""}`;
                 if(["light","dark"].includes(user.themePreference))setColorMode(user.themePreference);
             }
+        }
+        function renderNavbarAccount(user) {
+            const button=$("accountOpen"), avatar=$("accountAvatar"), image=$("accountAvatarImage");
+            $("accountName").textContent=user?.fullName||"Account";
+            $("accountEmail").textContent=user?.email||"";
+            $("accountEmail").hidden=!user?.email;
+            button.setAttribute("aria-label",user?`Account: ${user.fullName}, ${user.email}`:"Account");
+            avatar.hidden=!user;
+            $("accountInitial").textContent=String(user?.fullName||"A").trim().charAt(0).toUpperCase();
+            $("accountInitial").hidden=!user||Boolean(user.picture);
+            image.hidden=!user?.picture;
+            image.onerror=()=>{image.hidden=true;$("accountInitial").hidden=false;};
+            image.removeAttribute("src");
+            if(user?.picture)image.src=user.picture;
         }
         async function loadIdentity() {
             try {
@@ -1043,7 +1077,7 @@
                     $("loginMessage").textContent="Account created. Sign in with your password to receive an email verification code.";
                     $("loginMessage").classList.add("success");return;
                 }
-                $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("authSwitch").hidden=true;$("otpPanel").hidden=false;
+                $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("authSwitch").hidden=true;$("googleAuthPanel").hidden=true;$("otpPanel").hidden=false;
                 $("otpEmail").textContent=result.email;$("otpForm").reset();$("otpMessage").textContent="";
                 await sendOtpCode();
             } catch(error){$(messageId).textContent=error.message;}finally{button.disabled=false;}
@@ -1054,30 +1088,43 @@
             catch(error){$("otpMessage").textContent=error.message;}finally{button.disabled=false;}
         }
         async function googleSignIn(credential) {
+            if(state.googleSigningIn)return;
+            state.googleSigningIn=true;$("googleSignInBtn").setAttribute("aria-busy","true");
             try {
                 const result=await api("/auth/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential,remember:$("loginForm").elements.remember.checked})});
                 showAccount(result.user);closeOverlay("accountDialog");toast("Signed in with Google.");
             } catch(error){$("loginMessage").textContent=error.message;$("registerMessage").textContent=error.message;}
+            finally {state.googleSigningIn=false;$("googleSignInBtn").removeAttribute("aria-busy");}
         }
         async function initializeGoogleSignIn() {
+            const button=$("googleSignInBtn");
             try {
                 const {googleClientId}=await api("/auth/config");
-                const containers=[$("googleLoginButton"),$("googleRegisterButton")];
-                if(!googleClientId){containers.forEach(container=>container.textContent="Continue with Google · server setup required");return;}
+                if(!googleClientId){button.textContent="Google sign-in is not configured.";return;}
                 if(!window.google?.accounts?.id){
                     await new Promise((resolve,reject)=>{
-                        const script=document.createElement("script");script.src="https://accounts.google.com/gsi/client";script.async=true;script.defer=true;
-                        script.onload=resolve;script.onerror=()=>reject(new Error("Google sign-in could not be loaded."));document.head.appendChild(script);
+                        const script=document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+                        if(!script){reject(new Error("Google Identity Services script is missing."));return;}
+                        const timeout=setTimeout(()=>reject(new Error("Google sign-in took too long to load.")),10000);
+                        script.addEventListener("load",()=>{clearTimeout(timeout);resolve();},{once:true});
+                        script.addEventListener("error",()=>{clearTimeout(timeout);reject(new Error("Google sign-in could not be loaded."));},{once:true});
                     });
                 }
-                window.google.accounts.id.initialize({client_id:googleClientId,callback:response=>{if(response.credential)googleSignIn(response.credential);}});
-                containers.forEach(container=>{container.textContent="";window.google.accounts.id.renderButton(container,{theme:"outline",size:"large",text:"continue_with",shape:"rectangular",width:280});});
-            } catch(error){console.warn("Google sign-in could not be initialized:",error.message);}
+                window.google.accounts.id.initialize({client_id:googleClientId,callback:response=>{
+                    if(response.credential)googleSignIn(response.credential);
+                    else $("loginMessage").textContent="Google did not return a sign-in credential. Please try again.";
+                }});
+                button.textContent="";
+                window.google.accounts.id.renderButton(button,{theme:"outline",size:"large",text:"continue_with",shape:"rectangular",width:280});
+            } catch(error){button.textContent="Google sign-in is unavailable. Please try again later.";console.warn("Google sign-in could not be initialized:",error.message);}
+        }
+        function disableGoogleAutoSelect() {
+            window.google?.accounts?.id?.disableAutoSelect();
         }
         async function deleteAccount() {
             if(!window.confirm("Permanently delete your RedStore account? This cannot be undone."))return;
             const button=$("deleteAccountButton");button.disabled=true;
-            try {await api("/auth/account",{method:"DELETE"});state.user=null;state.developer=false;showAccount(null);$("signedInPanel").hidden=true;$("authSwitch").hidden=false;setAuthTab(false);toast("Your account was deleted.");}
+            try {await api("/auth/account",{method:"DELETE"});disableGoogleAutoSelect();state.user=null;state.developer=false;showAccount(null);$("signedInPanel").hidden=true;$("authSwitch").hidden=false;setAuthTab(false);toast("Your account was deleted.");}
             catch(error){toast(error.message,true);}finally{button.disabled=false;}
         }
         async function submitVendor(form) {
@@ -1163,7 +1210,7 @@
         $("otpForm").addEventListener("submit",event=>{event.preventDefault();verifyOtp(event.currentTarget);});
         $("resendOtpButton").addEventListener("click",sendOtpCode);
         $("otpBackButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch(error){console.warn("Could not clear the pending sign-in attempt:",error.message);}clearInterval(otpCountdownInterval);otpCountdownInterval=null;setAuthTab(false);});
-        $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});state.user=null;state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
+        $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});disableGoogleAutoSelect();state.user=null;state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
         $("deleteAccountButton").addEventListener("click",deleteAccount);
         $("vendorForm").addEventListener("submit",event=>{event.preventDefault();submitVendor(event.currentTarget);});
         document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeDialog(button.dataset.close)));

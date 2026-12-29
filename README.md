@@ -71,7 +71,7 @@ Without SMTP configuration, OTP email delivery is unavailable. Feedback is still
 
 ### Google sign-in
 
-Set `GOOGLE_CLIENT_ID` to a Google OAuth web client ID. Configure the local and production origins in the Google OAuth client settings.
+Set `GOOGLE_CLIENT_ID` to a Google OAuth web client ID and configure the local and production origins in the Google OAuth client settings. Google Identity Services renders the sign-in button in the account dialog; the server verifies its ID token and issues the normal HTTP-only session cookie. No Google client secret is required.
 
 ## API overview
 

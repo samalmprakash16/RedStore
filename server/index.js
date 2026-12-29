@@ -44,6 +44,7 @@ mongoose.connection.on("disconnected", () => {
 app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
 app.use(helmet({
+    crossOriginOpenerPolicy: {policy: "same-origin-allow-popups"},
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
@@ -116,6 +117,7 @@ app.use("/api", async (req, _res, next) => {
             email: user.email,
             isEmailVerified: user.isEmailVerified,
             authProvider: user.authProvider,
+            picture: user.picture,
             themePreference: user.themePreference
         };
     } catch (error) {
