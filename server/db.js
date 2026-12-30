@@ -3,9 +3,20 @@ import bcrypt from "bcryptjs";
 import starterCatalog from "./seed-products.json" with {type: "json"};
 import Product from "./models/Product.js";
 import User from "./models/User.js";
+import AccountDeletion from "./models/AccountDeletion.js";
+import Cart from "./models/Cart.js";
+import Feedback from "./models/Feedback.js";
+import Order from "./models/Order.js";
+import OtpCode from "./models/OtpCode.js";
+import Review from "./models/Review.js";
+import SearchLog from "./models/SearchLog.js";
+import Wishlist from "./models/Wishlist.js";
 
 export async function connectDatabase(uri) {
     await mongoose.connect(uri, {serverSelectionTimeoutMS: 8000});
+    await Promise.all([
+        Product, User, AccountDeletion, Cart, Feedback, Order, OtpCode, Review, SearchLog, Wishlist
+    ].map(model => model.createIndexes()));
     const count = await Product.countDocuments();
     if (count === 0) {
         await Product.insertMany(starterCatalog, {ordered: true});

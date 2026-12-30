@@ -17,5 +17,6 @@ const feedbackSchema = new mongoose.Schema({
 
 feedbackSchema.index({createdAt: -1});
 feedbackSchema.index({topic: 1, createdAt: -1});
+feedbackSchema.index({userId: 1, createdAt: -1});
 
 export default mongoose.model("Feedback", feedbackSchema);

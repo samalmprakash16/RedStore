@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fff8f6">
     <title>RedStore India | Shop your everyday favorites</title>
+    <meta name="description" content="Shop sports, watches, groceries, computers, books, and home essentials from RedStore India. Browse current prices, stock, and product details.">
+    <link rel="canonical" href="https://red-store-lemon.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RedStore India">
+    <meta property="og:title" content="RedStore India | Shop your everyday favorites">
+    <meta property="og:description" content="Shop sports, watches, groceries, computers, books, and home essentials from RedStore India.">
+    <meta property="og:url" content="https://red-store-lemon.vercel.app/">
+    <meta property="og:image" content="https://red-store-lemon.vercel.app/images/redstore.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RedStore India | Shop your everyday favorites">
+    <meta name="twitter:description" content="Shop sports, watches, groceries, computers, books, and home essentials from RedStore India.">
+    <meta name="twitter:image" content="https://red-store-lemon.vercel.app/images/redstore.png">
+    <script id="structuredData" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://red-store-lemon.vercel.app/#organization","name":"RedStore India","url":"https://red-store-lemon.vercel.app/","logo":"https://red-store-lemon.vercel.app/images/redstore.png"},{"@type":"WebSite","@id":"https://red-store-lemon.vercel.app/#website","name":"RedStore India","url":"https://red-store-lemon.vercel.app/","publisher":{"@id":"https://red-store-lemon.vercel.app/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://red-store-lemon.vercel.app/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
@@ -23,6 +36,7 @@
             --hero-end: #ffffff;
             --hero-glow: #ffffff;
             --ring-color: #ff5a2b;
+            --primary-ink: #111827;
             --ink: #1e293b;
             --muted: #64748b;
             --line: #e2e8f0;
@@ -50,6 +64,7 @@
         }
         button, input, select, textarea { font: inherit; }
         button { cursor: pointer; }
+        :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 58%, transparent); outline-offset: 2px; }
         [hidden] { display: none !important; }
         .shell { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
         .topbar {
@@ -62,7 +77,7 @@
         .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto; }
         .brand-mark {
             width: 43px; height: 43px; display: grid; place-items: center;
-            border-radius: 14px; color: white; background: var(--primary);
+            border-radius: 14px; color: var(--primary-ink); background: var(--primary);
             box-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 25%, transparent);
         }
         .brand-mark svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -91,20 +106,21 @@
         .icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .cart-badge {
             position: absolute; top: -4px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
-            display: grid; place-items: center; border: 2px solid white; border-radius: 999px;
-            background: var(--primary); color: white; font-size: 9px; font-weight: 800;
+            display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 999px;
+            background: var(--primary); color: var(--primary-ink); font-size: 9px; font-weight: 800;
         }
         .account-button, .primary-button, .secondary-button, .load-button {
-            min-height: 43px; border: 0; border-radius: 999px; padding: 0 20px;
+            min-height: 44px; border: 0; border-radius: 12px; padding: 0 20px;
             font-size: 12px; font-weight: 800; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
         }
-        .account-button, .primary-button, .load-button { color: white; background: var(--primary); box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 23%, transparent); }
+        .primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+        .account-button, .primary-button, .load-button { color: var(--primary-ink); background: var(--primary); box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 23%, transparent); }
         .account-button:hover, .primary-button:hover, .load-button:hover { transform: translateY(-2px); background: var(--primary-hover); }
         .account-button { display: flex; align-items: center; justify-content: center; gap: 8px; }
         .account-avatar { width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; color: var(--primary); background: white; font-size: 12px; font-weight: 900; }
         .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .account-identity { display: grid; justify-items: start; max-width: 140px; line-height: 1.2; }
-        .account-email { max-width: 140px; overflow: hidden; color: rgb(255 255 255 / 80%); font-size: 9px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+        .account-email { max-width: 140px; overflow: hidden; color: color-mix(in srgb, var(--primary-ink) 78%, transparent); font-size: 9px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
         .secondary-button { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
         .secondary-button:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
         .hamburger {
@@ -125,9 +141,9 @@
             background: var(--surface); font-size: 11px; font-weight: 750; transition: all .2s ease;
         }
         .category-pill:hover { border-color: var(--primary); color: var(--primary); }
-        .category-pill.active { border-color: var(--primary); color: white; background: var(--primary); box-shadow: 0 6px 15px color-mix(in srgb, var(--primary) 20%, transparent); }
+        .category-pill.active { border-color: var(--primary); color: var(--primary-ink); background: var(--primary); box-shadow: 0 6px 15px color-mix(in srgb, var(--primary) 20%, transparent); }
         .search-row { display: flex; gap: 9px; }
-        .search-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+        .search-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
         .search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); }
         .search-box svg { flex: 0 0 auto; width: 19px; height: 19px; fill: none; stroke: var(--muted); stroke-width: 2; }
         .search-box input { width: 100%; min-width: 0; height: 45px; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
@@ -191,7 +207,18 @@
         .product-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 7px 22px rgb(30 41 59 / 3%); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; animation: fade-up .35s both; }
         .product-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--primary) 30%, #e9edf2); box-shadow: 0 17px 36px rgb(30 41 59 / 9%); }
         .product-visual { position: relative; height: 190px; display: grid; place-items: center; overflow: hidden; background: var(--soft-bg); }
-        .product-visual img { width: 88%; height: 170px; object-fit: contain; mix-blend-mode: multiply; }
+        .product-visual img { width: 88%; height: 170px; object-fit: contain; mix-blend-mode: multiply; transition: transform .35s cubic-bezier(.2,.75,.25,1); }
+        .product-card:hover .product-visual img { transform: scale(1.07); }
+        .product-title a { color: inherit; text-decoration: none; }
+        .product-title a:hover { color: var(--primary); }
+        .skeleton-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+        .skeleton-block { background: linear-gradient(100deg, var(--soft-bg) 25%, color-mix(in srgb, var(--line) 55%, var(--surface)) 45%, var(--soft-bg) 65%); background-size: 220% 100%; animation: shimmer 1.35s ease-in-out infinite; }
+        .skeleton-image { height: 190px; }
+        .skeleton-copy { display: grid; gap: 10px; padding: 14px; }
+        .skeleton-line { height: 10px; border-radius: 6px; }
+        .skeleton-line.short { width: 48%; }
+        .skeleton-line.medium { width: 72%; }
+        @keyframes shimmer { to { background-position-x: -220%; } }
         .discount-badge { position: absolute; top: 11px; left: 11px; padding: 6px 8px; border-radius: 999px; color: var(--primary); background: var(--surface); font-size: 9px; font-weight: 900; }
         .product-content { padding: 14px; }
         .product-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 9px; font-weight: 750; text-transform: uppercase; letter-spacing: .035em; }
@@ -206,11 +233,13 @@
         .rating-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 10px 0; color: #f59e0b; font-size: 10px; }
         .rating-line small { color: var(--muted); font-size: 9px; }
         .stock-line { color: var(--muted); font-size: 9px; }
-        .card-actions { display: flex; gap: 7px; margin-top: 11px; }
-        .card-actions button { min-height: 35px; flex: 1; padding-inline: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 10px; font-weight: 800; }
-        .card-actions .add-cart { border-color: var(--primary); color: white; background: var(--primary); }
+        .card-actions { display: grid; grid-template-columns: 1fr 40px; gap: 7px; margin-top: 11px; }
+        .card-actions button { min-height: 44px; padding-inline: 8px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); font-size: 10px; font-weight: 800; }
+        .card-actions .add-cart { grid-column: 1 / -1; color: var(--primary-ink); }
+        .card-actions .wishlist-button { padding: 0; color: var(--primary); font-size: 19px; }
+        .card-actions .add-cart { border-color: var(--primary); color: var(--primary-ink); background: var(--primary); }
         .card-actions button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-        .card-actions .add-cart:hover:not(:disabled) { color: white; background: var(--primary-hover); }
+        .card-actions .add-cart:hover:not(:disabled) { color: var(--primary-ink); background: var(--primary-hover); }
         .card-actions button:disabled { cursor: not-allowed; opacity: .48; }
         .empty-state { grid-column: 1/-1; padding: 54px 20px; border: 1px dashed var(--line); border-radius: 18px; text-align: center; background: var(--surface); }
         .empty-state h3 { margin: 0 0 8px; font-size: 19px; }
@@ -223,8 +252,11 @@
         .about-band p { max-width: 700px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
         footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); background: var(--surface); font-size: 10px; }
         .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .modal { width: min(760px, calc(100% - 28px)); max-width: none; max-height: min(92dvh, 900px); padding: 0; overflow: auto; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 90px rgb(15 23 42 / 28%); }
-        .modal::backdrop { background: rgb(15 23 42 / 52%); backdrop-filter: blur(4px); }
+        .modal { width: min(760px, calc(100% - 28px)); max-width: none; max-height: min(92dvh, 900px); padding: 0; overflow: auto; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 90px rgb(15 23 42 / 28%); opacity: 0; transform: translateY(12px) scale(.99); transition: opacity .2s ease, transform .2s ease, overlay .2s allow-discrete, display .2s allow-discrete; }
+        .modal[open] { opacity: 1; transform: translateY(0) scale(1); }
+        @starting-style { .modal[open] { opacity: 0; transform: translateY(12px) scale(.99); } }
+        .modal::backdrop { background: rgb(15 23 42 / 52%); backdrop-filter: blur(4px); transition: background-color .2s ease, backdrop-filter .2s ease, overlay .2s allow-discrete, display .2s allow-discrete; }
+        @starting-style { .modal[open]::backdrop { background: rgb(15 23 42 / 0%); backdrop-filter: blur(0); } }
         .modal-inner { position: relative; padding: 27px; }
         .modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 20px; line-height: 1; }
         .modal-close:hover { color: var(--primary); border-color: var(--primary); }
@@ -238,11 +270,11 @@
         .auth-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 23%, transparent); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
         .auth-switch.register .auth-indicator { transform: translateX(100%); }
         .auth-switch button { position: relative; z-index: 1; min-height: 38px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; font-size: 11px; font-weight: 800; }
-        .auth-switch button.active { color: white; }
+        .auth-switch button.active { color: var(--primary-ink); }
         .form-grid { display: grid; gap: 12px; }
         .form-grid label, .field-label { display: grid; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; }
         .form-grid input, .form-grid textarea, .form-grid select, .dev-edit input, .passkey-input {
-            width: 100%; min-height: 41px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: var(--ink); background: var(--field-bg); font-size: 12px;
+            width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; outline: 0; color: var(--ink); background: var(--field-bg); font-size: 12px;
         }
         .auth-column .form-grid input:not([type="checkbox"]) { border-radius: 12px; }
         .form-grid input:focus, .form-grid textarea:focus, .form-grid select:focus, .dev-edit input:focus, .passkey-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); }
@@ -256,10 +288,12 @@
         .auth-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted); font-size: 10px; font-weight: 800; text-align: center; }
         .auth-divider::before, .auth-divider::after { height: 1px; background: var(--line); content: ""; }
         .google-button-slot { width: 100%; min-height: 50px; color: var(--muted); font-size: 11px; text-align: center; }
-        .google-btn-wrap { width: 100%; max-width: 400px; min-height: 50px; overflow: hidden; border-radius: 9999px; }
+        .google-btn-wrap { position: relative; width: 100%; max-width: 400px; min-height: 50px; overflow: hidden; border-radius: 9999px; }
         .google-btn-wrap > div, .google-btn-wrap iframe { display: block !important; width: 100% !important; max-width: none !important; }
         .google-btn-wrap.google-button-fallback { display: flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #d1d5db; color: #111827; background: #fff; }
         :root[data-color-mode="dark"] .google-btn-wrap.google-button-fallback { border-color: rgb(255 255 255 / 16%); color: #f9fafb; background: #111315; }
+        :root[data-color-mode="dark"] .google-btn-wrap.google-button-rendered::before { position: absolute; z-index: 2147483646; top: 50%; left: -1px; width: 42px; height: 42px; border-radius: 50%; background: #1f1f1f; content: ""; pointer-events: none; transform: translateY(-50%); }
+        :root[data-color-mode="dark"] .google-btn-wrap.google-button-rendered::after { position: absolute; z-index: 2147483647; top: 50%; left: -1px; display: grid; width: 42px; height: 42px; place-items: center; background: linear-gradient(135deg,#4285f4 0 39%,#34a853 40% 59%,#fbbc05 60% 77%,#ea4335 78%); background-clip: text; color: transparent; content: "G"; font: 800 23px/1 Arial,sans-serif; -webkit-background-clip: text; -webkit-text-fill-color: transparent; pointer-events: none; transform: translateY(-50%); }
         .product-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
         .detail-stage { min-height: 280px; display: grid; place-items: center; border-radius: 16px; background: var(--soft-bg); }
         .detail-stage img { width: 100%; height: 280px; object-fit: contain; mix-blend-mode: multiply; }
@@ -287,6 +321,17 @@
         .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
         .spec-table th { width: 35%; color: var(--ink); background: var(--soft-bg); font-weight: 800; }
         .spec-table td { color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+        .product-reviews { grid-column: 1 / -1; margin-top: 10px; padding-top: 17px; border-top: 1px solid var(--line); }
+        .product-reviews h3 { margin: 0 0 10px; font-size: 17px; }
+        .review-list { display: grid; gap: 10px; }
+        .review-card { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+        .review-card h4 { margin: 0 0 5px; font-size: 12px; }
+        .review-card p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+        .review-meta { color: var(--muted); font-size: 10px; }
+        .review-form { display: grid; gap: 10px; margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft-bg); }
+        .review-form label { display: grid; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 800; }
+        .review-form input, .review-form select, .review-form textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--field-bg); }
+        .review-form textarea { min-height: 82px; resize: vertical; }
         .dev-edit { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); }
         .dev-edit button { grid-column: 1/-1; }
         .vendor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
@@ -307,7 +352,18 @@
         .remove-link { border: 0; color: #94a3b8; background: transparent; font-size: 9px; }
         .cart-summary { padding-top: 13px; border-top: 1px solid var(--line); }
         .subtotal-line { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 13px; font-weight: 850; }
-        .toast { position: fixed; z-index: 70; right: 18px; bottom: 18px; max-width: min(390px, calc(100% - 36px)); padding: 12px 16px; border-radius: 12px; color: white; background: #1e293b; box-shadow: 0 12px 30px rgb(15 23 42 / 20%); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: all .2s ease; }
+        .wishlist-row, .order-card { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .wishlist-row img { width: 58px; height: 58px; border-radius: 10px; background: var(--soft-bg); object-fit: contain; }
+        .wishlist-row h3, .order-card h3 { margin: 0 0 4px; font-size: 12px; }
+        .wishlist-row p, .order-card p { margin: 0; color: var(--muted); font-size: 10px; }
+        .wishlist-row button, .order-card button { min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface); font-size: 10px; font-weight: 800; }
+        .order-history { margin: 16px 0; padding-top: 14px; border-top: 1px solid var(--line); }
+        .order-history h3 { margin: 0 0 8px; font-size: 14px; }
+        .order-history-empty { color: var(--muted); font-size: 11px; }
+        .checkout-grid { grid-template-columns: 1fr 1fr; }
+        .checkout-grid .wide, .checkout-payment, .checkout-grid button { grid-column: 1 / -1; }
+        .checkout-payment { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--soft-bg); font-size: 11px; font-weight: 750; }
+        .toast { position: fixed; z-index: 70; right: 18px; bottom: 18px; max-width: min(390px, calc(100% - 36px)); padding: 12px 16px; border-radius: 12px; color: white; background: #1e293b; box-shadow: 0 12px 30px rgb(15 23 42 / 20%); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity .22s ease, transform .22s cubic-bezier(.2,.8,.2,1); }
         .toast.show { opacity: 1; transform: translateY(0); }
         .toast.error { background: #b91c1c; }
         .settings-modal { width: min(880px, calc(100% - 28px)); }
@@ -317,7 +373,7 @@
         .settings-section > p { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.65; }
         .appearance-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--page-bg); }
         .appearance-toggle button { min-width: 110px; min-height: 38px; padding: 0 15px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; font-size: 11px; font-weight: 800; }
-        .appearance-toggle button[aria-pressed="true"] { color: white; background: var(--primary); }
+        .appearance-toggle button[aria-pressed="true"] { color: var(--primary-ink); background: var(--primary); }
         .terms-details { border: 1px solid var(--line); border-radius: 12px; background: var(--page-bg); }
         .terms-details summary { padding: 13px 15px; color: var(--ink); font-size: 11px; font-weight: 800; cursor: pointer; }
         .terms-copy { display: grid; gap: 12px; padding: 0 15px 15px; color: var(--muted); font-size: 11px; line-height: 1.7; }
@@ -364,6 +420,7 @@
             .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
             .product-visual { height: 150px; }
             .product-visual img { height: 138px; }
+            .skeleton-image { height: 150px; }
             .product-content { padding: 11px; }
             .product-title { font-size: 12px; }
             .price-current { font-size: 15px; }
@@ -374,6 +431,8 @@
             .modal-inner { padding: 23px 17px; }
             .feedback-grid { grid-template-columns: 1fr; }
             .feedback-grid .wide, .feedback-grid button { grid-column: auto; }
+            .checkout-grid { grid-template-columns: 1fr; }
+            .checkout-grid .wide, .checkout-payment, .checkout-grid button { grid-column: auto; }
         }
         @media (max-width: 390px) {
             .nav-row { gap: 6px; }
@@ -389,6 +448,7 @@
             .product-grid { gap: 8px; }
             .product-visual { height: 128px; }
             .product-visual img { height: 120px; }
+            .skeleton-image { height: 128px; }
             .category-pill { padding-inline: 11px; font-size: 10px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -412,6 +472,9 @@
                 <button class="icon-button" id="cartOpen" type="button" aria-label="Open shopping cart">
                     <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 9H6"></path><circle cx="10" cy="20" r="1.3"></circle><circle cx="18" cy="20" r="1.3"></circle></svg>
                     <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="icon-button" id="wishlistOpen" type="button" aria-label="Open wishlist">
+                    <span aria-hidden="true">♡</span><span class="cart-badge" id="wishlistCount">0</span>
                 </button>
                 <button class="icon-button" id="settingsOpen" type="button" aria-label="Open settings" title="Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"></path></svg>
@@ -484,7 +547,7 @@
                 <p class="result-status" id="resultStatus" aria-live="polite">Loading products…</p>
                 <span class="result-status" id="queryStatus"></span>
             </div>
-            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+            <div class="product-grid" id="productGrid" aria-live="polite" aria-busy="false"></div>
             <div class="load-wrap">
                 <button class="load-button" id="loadMore" type="button" hidden>Load More Products</button>
                 <span class="all-done" id="allDone" hidden></span>
@@ -508,8 +571,32 @@
     <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-modal="true" role="dialog" hidden>
         <div class="drawer-head"><button class="view-back" type="button" data-view-back="cartDrawer">← Back</button><h2>Your cart <span id="drawerCartCount">(0)</span></h2><button class="icon-button" id="cartClose" type="button" aria-label="Close cart">×</button></div>
         <div class="drawer-items" id="cartItems"></div>
-        <div class="cart-summary"><div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><button class="primary-button" id="checkoutButton" type="button" style="width:100%">Continue to checkout</button><p class="tax-note">Inclusive of all taxes. Checkout is not enabled yet.</p></div>
+        <div class="cart-summary"><div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><button class="primary-button" id="checkoutButton" type="button" style="width:100%">Continue to checkout</button><p class="tax-note">Cash on delivery. Stock is rechecked when you place an order.</p></div>
     </aside>
+
+    <dialog class="modal" id="wishlistDialog" aria-label="Saved products">
+        <div class="modal-inner"><button class="view-back" type="button" data-view-back="wishlistDialog">← Back</button><button class="modal-close" type="button" data-close="wishlistDialog" aria-label="Close wishlist">×</button><h2>Saved products</h2><p class="modal-subtitle">Your wishlist is saved to your account.</p><div id="wishlistItems"></div></div>
+    </dialog>
+
+    <dialog class="modal" id="checkoutDialog" aria-label="Cash on delivery checkout">
+        <div class="modal-inner">
+            <button class="view-back" type="button" data-view-back="checkoutDialog">← Back</button>
+            <button class="modal-close" type="button" data-close="checkoutDialog" aria-label="Close checkout">×</button>
+            <h2>Delivery details</h2><p class="modal-subtitle">Place your order with cash on delivery. Stock and prices are verified before it is saved.</p>
+            <form class="form-grid checkout-grid" id="checkoutForm">
+                <label>Full name<input name="fullName" autocomplete="name" maxlength="100" required></label>
+                <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+                <label class="wide">Address line 1<input name="addressLine1" autocomplete="address-line1" maxlength="180" required></label>
+                <label class="wide">Address line 2 (optional)<input name="addressLine2" autocomplete="address-line2" maxlength="180"></label>
+                <label>City<input name="city" autocomplete="address-level2" maxlength="80" required></label>
+                <label>State<input name="state" autocomplete="address-level1" maxlength="80" required></label>
+                <label>PIN code<input name="postalCode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" maxlength="6" required></label>
+                <p class="checkout-payment">Payment method: Cash on delivery</p>
+                <button class="primary-button" type="submit">Place COD order</button>
+            </form>
+            <p class="form-message" id="checkoutMessage" role="status"></p>
+        </div>
+    </dialog>
 
     <dialog class="modal" id="productDialog" aria-label="Product details">
         <div class="modal-inner"><button class="view-back" type="button" data-view-back="productDialog">← Back</button><button class="modal-close" type="button" data-close="productDialog" aria-label="Close details">×</button><div id="productDetail"></div></div>
@@ -563,7 +650,7 @@
                 <p class="form-message" id="otpMessage" role="status"></p>
             </section>
             <section id="signedInPanel" hidden>
-                <h2>Signed in</h2><p class="modal-subtitle" id="signedInText"></p><button class="primary-button" id="adminPanelOpen" type="button" hidden>Open Admin Panel</button><button class="secondary-button" id="logoutButton" type="button">Sign out</button><button class="secondary-button" id="deleteAccountButton" type="button">Delete account</button>
+                <h2>Signed in</h2><p class="modal-subtitle" id="signedInText"></p><button class="primary-button" id="adminPanelOpen" type="button" hidden>Open Admin Panel</button><section class="order-history" aria-label="Recent orders"><h3>Recent orders</h3><div id="accountOrders">Loading your orders…</div></section><button class="secondary-button" id="logoutButton" type="button">Sign out</button><button class="secondary-button" id="deleteAccountButton" type="button">Delete account</button>
             </section>
         </div>
     </dialog>
@@ -590,7 +677,7 @@
                     <div class="terms-copy">
                         <div><h4>Using RedStore</h4><p>Keep account details accurate, protect your password and verification codes, and use the store lawfully. You are responsible for activity made through your account.</p></div>
                         <div><h4>Prices and taxes</h4><p>Prices are shown in Indian rupees and are intended to include applicable taxes. Any delivery fee or final payable amount must be shown before an order is placed. Live catalog prices and stock may change.</p></div>
-                        <div><h4>Delivery, returns, and refunds</h4><p>Delivery dates are estimates and can vary by location and availability. Checkout and order placement are not enabled in this storefront, so no purchase or return request is created here. For an existing RedStore order, contact support with its details; eligibility and timelines should be confirmed before a return or refund is promised.</p></div>
+                        <div><h4>Delivery, returns, and refunds</h4><p>Cash-on-delivery orders reserve available stock when placed. Delivery dates are estimates and can vary by location and availability. Contact support with your order reference for delivery, return, or refund questions; eligibility and timelines should be confirmed before a return or refund is promised.</p></div>
                         <div><h4>Account privacy</h4><p>Account, verification, session, and support details are stored by the RedStore backend. Passwords and OTP codes are stored as hashes; session cookies are HttpOnly. Feedback is saved for support and may be emailed to the support address.</p></div>
                     </div>
                 </details>
@@ -706,7 +793,10 @@
         const categoryOrder = ["sports","grocery","computers","books","home","all"];
         const brandScaleLabels = {"small-scale":"Small-Scale",d2c:"D2C",mainstream:"Mainstream",luxury:"Luxury"};
         const brandScaleOptions = [["","All brands"],["small-scale","Small-Scale"],["d2c","D2C"],["mainstream","Mainstream"],["luxury","Luxury"]];
-        const state = {category:"sports",colorMode:"light",query:"",brandName:"",brandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,googleSigningIn:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
+        const initialParams=new URLSearchParams(location.search);
+        const initialCategory=initialParams.get("category");
+        const initialBrandScale=initialParams.get("brandScale");
+        const state = {category:categories[initialCategory]?initialCategory:"sports",colorMode:"light",query:String(initialParams.get("q")||"").trim().slice(0,180),brandName:String(initialParams.get("brandName")||"").trim().slice(0,120),brandScale:brandScaleOptions.some(([scale])=>scale===initialBrandScale)?initialBrandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),wishlist:new Set(),selectedProduct:null,user:null,developer:false,themeSaving:false,googleSigningIn:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
         let googleClientId = "", googleRenderedTheme = "", googleButtonResizeObserver = null;
         let googleRenderedWidth = 0, googleButtonReady = false;
         const $ = id => document.getElementById(id);
@@ -718,6 +808,15 @@
             const image = product?.media?.frontUrl || "";
             return /^(\/media\/[\w.-]+|\/images\/[\w .()-]+|https:\/\/[^\s"'<>]+)$/i.test(image) ? image : "/images/shirt1.jpg";
         };
+        function productUrl(id) {
+            const params=new URLSearchParams();
+            if(state.category!=="sports")params.set("category",state.category);
+            if(state.query)params.set("q",state.query);
+            if(state.brandName)params.set("brandName",state.brandName);
+            if(state.brandScale)params.set("brandScale",state.brandScale);
+            const query=params.toString();
+            return `/products/${encodeURIComponent(id)}${query?`?${query}`:""}`;
+        }
         async function api(path, options={}) {
             const response = await fetch(`${API_BASE}${path}`,{credentials:"same-origin",...options});
             if (response.status === 204) return null;
@@ -766,9 +865,16 @@
             const id=state.overlays.pop();
             if(id)hideOverlay(id);
         });
+        function primaryTextColor(hex) {
+            const channels=hex.match(/[a-f\d]{2}/gi).map(channel=>parseInt(channel,16)/255);
+            const luminance=channels.map(value=>value<=0.04045?value/12.92:((value+0.055)/1.055)**2.4).reduce((sum,value,index)=>sum+value*[0.2126,0.7152,0.0722][index],0);
+            const darkContrast=(luminance+0.05)/(0.01+0.05);
+            const lightContrast=1.05/(luminance+0.05);
+            return darkContrast>=lightContrast?"#111827":"#ffffff";
+        }
         function applyCategoryColors() {
             const data=categories[state.category], root=document.documentElement;
-            root.style.setProperty("--primary",data.theme[0]);root.style.setProperty("--primary-hover",data.theme[1]);root.style.setProperty("--ring-color",data.theme[0]);
+            root.style.setProperty("--primary",data.theme[0]);root.style.setProperty("--primary-hover",data.theme[1]);root.style.setProperty("--ring-color",data.theme[0]);root.style.setProperty("--primary-ink",primaryTextColor(data.theme[0]));
             if(state.colorMode==="dark"){
                 root.style.setProperty("--soft-bg",`color-mix(in srgb, ${data.theme[0]} 13%, #1e293b)`);
                 root.style.setProperty("--tint-bg",`color-mix(in srgb, ${data.theme[0]} 20%, #0f172a)`);
@@ -840,19 +946,23 @@
             const id=escapeHtml(product._id), name=escapeHtml(product.name), image=escapeHtml(imageFor(product));
             const rating=Number(product.rating)?`<span>★ ${Number(product.rating).toFixed(1)} <small>(${Number(product.reviews||0).toLocaleString("en-IN")})</small></span>`:"<span>Not rated yet</span>";
             const brandCaption=product.brandName?`<div class="brand-caption"><span>${escapeHtml(product.brandName)}</span>${product.brandBadge?`<span class="brand-badge">${escapeHtml(product.brandBadge)}</span>`:""}</div>`:"";
+            const saved=state.wishlist.has(String(product._id));
             return `<article class="product-card" data-product-card="${id}" tabindex="0">
                 <div class="product-visual"><span class="discount-badge">${discount(product)}% OFF</span><img src="${image}" alt="${name}" loading="lazy"></div>
                 <div class="product-content">
                     <div class="product-meta"><span>${escapeHtml(product.category||product.subLabel||"Product")}</span><span class="region-tag">${escapeHtml(product.region||"India")}</span></div>
                     ${brandCaption}
-                    <h3 class="product-title">${name}</h3>
+                    <h3 class="product-title"><a href="${escapeHtml(productUrl(product._id))}" data-product-link="${id}">${name}</a></h3>
                     <p class="product-description">${escapeHtml(product.description||"Explore product details and current availability.")}</p>
                     <div class="price-line"><strong class="price-current">${money(product.price)}</strong><del class="price-mrp">M.R.P. ${money(product.mrp)}</del><span class="price-off">${discount(product)}% OFF</span></div>
                     <small class="tax-note">Inclusive of all taxes</small>
                     <div class="rating-line">${rating}<span class="stock-line">${product.inStock?`${Number(product.stockCount||0).toLocaleString("en-IN")} in stock`:"Out of stock"}</span></div>
-                    <div class="card-actions"><button type="button" data-details="${id}">Details</button><button class="add-cart" type="button" data-add="${id}" ${product.inStock?"":"disabled"}>Add to Cart</button></div>
+                    <div class="card-actions"><button type="button" data-details="${id}">Details</button><button type="button" class="wishlist-button" data-wishlist="${id}" aria-pressed="${saved}" aria-label="${saved?"Remove from":"Add to"} wishlist">${saved?"♥":"♡"}</button><button class="add-cart" type="button" data-add="${id}" ${product.inStock?"":"disabled"}>Add to Cart</button></div>
                 </div>
             </article>`;
+        }
+        function skeletonCards(count=PAGE_SIZE) {
+            return Array.from({length:count},()=>'<article class="skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-image"></div><div class="skeleton-copy"><div class="skeleton-block skeleton-line short"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line medium"></div><div class="skeleton-block skeleton-line short"></div></div></article>').join("");
         }
         function statusText() {
             const shown=state.products.size, total=state.total;
@@ -860,13 +970,15 @@
             const activeFilters=[state.query?`Search: “${state.query}”`:"",state.brandName?`Brand: ${state.brandName}`:"",state.brandScale?`Scale: ${brandScaleLabels[state.brandScale]||state.brandScale}`:""].filter(Boolean);
             $("queryStatus").textContent=activeFilters.join(" · ");
             $("loadMore").hidden=!state.hasMore;
+            $("loadMore").disabled=state.loading;
+            $("loadMore").textContent=state.loading?"Loading…":"Load More Products";
             $("allDone").hidden=state.hasMore||state.loading;
             $("allDone").textContent=`Showing all ${total} matching results`;
         }
         async function loadProducts(reset=true) {
             if(state.loading&&!reset)return;
             const request=reset?++state.request:state.request;
-            if(reset){state.page=1;state.total=0;state.hasMore=false;state.products.clear();$("productGrid").innerHTML="";}
+            if(reset){state.page=1;state.total=0;state.hasMore=false;state.products.clear();$("productGrid").innerHTML=skeletonCards();$("productGrid").setAttribute("aria-busy","true");}
             state.loading=true;statusText();
             try {
                 const params=new URLSearchParams({q:state.query,category:state.category,page:String(state.page),pageSize:String(PAGE_SIZE)});
@@ -881,7 +993,7 @@
                 $("productGrid").innerHTML=state.products.size?Array.from(state.products.values()).map(card).join(""):'<div class="empty-state"><h3>No matching products</h3><p>Try another search or choose a different category.</p></div>';
             } catch(error) {
                 if(request===state.request){$("productGrid").innerHTML=`<div class="empty-state"><h3>Catalog unavailable</h3><p>${escapeHtml(error.message)}</p></div>`;state.hasMore=false;toast(error.message,true);}
-            } finally {if(request===state.request){state.loading=false;statusText();}}
+            } finally {if(request===state.request){state.loading=false;$("productGrid").setAttribute("aria-busy","false");statusText();}}
         }
         function submitSearch(query=$("searchInput").value) {
             state.query=String(query||"").trim();$("searchInput").value=state.query;loadProducts(true);
@@ -889,13 +1001,53 @@
         function updateBadge() {
             const count=Array.from(state.cart.values()).reduce((sum,item)=>sum+item.quantity,0);
             $("cartCount").textContent=count>99?"99+":String(count);$("drawerCartCount").textContent=`(${count})`;
+            $("wishlistCount").textContent=state.wishlist.size>99?"99+":String(state.wishlist.size);
+            $("wishlistOpen").setAttribute("aria-label",`Open wishlist, ${state.wishlist.size} saved products`);
+        }
+        function refreshProductCards() {
+            if(!state.loading&&state.products.size)$("productGrid").innerHTML=Array.from(state.products.values()).map(card).join("");
+        }
+        let cartSaveQueue=Promise.resolve();
+        function persistCart() {
+            if(!state.user)return Promise.resolve();
+            const items=Array.from(state.cart,([productId,item])=>({productId,quantity:item.quantity}));
+            cartSaveQueue=cartSaveQueue.then(()=>api("/cart",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({items})}))
+                .catch(error=>{toast(`Cart changes are only saved in this visit: ${error.message}`,true);});
+            return cartSaveQueue;
+        }
+        async function loadCustomerData(userId) {
+            const guestItems=Array.from(state.cart.entries());
+            const [cartResult,wishlistResult,ordersResult]=await Promise.allSettled([
+                api("/cart"),api("/wishlist"),api("/orders")
+            ]);
+            if(String(state.user?.id||"")!==String(userId))return;
+            if(cartResult.status==="fulfilled"){
+                const savedCart=new Map(cartResult.value.items.map(item=>[String(item.product._id),item]));
+                for(const [id,guestItem] of guestItems){
+                    const saved=savedCart.get(id), product=saved?.product||guestItem.product;
+                    const quantity=Math.min(Number(product.stockCount)||0,(saved?.quantity||0)+guestItem.quantity);
+                    if(product.inStock&&quantity>0)savedCart.set(id,{product,quantity});
+                }
+                state.cart=savedCart;
+                if(guestItems.length)await persistCart();
+            }else toast(`Your saved cart could not be loaded: ${cartResult.reason.message}`,true);
+            if(wishlistResult.status==="fulfilled"){
+                state.wishlist=new Set(wishlistResult.value.items.map(product=>String(product._id)));
+                if($("wishlistDialog").open)renderWishlistItems(wishlistResult.value.items);
+            }else toast(`Your saved wishlist could not be loaded: ${wishlistResult.reason.message}`,true);
+            if(ordersResult.status==="fulfilled")renderOrders(ordersResult.value.orders);
+            else $("accountOrders").innerHTML='<p class="order-history-empty">Recent orders are unavailable right now.</p>';
+            updateBadge();renderCart();refreshProductCards();
+        }
+        function renderOrders(orders) {
+            $("accountOrders").innerHTML=orders.length?orders.map(order=>`<article class="order-card"><div><h3>Order ${escapeHtml(String(order._id).slice(-8).toUpperCase())}</h3><p>${new Date(order.createdAt).toLocaleDateString("en-IN")} · ${escapeHtml(order.status)}</p></div><strong>${money(order.total)}</strong><span>${order.items.length} item${order.items.length===1?"":"s"}</span></article>`).join(""):'<p class="order-history-empty">No orders yet.</p>';
         }
         async function addToCart(id) {
             let product=state.products.get(id);
             if(!product){try{product=(await api(`/products/${encodeURIComponent(id)}`)).product;}catch(e){toast(e.message,true);return;}}
             const current=state.cart.get(id)?.quantity||0;
             if(!product.inStock||current>=Number(product.stockCount)){toast("This item is not available in the requested quantity.",true);return;}
-            state.cart.set(id,{product,quantity:current+1});updateBadge();renderCart();toast("Added to your cart.");
+            state.cart.set(id,{product,quantity:current+1});updateBadge();renderCart();toast("Added to your cart.");void persistCart();
         }
         function renderCart() {
             const entries=Array.from(state.cart.entries());let total=0;
@@ -905,14 +1057,62 @@
         }
         function openCart(){renderCart();showOverlay("cartDrawer");}
         function closeCart(){closeOverlay("cartDrawer");}
+        async function toggleWishlist(id) {
+            if(!state.user){showOverlay("accountDialog");setAuthTab(false);toast("Sign in to keep your wishlist across visits.");return;}
+            const wasSaved=state.wishlist.has(id);
+            if(wasSaved)state.wishlist.delete(id);else state.wishlist.add(id);
+            updateBadge();refreshProductCards();
+            try {
+                await api(`/wishlist/${encodeURIComponent(id)}`,{method:wasSaved?"DELETE":"POST"});
+                toast(wasSaved?"Removed from your wishlist.":"Saved to your wishlist.");
+            } catch(error) {
+                if(wasSaved)state.wishlist.add(id);else state.wishlist.delete(id);
+                updateBadge();refreshProductCards();toast(error.message,true);
+            }
+        }
+        function renderWishlistItems(products) {
+            $("wishlistItems").innerHTML=products.length?products.map(product=>`<article class="wishlist-row"><img src="${escapeHtml(imageFor(product))}" alt="${escapeHtml(product.name)}"><div><h3>${escapeHtml(product.name)}</h3><p>${money(product.price)}</p></div><div><button type="button" data-wishlist-details="${escapeHtml(product._id)}">Details</button><button type="button" data-wishlist-remove="${escapeHtml(product._id)}" aria-label="Remove ${escapeHtml(product.name)} from wishlist">Remove</button></div></article>`).join(""):'<div class="empty-state"><h3>No saved products yet</h3><p>Use the heart button on a product to save it here.</p></div>';
+        }
+        async function openWishlist() {
+            showOverlay("wishlistDialog");
+            if(!state.user){$("wishlistItems").innerHTML='<div class="empty-state"><h3>Sign in to save products</h3><p>Your wishlist stays attached to your account.</p><button class="primary-button" type="button" id="wishlistSignIn">Sign in</button></div>';return;}
+            $("wishlistItems").innerHTML='<p class="order-history-empty">Loading your saved products…</p>';
+            try {
+                const result=await api("/wishlist");
+                state.wishlist=new Set(result.items.map(product=>String(product._id)));
+                renderWishlistItems(result.items);updateBadge();refreshProductCards();
+            } catch(error){$("wishlistItems").innerHTML=`<p class="form-message">${escapeHtml(error.message)}</p>`;}
+        }
+        function openCheckout() {
+            if(!state.cart.size){toast("Add an item to your cart before checkout.",true);return;}
+            if(!state.user){showOverlay("accountDialog");setAuthTab(false);toast("Sign in to place and track your order.");return;}
+            const form=$("checkoutForm");
+            if(!form.elements.fullName.value)form.elements.fullName.value=state.user.fullName||"";
+            $("checkoutMessage").textContent="";
+            showOverlay("checkoutDialog");
+        }
+        async function submitCheckout(form) {
+            const button=form.querySelector('button[type="submit"]');
+            button.disabled=true;$("checkoutMessage").textContent="Placing your order…";
+            const shippingAddress=Object.fromEntries(new FormData(form).entries());
+            try {
+                const result=await api("/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({shippingAddress})});
+                state.cart.clear();renderCart();await loadProducts(true);
+                closeOverlay("checkoutDialog");
+                toast(`Order ${String(result.order._id).slice(-8).toUpperCase()} placed for cash on delivery.`);
+                void loadCustomerData(state.user.id);
+            } catch(error){$("checkoutMessage").textContent=error.message;}
+            finally {button.disabled=false;}
+        }
         async function openDetails(id) {
             try {
                 const product=(await api(`/products/${encodeURIComponent(id)}`)).product;
                 state.products.set(String(product._id),product);
-                renderDetails(product);showOverlay("productDialog");
+                state.selectedProduct=product;renderDetails(product);showOverlay("productDialog");void loadProductReviews(product._id);
             } catch(error){toast(error.message,true);}
         }
         function renderDetails(product) {
+            state.selectedProduct=product;
             stop360Rotation();
             const media=product.media||{}, images=[["frontUrl","Front"],["sideUrl","Side"],["backUrl","Back"]].filter(([key])=>media[key]);
             const first=images[0]?.[0], image=first?media[first]:imageFor(product);
@@ -949,7 +1149,12 @@
             ];
             const specificationTable=detailRows.map(([label,content])=>`<tr><th scope="row">${label}</th><td>${content}</td></tr>`).join("");
             const noSpin=state.rotationFrames.length<2;
-            $("productDetail").innerHTML=`<div class="product-detail"><div><div class="detail-stage" id="detailStage"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}"></div><div class="angle-list">${angles}<button class="angle-button" type="button" data-360-view>360° View</button>${video}</div><div class="spin-controls" id="spinControls" hidden><label class="spin-range-row"><span>0°</span><input id="rotationSlider" type="range" min="0" max="359" value="0" aria-label="Rotate product view"><output id="rotationDegree" for="rotationSlider">0°</output><span>360°</span></label><label class="spin-toggle"><input id="autoRotate" type="checkbox" ${noSpin?"disabled":""}> Auto-Rotate (360° Spin)</label>${noSpin?'<p class="spin-note">Add at least two hosted product angle or rotation-frame images to enable 360° rotation.</p>':'<p class="spin-note">Drag the product image or move the slider to rotate through the available views.</p>'}</div></div><div class="detail-copy"><span class="section-kicker">${escapeHtml(product.category||product.subLabel||"Product")} · ${escapeHtml(product.region||"India")}</span><h2>${escapeHtml(product.name)}</h2><div class="rating-line">${Number(product.rating)?`★ ${Number(product.rating).toFixed(1)} (${Number(product.reviews||0).toLocaleString("en-IN")} ratings)`:"Not rated yet"}</div><div class="price-line"><strong class="price-current">${money(product.price)}</strong><del class="price-mrp">M.R.P. ${money(product.mrp)}</del><span class="price-off">${discount(product)}% OFF</span></div><small class="tax-note">Inclusive of all taxes</small><p class="detail-description"><strong>About this item</strong><br>${escapeHtml(product.description||"Product details are not available.")}</p><div class="detail-stock"><strong>${product.inStock?`${Number(product.stockCount).toLocaleString("en-IN")} in stock`:"Out of stock"}</strong><span>Region: ${escapeHtml(product.region||"India")}</span><span>Delivery estimates at checkout.</span></div><button class="primary-button" type="button" data-add="${escapeHtml(product._id)}" ${product.inStock?"":"disabled"}>Add to Cart</button>${editor}</div><section class="specifications" aria-labelledby="specificationsHeading"><h3 id="specificationsHeading">Technical Specifications &amp; Product Details</h3><div class="spec-table-wrap"><table class="spec-table"><tbody>${specificationTable}</tbody></table></div></section></div>`;
+            $("productDetail").innerHTML=`<div class="product-detail">
+                <div><div class="detail-stage" id="detailStage"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}"></div><div class="angle-list">${angles}<button class="angle-button" type="button" data-360-view>360° View</button>${video}</div><div class="spin-controls" id="spinControls" hidden><label class="spin-range-row"><span>0°</span><input id="rotationSlider" type="range" min="0" max="359" value="0" aria-label="Rotate product view"><output id="rotationDegree" for="rotationSlider">0°</output><span>360°</span></label><label class="spin-toggle"><input id="autoRotate" type="checkbox" ${noSpin?"disabled":""}> Auto-Rotate (360° Spin)</label>${noSpin?'<p class="spin-note">Add at least two hosted product angle or rotation-frame images to enable 360° rotation.</p>':'<p class="spin-note">Drag the product image or move the slider to rotate through the available views.</p>'}</div></div>
+                <div class="detail-copy"><span class="section-kicker">${escapeHtml(product.category||product.subLabel||"Product")} · ${escapeHtml(product.region||"India")}</span><h2>${escapeHtml(product.name)}</h2><div class="rating-line">${Number(product.rating)?`★ ${Number(product.rating).toFixed(1)} (${Number(product.reviews||0).toLocaleString("en-IN")} ratings)`:"Not rated yet"}</div><div class="price-line"><strong class="price-current">${money(product.price)}</strong><del class="price-mrp">M.R.P. ${money(product.mrp)}</del><span class="price-off">${discount(product)}% OFF</span></div><small class="tax-note">Inclusive of all taxes</small><p class="detail-description"><strong>About this item</strong><br>${escapeHtml(product.description||"Product details are not available.")}</p><div class="detail-stock"><strong>${product.inStock?`${Number(product.stockCount).toLocaleString("en-IN")} in stock`:"Out of stock"}</strong><span>Region: ${escapeHtml(product.region||"India")}</span><span>Delivery estimates at checkout.</span></div><button class="primary-button" type="button" data-add="${escapeHtml(product._id)}" ${product.inStock?"":"disabled"}>Add to Cart</button>${editor}</div>
+                <section class="specifications" aria-labelledby="specificationsHeading"><h3 id="specificationsHeading">Technical Specifications &amp; Product Details</h3><div class="spec-table-wrap"><table class="spec-table"><tbody>${specificationTable}</tbody></table></div></section>
+                <section class="product-reviews" id="productReviews" data-product-id="${escapeHtml(product._id)}" aria-labelledby="reviewsHeading"><h3 id="reviewsHeading">Customer reviews</h3><p class="order-history-empty">Loading reviews…</p></section>
+            </div>`;
             $("rotationSlider").disabled=noSpin;
             const stage=$("detailStage");
             stage.addEventListener("pointerdown",event=>{
@@ -963,6 +1168,28 @@
             });
             stage.addEventListener("pointerup",()=>{delete stage.dataset.dragX;});
             stage.addEventListener("pointercancel",()=>{delete stage.dataset.dragX;});
+        }
+        async function loadProductReviews(productId) {
+            const region=$("productReviews");
+            if(!region||region.dataset.productId!==String(productId))return;
+            try {
+                const result=await api(`/products/${encodeURIComponent(productId)}/reviews`);
+                if(region.dataset.productId!==String(productId))return;
+                const reviews=result.items.map(review=>`<article class="review-card"><h4>${escapeHtml(review.title)} <span class="review-meta">· ${"★".repeat(review.rating)}</span></h4><span class="review-meta">By ${escapeHtml(review.author)}${review.verifiedPurchase?" · Verified purchase":""}</span><p>${escapeHtml(review.body)}</p></article>`).join("");
+                const form=state.user?`<form class="review-form" id="reviewForm"><label>Rating<select name="rating" required><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label>Review title<input name="title" minlength="2" maxlength="120" required></label><label>Your review<textarea name="body" minlength="10" maxlength="2000" required></textarea></label><button class="primary-button" type="submit">Save review</button><p class="form-message" id="reviewMessage" role="status"></p></form>`:'<p class="order-history-empty"><button type="button" class="secondary-button" data-review-login>Sign in</button> to write or update a review.</p>';
+                region.innerHTML=`<h3 id="reviewsHeading">Customer reviews (${result.totalResults})</h3><div class="review-list">${reviews||'<p class="order-history-empty">No reviews yet.</p>'}</div>${form}`;
+            } catch(error){region.innerHTML=`<h3 id="reviewsHeading">Customer reviews</h3><p class="order-history-empty">Reviews are unavailable right now: ${escapeHtml(error.message)}</p>`;}
+        }
+        async function submitProductReview(form) {
+            const button=form.querySelector('button[type="submit"]');button.disabled=true;
+            const body=Object.fromEntries(new FormData(form).entries());
+            try {
+                await api(`/products/${encodeURIComponent(state.selectedProduct._id)}/reviews`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+                state.selectedProduct=(await api(`/products/${encodeURIComponent(state.selectedProduct._id)}`)).product;
+                state.products.set(String(state.selectedProduct._id),state.selectedProduct);
+                renderDetails(state.selectedProduct);refreshProductCards();await loadProductReviews(state.selectedProduct._id);toast("Your review was saved.");
+            } catch(error){const message=$("reviewMessage");if(message)message.textContent=error.message;}
+            finally {button.disabled=false;}
         }
         function render360Frame() {
             const slider=$("rotationSlider"), image=$("detail360Image"), degree=$("rotationDegree");
@@ -992,6 +1219,7 @@
             $("otpMessage").textContent="";
         }
         function showAccount(user) {
+            const previousUserId=String(state.user?.id||"");
             state.user=user;state.developer=Boolean(user&&["developer","admin"].includes(user.role));
             $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("otpPanel").hidden=true;$("authSwitch").hidden=true;$("googleAuthPanel").hidden=true;$("signedInPanel").hidden=!user;
             $("adminPanelOpen").hidden=!state.developer;
@@ -999,6 +1227,13 @@
             if(user){
                 $("signedInText").textContent=`${user.fullName} · ${user.email}${state.developer?" · Admin access enabled":""}`;
                 if(["light","dark"].includes(user.themePreference))setColorMode(user.themePreference);
+                if(String(user.id||"")!==previousUserId)void loadCustomerData(user.id);
+                if(String(user.id||"")!==previousUserId&&state.selectedProduct&&$("productDialog").open){
+                    renderDetails(state.selectedProduct);void loadProductReviews(state.selectedProduct._id);
+                }
+            }else if(previousUserId){
+                state.cart.clear();state.wishlist.clear();updateBadge();renderCart();refreshProductCards();
+                $("accountOrders").innerHTML='<p class="order-history-empty">Sign in to see your recent orders.</p>';
             }
         }
         function renderNavbarAccount(user) {
@@ -1116,11 +1351,14 @@
             if(width===googleRenderedWidth&&theme===googleRenderedTheme&&wrapper.querySelector("iframe"))return;
             wrapper.replaceChildren();
             wrapper.classList.remove("google-button-fallback");
+            wrapper.classList.remove("google-button-rendered");
             try {
                 window.google.accounts.id.renderButton(wrapper,{theme,shape:"pill",size:"large",text:"continue_with",width});
+                wrapper.classList.add("google-button-rendered");
                 googleRenderedWidth=width;googleRenderedTheme=theme;
             } catch(error) {
                 wrapper.textContent="Google sign-in is unavailable. Please try again later.";
+                wrapper.classList.remove("google-button-rendered");
                 wrapper.classList.add("google-button-fallback");
                 console.warn("Google sign-in button could not be rendered:",error.message);
             }
@@ -1161,7 +1399,7 @@
         async function deleteAccount() {
             if(!window.confirm("Permanently delete your RedStore account? This cannot be undone."))return;
             const button=$("deleteAccountButton");button.disabled=true;
-            try {await api("/auth/account",{method:"DELETE"});disableGoogleAutoSelect();state.user=null;state.developer=false;showAccount(null);$("signedInPanel").hidden=true;$("authSwitch").hidden=false;setAuthTab(false);toast("Your account was deleted.");}
+            try {await api("/auth/account",{method:"DELETE"});disableGoogleAutoSelect();state.developer=false;showAccount(null);$("signedInPanel").hidden=true;$("authSwitch").hidden=false;setAuthTab(false);toast("Your account was deleted.");}
             catch(error){toast(error.message,true);}finally{button.disabled=false;}
         }
         async function submitVendor(form) {
@@ -1191,6 +1429,7 @@
         renderCategoryPills();
         renderBrandFilters();
         setColorMode("light");
+        $("searchInput").value=state.query;
         $("categoryPills").addEventListener("click",event=>{const button=event.target.closest("[data-category]");if(!button)return;setTheme(button.dataset.category);state.query="";state.brandName="";$("searchInput").value="";renderBrandFilters();loadBrands();loadProducts(true);});
         $("brandScalePills").addEventListener("click",event=>{
             const button=event.target.closest("[data-brand-scale]");if(!button)return;
@@ -1210,10 +1449,11 @@
         $("searchForm").addEventListener("submit",event=>{event.preventDefault();submitSearch();});
         $("clearSearch").addEventListener("click",()=>submitSearch(""));
         $("loadMore").addEventListener("click",()=>{if(state.hasMore&&!state.loading)loadProducts(false);});
-        $("productGrid").addEventListener("click",event=>{const add=event.target.closest("[data-add]");if(add){addToCart(add.dataset.add);return;}const details=event.target.closest("[data-details]");if(details){openDetails(details.dataset.details);return;}const card=event.target.closest("[data-product-card]");if(card)openDetails(card.dataset.productCard);});
+        $("productGrid").addEventListener("click",event=>{if(event.target.closest("[data-product-link]"))return;const add=event.target.closest("[data-add]");if(add){addToCart(add.dataset.add);return;}const wishlist=event.target.closest("[data-wishlist]");if(wishlist){toggleWishlist(wishlist.dataset.wishlist);return;}const details=event.target.closest("[data-details]");if(details){openDetails(details.dataset.details);return;}const card=event.target.closest("[data-product-card]");if(card)openDetails(card.dataset.productCard);});
         $("productGrid").addEventListener("keydown",event=>{const card=event.target.closest("[data-product-card]");if(card&&event.target===card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openDetails(card.dataset.productCard);}});
         $("productDetail").addEventListener("click",event=>{
             const stage=$("detailStage"),angle=event.target.closest("[data-angle]");
+            if(event.target.closest("[data-review-login]")){showOverlay("accountDialog");setAuthTab(false);return;}
             const remove=event.target.closest("[data-product-delete]");if(remove){deleteProduct(remove.dataset.productDelete);return;}
             if(angle){stop360Rotation();$("spinControls").hidden=true;stage.classList.remove("is-spinnable");stage.innerHTML=`<img src="${escapeHtml(angle.dataset.angle)}" alt="Product view">`;return;}
             const video=event.target.closest("[data-video]");
@@ -1231,10 +1471,20 @@
             stop360Rotation();
             if(event.target.checked)state.rotationTimer=setInterval(()=>set360Angle(state.rotationAngle+3),80);
         });
-        $("productDetail").addEventListener("submit",event=>{if(event.target.id==="livePriceForm"){event.preventDefault();updateProduct(event.target);}});
+        $("productDetail").addEventListener("submit",event=>{if(event.target.id==="livePriceForm"){event.preventDefault();updateProduct(event.target);}if(event.target.id==="reviewForm"){event.preventDefault();submitProductReview(event.target);}});
         $("cartOpen").addEventListener("click",openCart);$("cartClose").addEventListener("click",closeCart);$("cartShade").addEventListener("click",closeCart);
-        $("cartItems").addEventListener("click",event=>{const remove=event.target.closest("[data-remove]");if(remove){state.cart.delete(remove.dataset.remove);renderCart();return;}const quantity=event.target.closest("[data-quantity]");if(quantity){const id=quantity.dataset.id,item=state.cart.get(id);if(!item)return;const next=item.quantity+Number(quantity.dataset.quantity);if(next<=0)state.cart.delete(id);else if(next<=Number(item.product.stockCount))state.cart.set(id,{...item,quantity:next});else toast("Only the available stock can be added.",true);renderCart();}});
-        $("checkoutButton").addEventListener("click",()=>toast("Checkout is not enabled yet."));
+        $("cartItems").addEventListener("click",event=>{const remove=event.target.closest("[data-remove]");if(remove){state.cart.delete(remove.dataset.remove);renderCart();void persistCart();return;}const quantity=event.target.closest("[data-quantity]");if(quantity){const id=quantity.dataset.id,item=state.cart.get(id);if(!item)return;const next=item.quantity+Number(quantity.dataset.quantity);if(next<=0)state.cart.delete(id);else if(next<=Number(item.product.stockCount))state.cart.set(id,{...item,quantity:next});else toast("Only the available stock can be added.",true);renderCart();void persistCart();}});
+        $("checkoutButton").addEventListener("click",openCheckout);
+        $("checkoutForm").addEventListener("submit",event=>{event.preventDefault();submitCheckout(event.currentTarget);});
+        $("wishlistOpen").addEventListener("click",openWishlist);
+        $("wishlistItems").addEventListener("click",event=>{
+            const signIn=event.target.closest("#wishlistSignIn");
+            if(signIn){showOverlay("accountDialog");setAuthTab(false);return;}
+            const remove=event.target.closest("[data-wishlist-remove]");
+            if(remove){toggleWishlist(remove.dataset.wishlistRemove);return;}
+            const details=event.target.closest("[data-wishlist-details]");
+            if(details)openDetails(details.dataset.wishlistDetails);
+        });
         $("accountOpen").addEventListener("click",()=>{showOverlay("accountDialog");if(state.user)showAccount(state.user);else{$("authSwitch").hidden=false;setAuthTab(false);requestAnimationFrame(()=>renderGoogleSignInButton());}});
         $("adminPanelOpen").addEventListener("click",()=>{if(!state.developer){toast("Admin access is required.",true);return;}$("vendorMessage").textContent="";showOverlay("vendorDialog");});
         $("settingsOpen").addEventListener("click",openSettings);
@@ -1247,7 +1497,7 @@
         $("otpForm").addEventListener("submit",event=>{event.preventDefault();verifyOtp(event.currentTarget);});
         $("resendOtpButton").addEventListener("click",sendOtpCode);
         $("otpBackButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch(error){console.warn("Could not clear the pending sign-in attempt:",error.message);}clearInterval(otpCountdownInterval);otpCountdownInterval=null;setAuthTab(false);});
-        $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});disableGoogleAutoSelect();state.user=null;state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
+        $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});disableGoogleAutoSelect();state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
         $("deleteAccountButton").addEventListener("click",deleteAccount);
         $("vendorForm").addEventListener("submit",event=>{event.preventDefault();submitVendor(event.currentTarget);});
         document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeDialog(button.dataset.close)));
@@ -1260,6 +1510,8 @@
         $("mobileNav").addEventListener("click",event=>{if(event.target.closest("a")){$("mobileNav").classList.remove("is-open");$("menuToggle").setAttribute("aria-expanded","false");}});
         document.addEventListener("keydown",event=>{if(event.key==="Escape"&&state.overlays[state.overlays.length-1]==="cartDrawer")closeCart();});
         loadIdentity();loadBrands();loadProducts(true);initializeGoogleSignIn();
+        const directProductId=location.pathname.match(/^\/products\/([a-f\d]{24})\/?$/i)?.[1];
+        if(directProductId)openDetails(directProductId);
     </script>
 </body>
 </html>

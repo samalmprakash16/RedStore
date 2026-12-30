@@ -54,6 +54,7 @@ The root `index.js` exports the Express app for Vercel. The configured build com
 - `MONGODB_URI`: your MongoDB Atlas connection string
 - `JWT_SECRET`: a private random value at least 32 characters long
 - `COOKIE_SECURE=true`: sessions use secure cookies over Vercel HTTPS
+- `PUBLIC_SITE_URL=https://red-store-lemon.vercel.app`: canonical storefront origin used by sitemap and product metadata
 
 Add the optional SMTP, Google, and developer account variables described above if you need those features. Do not commit environment secrets. `PORT` is managed by Vercel.
 
@@ -83,9 +84,17 @@ All API routes use the `/api` prefix. Authenticated requests use an HTTP-only se
 | `GET` | `/api/products/search?q=&category=&brandName=&brandScale=&page=&pageSize=` | Search, filter, and paginate catalog products |
 | `GET` | `/api/brands?storeCategory=&brandScale=` | Aggregate available brand names and product counts by scale |
 | `GET` | `/api/products/:id` | Get a product |
+| `GET` | `/api/products/:id/reviews` | Read paginated product reviews |
+| `POST` | `/api/products/:id/reviews` | Create or update your own review (signed-in customer) |
 | `POST` | `/api/products` | Add an automatically classified product (developer/admin only) |
 | `PATCH` | `/api/products/:id` | Update price, M.R.P., stock, and brand scale (developer/admin only) |
 | `DELETE` | `/api/products/:id` | Delete a catalog product (developer/admin only) |
+| `GET` | `/api/cart` | Read your account cart |
+| `PUT` | `/api/cart` | Replace your account cart after current stock validation |
+| `GET` | `/api/wishlist` | Read your account wishlist |
+| `POST` / `DELETE` | `/api/wishlist/:productId` | Add or remove a saved product |
+| `GET` | `/api/orders` | Read your own recent orders |
+| `POST` | `/api/orders` | Place a cash-on-delivery order with transactional stock reservation |
 | `POST` | `/api/auth/register` | Register a customer |
 | `POST` | `/api/auth/login` | Start password sign-in and request OTP verification |
 | `POST` | `/api/auth/otp/send` | Send or resend the email OTP |
@@ -98,10 +107,21 @@ All API routes use the `/api` prefix. Authenticated requests use an HTTP-only se
 | `PATCH` | `/api/auth/preferences` | Save the signed-in user's light/dark preference |
 | `POST` | `/api/feedback` | Save feedback and attempt a support email notification |
 
-The database uses `products`, `users`, `otpCodes`, `feedbacks`, and `accountdeletions` collections. Guest appearance choices and cart contents are kept in page memory; catalog data and authenticated sessions are handled by the server.
+The database uses `products`, `users`, `otpCodes`, `feedbacks`, `accountdeletions`, `carts`, `wishlists`, `orders`, `reviews`, and `searchLogs` collections. Signed-in carts, wishlists, orders, and reviews are owner-scoped in MongoDB; guest cart contents and appearance choices remain in page memory only. Search analytics expire automatically after 90 days. Account deletion removes the associated personal cart, wishlist, order, review, search, feedback, OTP, and user records transactionally.
 
-Product media currently lives on the server's local disk in `storage/media`. Back up this directory alongside the database. For multi-instance or production deployments, use durable object storage instead of local disk.
+Product media currently lives on the server's local disk in `storage/media`. Back up this directory alongside the database. For multi-instance or production deployments, use durable object storage instead of local disk. Cash-on-delivery order placement and account deletion use MongoDB transactions; use Atlas or a local replica set (a standalone local MongoDB server does not support these operations).
 
 Product records include structured brand metadata (`brandName`, `brandScale`, `brandOrigin`, `brandBadge`, and whether the scale is automatic or manually overridden) alongside specifications for manufacturing date, expiry or model year, origin, materials, dimensions/quantity, warranty, care, SKU, and package contents. Brand scale is classified from price, product category, and brand/vendor signals, with a manual override available in the private Admin Panel. Price updates automatically reclassify products unless an admin has saved a manual override. Supported scales are Small-Scale / Local Artisan, D2C, Mainstream, and Luxury, with category-aware price thresholds. Existing catalog products without verified brand information remain unbranded rather than receiving invented labels. The storefront's “Shop by Brand & Scale” strip uses `/api/brands`; search can filter by scale or exact brand name and ranks brand-name matches.
 
-The detail modal supports front/side/back images, hosted video, a 360° angle slider, pointer dragging, and optional auto-rotation. Add multiple image URLs under the intake form's 360° frame field to enable full rotation; when none are provided, available front/side/back images are used. Modal and drawer Back buttons, Escape, and browser Back close the active view while keeping catalog search and category state in memory.
+The detail modal supports front/side/back images, hosted video, a 360° angle slider, pointer dragging, optional auto-rotation, and customer reviews. Product detail URLs (`/products/:id`) are crawlable and include Product/Offer JSON-LD; `/robots.txt` and `/sitemap.xml` expose the public catalog. Add multiple image URLs under the intake form's 360° frame field to enable full rotation; when none are provided, available front/side/back images are used. Modal and drawer Back buttons, Escape, and browser Back close the active view while keeping catalog search and category state in memory.
+
+## Views and verification
+
+The deployed storefront is the homepage with category/search/filter controls, product-detail, account/OTP, settings/feedback, private admin, cart, wishlist, and COD-checkout overlays. Legacy root-level `account.html`, `cart.html`, `product.html`, and `pdetails.html` files are retained as older prototypes; the Vercel build publishes the current `index.html` and image assets, not those prototypes.
+
+Quick verification checklist:
+
+1. Start the local app with `PORT=5013` and `MONGODB_URI` pointing to Atlas or a local replica set. Check `http://127.0.0.1:5013/api/health`, `http://127.0.0.1:5013/api/auth/config`, `http://127.0.0.1:5013/robots.txt`, and `http://127.0.0.1:5013/sitemap.xml`.
+2. Confirm the account cart/wishlist persist after refresh, order stock reservation updates the catalog, customer reviews update the aggregate rating, and another account cannot access those records.
+3. On Vercel, check `https://red-store-lemon.vercel.app/api/health`, `/api/auth/config`, `/robots.txt`, and `/sitemap.xml`. Confirm the health response reports `"database":"connected"` and the config response contains only the public Google client ID.
+4. In Google Cloud Console, verify the OAuth web client returned by `/api/auth/config` lists `https://red-store-lemon.vercel.app` plus the exact local origins `http://127.0.0.1:5013` and, if used, `http://localhost:5013` under Authorized JavaScript origins. These are distinct origins; a successful config response does not prove that Google has authorized them.

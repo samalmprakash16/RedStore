@@ -4,9 +4,15 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import {OAuth2Client} from "google-auth-library";
 import {rateLimit} from "express-rate-limit";
+import Cart from "./models/Cart.js";
 import AccountDeletion from "./models/AccountDeletion.js";
+import Feedback from "./models/Feedback.js";
+import Order from "./models/Order.js";
 import OtpCode from "./models/OtpCode.js";
+import Review from "./models/Review.js";
+import SearchLog from "./models/SearchLog.js";
 import User from "./models/User.js";
+import Wishlist from "./models/Wishlist.js";
 import {hasSmtpConfiguration, sendOtpEmail} from "./mailer.js";
 
 const router = Router();
@@ -442,21 +448,40 @@ router.delete("/account", async (req, res) => {
     if (!req.user) return res.status(401).json({error: "Sign in before deleting your account."});
     const user = await User.findById(req.user.id).select("+sessionTokenId");
     if (!user) return res.status(404).json({error: "This account no longer exists."});
-    const deletion = await AccountDeletion.create({
-        userId: String(user._id),
-        emailHash: createHmac("sha256", process.env.JWT_SECRET).update(user.email).digest("hex"),
-        requestedAt: new Date()
-    });
-    await OtpCode.deleteOne({userId: user._id});
-    const result = await User.deleteOne({_id: user._id});
-    if (result.deletedCount !== 1) {
-        deletion.status = "failed";
-        await deletion.save();
-        return res.status(409).json({error: "The account could not be deleted. Please try again."});
+    const session = await User.startSession();
+    try {
+        await session.withTransaction(async () => {
+            const [deletion] = await AccountDeletion.create([{
+                userId: String(user._id),
+                emailHash: createHmac("sha256", process.env.JWT_SECRET).update(user.email).digest("hex"),
+                requestedAt: new Date()
+            }], {session});
+            await OtpCode.deleteOne({userId: user._id}).session(session);
+            await Cart.deleteOne({userId: user._id}).session(session);
+            await Wishlist.deleteOne({userId: user._id}).session(session);
+            await Order.deleteMany({userId: user._id}).session(session);
+            await Review.deleteMany({userId: user._id}).session(session);
+            await SearchLog.deleteMany({userId: user._id}).session(session);
+            await Feedback.deleteMany({userId: user._id}).session(session);
+            const result = await User.deleteOne({_id: user._id}, {session});
+            if (result.deletedCount !== 1) {
+                const error = new Error("The account could not be deleted. Please try again.");
+                error.status = 409;
+                throw error;
+            }
+            deletion.status = "completed";
+            deletion.completedAt = new Date();
+            await deletion.save({session});
+        });
+    } catch (error) {
+        if (error.status === 409) return res.status(409).json({error: error.message});
+        if (error.code === 20 || /transaction numbers are only allowed|does not support transactions/i.test(error.message || "")) {
+            return res.status(503).json({error: "Account deletion needs MongoDB transactions. Use Atlas or configure a local replica set."});
+        }
+        throw error;
+    } finally {
+        await session.endSession();
     }
-    deletion.status = "completed";
-    deletion.completedAt = new Date();
-    await deletion.save();
     clearAuthCookies(res);
     return res.status(204).end();
 });

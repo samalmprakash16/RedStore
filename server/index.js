@@ -5,11 +5,14 @@ import helmet from "helmet";
 import {rateLimit} from "express-rate-limit";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
+import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import authRouter from "./auth.js";
 import feedbackRouter from "./feedback.js";
 import productsRouter, {listBrands, requireSession} from "./products.js";
+import shopRouter from "./shop.js";
+import Product from "./models/Product.js";
 import User from "./models/User.js";
 import {connectDatabase, disconnectDatabase} from "./db.js";
 
@@ -20,7 +23,20 @@ const staticRoot = process.env.VERCEL ? path.join(projectRoot, "public") : proje
 const port = Number(process.env.PORT) || 3000;
 const sessionCookie = "redstore_session";
 const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/redstore_india";
+const publicSiteUrl = String(process.env.PUBLIC_SITE_URL || "https://red-store-lemon.vercel.app").replace(/\/+$/, "");
 let databasePromise;
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+}
+
+function escapeXml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+    })[character]);
+}
 
 function hasValidJwtSecret() {
     return typeof process.env.JWT_SECRET === "string" && process.env.JWT_SECRET.length >= 32;
@@ -136,6 +152,7 @@ app.use("/api/auth", (req, res, next) => {
     }
     return next();
 }, authRouter);
+app.use("/api", shopRouter);
 app.use("/api/feedback", (req, res, next) => {
     if (mongoose.connection.readyState !== 1) {
         return res.status(503).json({error: "The feedback database is not connected. Please try again later."});
@@ -149,6 +166,93 @@ app.use("/api/products", (req, res, next) => {
     }
     return next();
 }, productsRouter);
+
+app.get("/robots.txt", (_req, res) => {
+    return res.type("text/plain").sendFile(path.join(projectRoot, "public", "robots.txt"));
+});
+app.get("/sitemap.xml", async (_req, res, next) => {
+    try {
+        await ensureDatabase();
+    } catch (error) {
+        return next(error);
+    }
+    const products = await Product.find({}, "_id updatedAt").sort({updatedAt: -1}).limit(50000).lean();
+    const urls = [
+        `<url><loc>${escapeXml(`${publicSiteUrl}/`)}</loc></url>`,
+        ...products.map(product => {
+            const lastmod = product.updatedAt ? `<lastmod>${new Date(product.updatedAt).toISOString()}</lastmod>` : "";
+            return `<url><loc>${escapeXml(`${publicSiteUrl}/products/${product._id}`)}</loc>${lastmod}</url>`;
+        })
+    ];
+    return res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>`);
+});
+app.get("/products/:id", async (req, res, next) => {
+    if (!/^[a-f\d]{24}$/i.test(req.params.id)) return next();
+    try {
+        await ensureDatabase();
+    } catch (error) {
+        return next(error);
+    }
+    const product = await Product.findById(req.params.id).lean();
+    if (!product) return res.status(404).send("Product not found");
+    const canonical = `${publicSiteUrl}/products/${product._id}`;
+    const imagePath = product.media?.frontUrl || "/images/redstore.png";
+    const image = /^https:\/\//i.test(imagePath) ? imagePath : `${publicSiteUrl}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+    const description = String(product.description || "Product details and current availability from RedStore India.").slice(0, 300);
+    const graph = [
+        {
+            "@type": "Organization",
+            "@id": `${publicSiteUrl}/#organization`,
+            name: "RedStore India",
+            url: `${publicSiteUrl}/`,
+            logo: `${publicSiteUrl}/images/redstore.png`
+        },
+        {
+            "@type": "Product",
+            name: product.name,
+            description,
+            image,
+            sku: product.specifications?.sku || undefined,
+            brand: {"@type": "Brand", name: product.brandName || "RedStore India"},
+            offers: {
+                "@type": "Offer",
+                url: canonical,
+                priceCurrency: "INR",
+                price: Number(product.price).toFixed(2),
+                availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+            },
+            ...(Number(product.rating) > 0 && Number(product.reviews) > 0 ? {
+                aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: Number(product.rating).toFixed(2),
+                    reviewCount: Number(product.reviews)
+                }
+            } : {})
+        }
+    ];
+    const indexPath = path.join(staticRoot, "index.html");
+    let html;
+    try {
+        html = await readFile(indexPath, "utf8");
+    } catch (error) {
+        return next(error);
+    }
+    const title = `${product.name} | RedStore India`;
+    html = html
+        .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
+        .replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${escapeHtml(description)}">`)
+        .replace(/<link rel="canonical" href="[^"]*">/i, `<link rel="canonical" href="${escapeHtml(canonical)}">`)
+        .replace(/<meta property="og:type" content="[^"]*">/i, '<meta property="og:type" content="product">')
+        .replace(/<meta property="og:title" content="[^"]*">/i, `<meta property="og:title" content="${escapeHtml(title)}">`)
+        .replace(/<meta property="og:description" content="[^"]*">/i, `<meta property="og:description" content="${escapeHtml(description)}">`)
+        .replace(/<meta property="og:url" content="[^"]*">/i, `<meta property="og:url" content="${escapeHtml(canonical)}">`)
+        .replace(/<meta property="og:image" content="[^"]*">/i, `<meta property="og:image" content="${escapeHtml(image)}">`)
+        .replace(/<meta name="twitter:title" content="[^"]*">/i, `<meta name="twitter:title" content="${escapeHtml(title)}">`)
+        .replace(/<meta name="twitter:description" content="[^"]*">/i, `<meta name="twitter:description" content="${escapeHtml(description)}">`)
+        .replace(/<meta name="twitter:image" content="[^"]*">/i, `<meta name="twitter:image" content="${escapeHtml(image)}">`)
+        .replace(/<script id="structuredData" type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script id="structuredData" type="application/ld+json">${JSON.stringify({"@context": "https://schema.org", "@graph": graph}).replace(/</g, "\\u003c")}</script>`);
+    return res.type("html").send(html);
+});
 
 app.use((req, res, next) => {
     const blockedPath = /^\/(?:server|node_modules|storage|\.git|\.vscode)(?:\/|$)/i.test(req.path) ||

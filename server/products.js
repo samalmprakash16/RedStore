@@ -5,6 +5,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import multer from "multer";
 import Product from "./models/Product.js";
+import SearchLog from "./models/SearchLog.js";
 import {analyzeVendorSubmission} from "./analyzer.js";
 import {parseSearchQuery, rankProducts} from "./search.js";
 import {BRAND_BADGES, BRAND_SCALES, classifyBrandScale, normalizeBrandScale} from "./brand.js";
@@ -183,6 +184,16 @@ router.get("/search", async (req, res) => {
     const totalResults = ranked.length;
     const start = (page - 1) * pageSize;
     const items = ranked.slice(start, start + pageSize);
+    if (q) {
+        void SearchLog.create({
+            userId: req.user?.id || null,
+            query: q,
+            storeCategory: effectiveStoreCategory || "all",
+            brandName,
+            brandScale: brandScale || parsed.brandScale || "",
+            resultCount: totalResults
+        }).catch(error => console.error("Could not store catalog search analytics.", error.message));
+    }
     return res.json({
         items,
         totalResults,
