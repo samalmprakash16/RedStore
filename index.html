@@ -233,7 +233,8 @@
         .modal h2 { margin: 0 0 7px; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
         .modal-subtitle { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
         .auth-brand { display: flex; justify-content: center; align-items: center; gap: 9px; margin: 4px 0 19px; color: var(--primary); font-size: 20px; font-weight: 900; }
-        .auth-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 auto 21px; padding: 4px; border-radius: 999px; background: var(--soft-bg); }
+        .auth-column { width: min(100%, 400px); margin-inline: auto; }
+        .auth-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 auto 21px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--field-bg); }
         .auth-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 23%, transparent); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
         .auth-switch.register .auth-indicator { transform: translateX(100%); }
         .auth-switch button { position: relative; z-index: 1; min-height: 38px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; font-size: 11px; font-weight: 800; }
@@ -243,6 +244,7 @@
         .form-grid input, .form-grid textarea, .form-grid select, .dev-edit input, .passkey-input {
             width: 100%; min-height: 41px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: var(--ink); background: var(--field-bg); font-size: 12px;
         }
+        .auth-column .form-grid input:not([type="checkbox"]) { border-radius: 12px; }
         .form-grid input:focus, .form-grid textarea:focus, .form-grid select:focus, .dev-edit input:focus, .passkey-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); }
         .form-grid textarea { min-height: 95px; resize: vertical; }
         .form-message { min-height: 17px; margin: 9px 0 0; color: #dc2626; font-size: 11px; }
@@ -250,11 +252,20 @@
         :root[data-color-mode="dark"] .form-message.success { color: #4ade80; }
         :root[data-color-mode="dark"] .form-message:not(.success):not(.warning) { color: #f87171; }
         :root[data-color-mode="dark"] .price-off, :root[data-color-mode="dark"] .detail-stock strong { color: #4ade80; }
-        .google-auth { margin-top: 12px; }
-        .auth-divider { display: flex; align-items: center; gap: 10px; margin: 13px 0; color: var(--muted); font-size: 10px; font-weight: 800; }
-        .auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
-        .google-button-slot { display: flex; justify-content: center; align-items: center; min-height: 40px; color: var(--muted); font-size: 11px; }
-        .google-button-slot iframe { max-width: 100%; }
+        .google-auth { margin-top: 0; }
+        .auth-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted); font-size: 10px; font-weight: 800; text-align: center; }
+        .auth-divider::before, .auth-divider::after { height: 1px; background: var(--line); content: ""; }
+        .google-button-slot { display: flex; justify-content: center; align-items: center; min-height: 48px; color: var(--muted); font-size: 11px; text-align: center; }
+        .google-btn-wrap { position: relative; display: flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; overflow: hidden; padding: 0 48px; border: 1px solid #d1d5db; border-radius: 9999px; color: #111827; background: #ffffff; font-size: 12px; font-weight: 700; text-align: center; transition: background-color .16s ease, border-color .16s ease; appearance: none; }
+        .google-btn-wrap:hover { background: #f3f4f6; }
+        .google-btn-wrap:active { background: #e5e7eb; }
+        .google-btn-wrap:disabled { cursor: default; opacity: 1; }
+        .google-btn-wrap.google-button-fallback { padding-inline: 14px; }
+        .google-button-label { display: block; width: 100%; text-align: center; white-space: nowrap; }
+        .google-mark { position: absolute; left: 17px; width: 20px; height: 20px; }
+        :root[data-color-mode="dark"] .google-btn-wrap { border-color: rgb(255 255 255 / 16%); color: #f9fafb; background: #111315; }
+        :root[data-color-mode="dark"] .google-btn-wrap:hover { background: #1b1d20; }
+        :root[data-color-mode="dark"] .google-btn-wrap:active { background: #24272b; }
         .product-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
         .detail-stage { min-height: 280px; display: grid; place-items: center; border-radius: 16px; background: var(--soft-bg); }
         .detail-stage img { width: 100%; height: 280px; object-fit: contain; mix-blend-mode: multiply; }
@@ -515,35 +526,37 @@
             <button class="view-back" type="button" data-view-back="accountDialog">← Back</button>
             <button class="modal-close" type="button" data-close="accountDialog" aria-label="Close account">×</button>
             <div class="auth-brand"><span class="brand-mark" aria-hidden="true">R</span><span>RedStore Account</span></div>
-            <div class="auth-switch" id="authSwitch" role="tablist">
-                <span class="auth-indicator" aria-hidden="true"></span>
-                <button class="active" id="loginTab" type="button" role="tab" aria-selected="true">Login</button>
-                <button id="registerTab" type="button" role="tab" aria-selected="false">Create Account</button>
-            </div>
-            <section id="loginPanel">
-                <h2>Welcome back</h2><p class="modal-subtitle">Sign in to your RedStore account. We’ll email you a verification code.</p>
-                <form class="form-grid" id="loginForm">
-                    <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-                    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-                    <label style="display:flex;align-items:center;gap:8px"><input name="remember" type="checkbox" style="width:15px;min-height:15px"> Remember me</label>
-                    <button class="primary-button" type="submit">Continue to verification</button>
-                </form>
-                <p class="form-message" id="loginMessage" role="status"></p>
-            </section>
-            <section id="registerPanel" hidden>
-                <h2>Create your account</h2><p class="modal-subtitle">Join RedStore India and start shopping.</p>
-                <form class="form-grid" id="registerForm">
-                    <label>Full name<input name="fullName" type="text" autocomplete="name" minlength="2" maxlength="100" required></label>
-                    <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-                    <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
-                    <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
-                    <button class="primary-button" type="submit">Create Account</button>
-                </form>
-                <p class="form-message" id="registerMessage" role="status"></p>
-            </section>
-            <div class="google-auth" id="googleAuthPanel">
-                <div class="auth-divider" aria-hidden="true">OR</div>
-                <div class="google-button-slot" id="googleSignInBtn" aria-label="Continue with Google">Loading Google sign-in…</div>
+            <div class="auth-column">
+                <div class="auth-switch" id="authSwitch" role="tablist">
+                    <span class="auth-indicator" aria-hidden="true"></span>
+                    <button class="active" id="loginTab" type="button" role="tab" aria-selected="true">Login</button>
+                    <button id="registerTab" type="button" role="tab" aria-selected="false">Create Account</button>
+                </div>
+                <section id="loginPanel">
+                    <h2>Welcome back</h2><p class="modal-subtitle">Sign in to your RedStore account. We’ll email you a verification code.</p>
+                    <form class="form-grid" id="loginForm">
+                        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+                        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                        <label style="display:flex;align-items:center;gap:8px"><input name="remember" type="checkbox" style="width:15px;min-height:15px"> Remember me</label>
+                        <button class="primary-button" type="submit">Continue to verification</button>
+                    </form>
+                    <p class="form-message" id="loginMessage" role="status"></p>
+                </section>
+                <section id="registerPanel" hidden>
+                    <h2>Create your account</h2><p class="modal-subtitle">Join RedStore India and start shopping.</p>
+                    <form class="form-grid" id="registerForm">
+                        <label>Full name<input name="fullName" type="text" autocomplete="name" minlength="2" maxlength="100" required></label>
+                        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+                        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+                        <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+                        <button class="primary-button" type="submit">Create Account</button>
+                    </form>
+                    <p class="form-message" id="registerMessage" role="status"></p>
+                </section>
+                <div class="google-auth" id="googleAuthPanel">
+                    <div class="auth-divider" aria-hidden="true">OR</div>
+                    <button class="google-button-slot google-btn-wrap" id="googleSignInBtn" type="button" aria-label="Continue with Google" disabled>Loading Google sign-in…</button>
+                </div>
             </div>
             <section id="otpPanel" hidden>
                 <h2>Verify your email</h2><p class="modal-subtitle">Enter the 6-digit code sent to <strong id="otpEmail"></strong>.</p>
@@ -700,6 +713,7 @@
         const brandScaleLabels = {"small-scale":"Small-Scale",d2c:"D2C",mainstream:"Mainstream",luxury:"Luxury"};
         const brandScaleOptions = [["","All brands"],["small-scale","Small-Scale"],["d2c","D2C"],["mainstream","Mainstream"],["luxury","Luxury"]];
         const state = {category:"sports",colorMode:"light",query:"",brandName:"",brandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,googleSigningIn:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
+        let googleClientId = "";
         const $ = id => document.getElementById(id);
         const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
         const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:0});
@@ -1099,8 +1113,8 @@
         async function initializeGoogleSignIn() {
             const button=$("googleSignInBtn");
             try {
-                const {googleClientId}=await api("/auth/config");
-                if(!googleClientId){button.textContent="Google sign-in is not configured.";return;}
+                ({googleClientId}=await api("/auth/config"));
+                if(!googleClientId){button.textContent="Google sign-in is not configured.";button.classList.add("google-button-fallback");return;}
                 const googleDebug=location.hostname==="localhost"||location.hostname==="127.0.0.1"||new URLSearchParams(location.search).get("debug")==="google";
                 if(googleDebug){
                     const maskedClientId=googleClientId.length>20?`${googleClientId.slice(0,8)}…${googleClientId.slice(-12)}`:`${googleClientId.slice(0,3)}…`;
@@ -1119,9 +1133,19 @@
                     if(response.credential)googleSignIn(response.credential);
                     else $("loginMessage").textContent="Google did not return a sign-in credential. Please try again.";
                 }});
-                button.textContent="";
-                window.google.accounts.id.renderButton(button,{theme:"outline",size:"large",text:"continue_with",shape:"rectangular",width:280});
-            } catch(error){button.textContent="Google sign-in is unavailable. Please try again later.";console.warn("Google sign-in could not be initialized:",error.message);}
+                button.innerHTML='<svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.37 14.97 1.5 12 1.5c-4.3 0-7.99 2.47-9.82 6.07l3.66 2.84C6.71 7.11 9.14 5.38 12 5.38z"/></svg><span class="google-button-label">Continue with Google</span>';
+                button.disabled=false;
+            } catch(error){button.textContent="Google sign-in is unavailable. Please try again later.";button.classList.add("google-button-fallback");console.warn("Google sign-in could not be initialized:",error.message);}
+        }
+        function startGoogleSignIn() {
+            if(!googleClientId||!window.google?.accounts?.id)return;
+            $("loginMessage").textContent="";$("registerMessage").textContent="";
+            window.google.accounts.id.prompt(notification=>{
+                if(notification.isNotDisplayed()){
+                    const message="Google sign-in could not be opened. Check that this site is authorized in your Google client settings.";
+                    $("loginMessage").textContent=message;$("registerMessage").textContent=message;
+                }
+            });
         }
         function disableGoogleAutoSelect() {
             window.google?.accounts?.id?.disableAutoSelect();
@@ -1217,6 +1241,7 @@
         $("otpBackButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch(error){console.warn("Could not clear the pending sign-in attempt:",error.message);}clearInterval(otpCountdownInterval);otpCountdownInterval=null;setAuthTab(false);});
         $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});disableGoogleAutoSelect();state.user=null;state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
         $("deleteAccountButton").addEventListener("click",deleteAccount);
+        $("googleSignInBtn").addEventListener("click",startGoogleSignIn);
         $("vendorForm").addEventListener("submit",event=>{event.preventDefault();submitVendor(event.currentTarget);});
         document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeDialog(button.dataset.close)));
         document.querySelectorAll("[data-view-back]").forEach(button=>button.addEventListener("click",()=>closeOverlay(button.dataset.viewBack)));
