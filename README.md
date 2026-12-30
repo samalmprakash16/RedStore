@@ -95,9 +95,10 @@ All API routes use the `/api` prefix. Authenticated requests use an HTTP-only se
 | `POST` / `DELETE` | `/api/wishlist/:productId` | Add or remove a saved product |
 | `GET` | `/api/orders` | Read your own recent orders |
 | `POST` | `/api/orders` | Place a cash-on-delivery order with transactional stock reservation |
-| `POST` | `/api/auth/register` | Register a customer |
+| `POST` | `/api/auth/register` | Register a customer and send an email OTP |
 | `POST` | `/api/auth/login` | Start password sign-in and request OTP verification |
-| `POST` | `/api/auth/otp/send` | Send or resend the email OTP |
+| `POST` | `/api/auth/otp/send` | Legacy-compatible initial OTP send endpoint |
+| `POST` | `/api/auth/resend-otp` | Send or resend the email OTP for the active verification challenge |
 | `POST` | `/api/auth/otp/verify` | Verify OTP and complete sign-in |
 | `POST` | `/api/auth/google` | Sign in with a verified Google credential |
 | `GET` | `/api/auth/config` | Return the public Google client ID for the storefront |
@@ -108,6 +109,8 @@ All API routes use the `/api` prefix. Authenticated requests use an HTTP-only se
 | `POST` | `/api/feedback` | Save feedback and attempt a support email notification |
 
 The database uses `products`, `users`, `otpCodes`, `feedbacks`, `accountdeletions`, `carts`, `wishlists`, `orders`, `reviews`, and `searchLogs` collections. Signed-in carts, wishlists, orders, and reviews are owner-scoped in MongoDB; guest cart contents and appearance choices remain in page memory only. Search analytics expire automatically after 90 days. Account deletion removes the associated personal cart, wishlist, order, review, search, feedback, OTP, and user records transactionally.
+
+Password registration sends a six-digit email verification code immediately. The hashed code and its ten-minute expiry are stored in `otpCodes`; verification completes sign-in, and resend is limited to one request per minute and five sends per 15-minute window. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM` to enable email verification. Registration and password sign-in return a clear configuration error when required SMTP settings are missing. Google sign-in continues to verify accounts automatically.
 
 Product media currently lives on the server's local disk in `storage/media`. Back up this directory alongside the database. For multi-instance or production deployments, use durable object storage instead of local disk. Cash-on-delivery order placement and account deletion use MongoDB transactions; use Atlas or a local replica set (a standalone local MongoDB server does not support these operations).
 

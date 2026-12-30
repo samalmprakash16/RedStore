@@ -105,6 +105,20 @@ function otpDigest(userId, otp) {
         .digest("hex");
 }
 
+export function getOtpSendLimit(otpState, challengeId, now = new Date()) {
+    const windowIsActive = otpState.sendWindowStartedAt &&
+        now.getTime() - otpState.sendWindowStartedAt.getTime() < otpSendWindowMs;
+    const sentForCurrentChallenge = otpState.codeChallengeId === challengeId;
+    if (sentForCurrentChallenge && otpState.lastSentAt &&
+        now.getTime() - otpState.lastSentAt.getTime() < otpResendDelayMs) {
+        return "cooldown";
+    }
+    if (windowIsActive && otpState.sendCount >= otpMaxSendsPerWindow) {
+        return "limit";
+    }
+    return null;
+}
+
 function equalDigest(left, right) {
     const leftBuffer = Buffer.from(left || "");
     const rightBuffer = Buffer.from(right || "");
@@ -194,6 +208,55 @@ async function getOtpChallenge(req) {
     return user;
 }
 
+async function sendOtpForChallenge(user) {
+    if (!hasSmtpConfiguration()) {
+        return {status: 503, error: "Email verification is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and SMTP_FROM."};
+    }
+    const otpState = await OtpCode.findOne({userId: user._id}).select("+otpHash");
+    if (!otpState || otpState.challengeId !== user.pendingAuthTokenId) {
+        return {status: 401, error: "Your sign-in attempt expired. Please sign in again."};
+    }
+    const now = new Date();
+    const limit = getOtpSendLimit(otpState, user.pendingAuthTokenId, now);
+    if (limit === "cooldown") {
+        return {status: 429, error: "Wait 60 seconds before requesting another code."};
+    }
+    if (limit === "limit") {
+        return {status: 429, error: "Too many verification codes were requested. Try again later."};
+    }
+
+    const otp = String(randomInt(0, 1000000)).padStart(6, "0");
+    otpState.otpHash = otpDigest(user._id, otp);
+    otpState.codeChallengeId = user.pendingAuthTokenId;
+    otpState.expiresAt = new Date(now.getTime() + otpLifetimeMs);
+    otpState.attempts = 0;
+    otpState.lastSentAt = now;
+    user.pendingAuthExpiresAt = new Date(now.getTime() + otpLifetimeMs);
+    const windowIsActive = otpState.sendWindowStartedAt &&
+        now.getTime() - otpState.sendWindowStartedAt.getTime() < otpSendWindowMs;
+    if (!windowIsActive) {
+        otpState.sendWindowStartedAt = now;
+        otpState.sendCount = 1;
+    } else {
+        otpState.sendCount += 1;
+    }
+    await otpState.save();
+    await user.save();
+    try {
+        await sendOtpEmail(user.email, otp);
+    } catch (error) {
+        otpState.otpHash = undefined;
+        otpState.codeChallengeId = null;
+        otpState.expiresAt = null;
+        otpState.lastSentAt = null;
+        await otpState.save();
+        if (error.status === 503) return {status: 503, error: error.message};
+        console.error("Could not deliver a RedStore verification email.", error);
+        return {status: 502, error: "The verification email could not be sent. Check the email server settings and try again."};
+    }
+    return {message: "A verification code was sent to your email.", expiresInSeconds: 600};
+}
+
 router.get("/config", (_req, res) => {
     res.set("Cache-Control", "no-store");
     return res.json({googleClientId: process.env.GOOGLE_CLIENT_ID || ""});
@@ -208,22 +271,49 @@ router.post("/register", registrationLimiter, async (req, res) => {
         password.length < 8 || password.length > 128) {
         return res.status(400).json({error: "Enter a valid name, email, and password with at least 8 characters."});
     }
+    if (!hasSmtpConfiguration()) {
+        return res.status(503).json({error: "Email verification is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and SMTP_FROM."});
+    }
 
     const existing = await User.exists({email});
     if (existing) return res.status(409).json({error: "An account with this email already exists."});
 
     const passwordHash = await bcrypt.hash(password, 12);
+    const challengeId = randomUUID();
     const user = await User.create({
         fullName,
         email,
         passwordHash,
         role: "customer",
         authProvider: "password",
-        isEmailVerified: false
+        isEmailVerified: false,
+        pendingAuthTokenId: challengeId,
+        pendingAuthExpiresAt: new Date(Date.now() + otpLifetimeMs),
+        pendingRememberMe: false
     });
+    try {
+        await OtpCode.create({userId: user._id, challengeId, attempts: 0});
+    } catch (error) {
+        await User.deleteOne({_id: user._id});
+        throw error;
+    }
+    const delivery = await sendOtpForChallenge(user);
+    if (delivery.error) {
+        await OtpCode.deleteOne({userId: user._id});
+        await User.deleteOne({_id: user._id});
+        return res.status(delivery.status).json({error: delivery.error});
+    }
     await invalidateCurrentSession(req);
     clearAuthCookies(res);
-    return res.status(201).json({user: publicUser(user), message: "Account created. Sign in to verify your email."});
+    setOtpChallengeCookie(res, user, challengeId);
+    return res.status(201).json({
+        user: publicUser(user),
+        requiresOTP: true,
+        verificationMode: "login",
+        email: user.email,
+        message: "Account created. Enter the verification code sent to your email to finish signing in.",
+        expiresInSeconds: delivery.expiresInSeconds
+    });
 });
 
 router.post("/login", loginLimiter, async (req, res) => {
@@ -235,6 +325,9 @@ router.post("/login", loginLimiter, async (req, res) => {
     const user = await User.findOne({email}).select("+passwordHash");
     if (!user || !user.passwordHash || !(await bcrypt.compare(password, user.passwordHash))) {
         return res.status(401).json({error: "Email or password is incorrect."});
+    }
+    if (!hasSmtpConfiguration()) {
+        return res.status(503).json({error: "Email verification is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and SMTP_FROM."});
     }
 
     await invalidateCurrentSession(req);
@@ -260,61 +353,20 @@ router.post("/login", loginLimiter, async (req, res) => {
     });
 });
 
-router.post("/otp/send", otpSendLimiter, async (req, res) => {
+async function handleOtpSend(req, res) {
     const user = await getOtpChallenge(req);
     if (!user) {
         res.clearCookie(otpCookieName, cookieOptions(undefined));
         return res.status(401).json({error: "Your sign-in attempt expired. Please sign in again."});
     }
-    if (!hasSmtpConfiguration()) {
-        return res.status(503).json({error: "Email verification is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and SMTP_FROM."});
-    }
-    const otpState = await OtpCode.findOne({userId: user._id}).select("+otpHash");
-    if (!otpState || otpState.challengeId !== user.pendingAuthTokenId) {
-        return res.status(401).json({error: "Your sign-in attempt expired. Please sign in again."});
-    }
-    const now = new Date();
-    const windowIsActive = otpState.sendWindowStartedAt &&
-        now.getTime() - otpState.sendWindowStartedAt.getTime() < otpSendWindowMs;
-    const sentForCurrentChallenge = otpState.codeChallengeId === user.pendingAuthTokenId;
-    if (sentForCurrentChallenge && otpState.lastSentAt &&
-        now.getTime() - otpState.lastSentAt.getTime() < otpResendDelayMs) {
-        return res.status(429).json({error: "Wait 60 seconds before requesting another code."});
-    }
-    if (windowIsActive && otpState.sendCount >= otpMaxSendsPerWindow) {
-        return res.status(429).json({error: "Too many verification codes were requested. Try again later."});
-    }
-
-    const otp = String(randomInt(0, 1000000)).padStart(6, "0");
-    otpState.otpHash = otpDigest(user._id, otp);
-    otpState.codeChallengeId = user.pendingAuthTokenId;
-    otpState.expiresAt = new Date(now.getTime() + otpLifetimeMs);
-    otpState.attempts = 0;
-    otpState.lastSentAt = now;
-    user.pendingAuthExpiresAt = new Date(now.getTime() + otpLifetimeMs);
-    if (!windowIsActive) {
-        otpState.sendWindowStartedAt = now;
-        otpState.sendCount = 1;
-    } else {
-        otpState.sendCount += 1;
-    }
-    await otpState.save();
-    await user.save();
+    const delivery = await sendOtpForChallenge(user);
+    if (delivery.error) return res.status(delivery.status).json({error: delivery.error});
     setOtpChallengeCookie(res, user, user.pendingAuthTokenId);
-    try {
-        await sendOtpEmail(user.email, otp);
-    } catch (error) {
-        otpState.otpHash = undefined;
-        otpState.codeChallengeId = null;
-        otpState.expiresAt = null;
-        otpState.lastSentAt = null;
-        await otpState.save();
-        if (error.status === 503) return res.status(503).json({error: error.message});
-        console.error("Could not deliver a RedStore verification email.", error);
-        return res.status(502).json({error: "The verification email could not be sent. Check the email server settings and try again."});
-    }
-    return res.json({message: "A verification code was sent to your email.", expiresInSeconds: 600});
-});
+    return res.json(delivery);
+}
+
+router.post("/otp/send", otpSendLimiter, handleOtpSend);
+router.post("/resend-otp", otpSendLimiter, handleOtpSend);
 
 router.post("/otp/verify", otpVerifyLimiter, async (req, res) => {
     const code = String(req.body.otp || "").trim();

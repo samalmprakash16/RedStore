@@ -97,13 +97,16 @@
         .desktop-nav a:hover, .desktop-nav a:focus-visible, .mobile-nav a:hover { color: var(--primary); }
         .desktop-nav a:hover::after, .desktop-nav a:focus-visible::after { transform: scaleX(1); }
         .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .topbar .nav-actions { flex: 0 0 auto; gap: 10px; }
         .icon-button {
             width: 42px; height: 42px; position: relative; display: grid; place-items: center;
             border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--surface);
             transition: border-color .2s ease, color .2s ease, transform .2s ease;
         }
+        .topbar .nav-actions > .icon-button { width: 42px; height: 42px; flex: 0 0 42px; padding: 0; line-height: 1; }
         .icon-button:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
-        .icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-button svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .topbar .nav-actions > .icon-button > span[aria-hidden="true"] { display: block; line-height: 1; }
         .cart-badge {
             position: absolute; top: -4px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
             display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 999px;
@@ -117,8 +120,10 @@
         .account-button, .primary-button, .load-button { color: var(--primary-ink); background: var(--primary); box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 23%, transparent); }
         .account-button:hover, .primary-button:hover, .load-button:hover { transform: translateY(-2px); background: var(--primary-hover); }
         .account-button { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .topbar .nav-actions > .account-button { height: 42px; min-height: 42px; flex: 0 0 auto; padding: 0 12px; line-height: 1; white-space: nowrap; }
         .account-avatar { width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; color: var(--primary); background: white; font-size: 12px; font-weight: 900; }
         .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .account-icon { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .account-identity { display: grid; justify-items: start; max-width: 140px; line-height: 1.2; }
         .account-email { max-width: 140px; overflow: hidden; color: color-mix(in srgb, var(--primary-ink) 78%, transparent); font-size: 9px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
         .secondary-button { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
@@ -180,6 +185,8 @@
         .hero h1 span { color: var(--primary); }
         .hero-description { max-width: 520px; margin: 19px 0 23px; color: var(--muted); font-size: 14px; line-height: 1.8; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .hero-actions .primary-button, .hero-actions .secondary-button { display: inline-flex; height: 46px; min-height: 46px; align-items: center; justify-content: center; gap: 8px; padding: 0 24px; border-radius: 999px; line-height: 1; text-decoration: none; white-space: nowrap; }
+        .hero-actions .primary-button { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 15%, transparent); }
         .hero-stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: 30px; padding-top: 19px; border-top: 1px solid rgb(148 163 184 / 25%); }
         .hero-stat { min-width: 120px; padding-right: 20px; margin-right: 20px; border-right: 1px solid rgb(148 163 184 / 25%); }
         .hero-stat:last-child { border: 0; }
@@ -258,9 +265,10 @@
         .modal::backdrop { background: rgb(15 23 42 / 52%); backdrop-filter: blur(4px); transition: background-color .2s ease, backdrop-filter .2s ease, overlay .2s allow-discrete, display .2s allow-discrete; }
         @starting-style { .modal[open]::backdrop { background: rgb(15 23 42 / 0%); backdrop-filter: blur(0); } }
         .modal-inner { position: relative; padding: 27px; }
-        .modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 20px; line-height: 1; }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+        .modal-close { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 20px; line-height: 1; }
         .modal-close:hover { color: var(--primary); border-color: var(--primary); }
-        .view-back { min-height: 36px; margin: 0 0 16px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); font-size: 11px; font-weight: 800; }
+        .view-back { display: inline-flex; height: 38px; min-height: 38px; align-items: center; justify-content: center; margin: 0; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); font-size: 11px; font-weight: 800; line-height: 1; white-space: nowrap; }
         .view-back:hover { color: var(--primary); border-color: var(--primary); }
         .modal h2 { margin: 0 0 7px; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
         .modal-subtitle { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -287,13 +295,16 @@
         .google-auth { margin-top: 0; }
         .auth-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted); font-size: 10px; font-weight: 800; text-align: center; }
         .auth-divider::before, .auth-divider::after { height: 1px; background: var(--line); content: ""; }
-        .google-button-slot { width: 100%; min-height: 50px; color: var(--muted); font-size: 11px; text-align: center; }
-        .google-btn-wrap { position: relative; width: 100%; max-width: 400px; min-height: 50px; overflow: hidden; border-radius: 9999px; }
-        .google-btn-wrap > div, .google-btn-wrap iframe { display: block !important; width: 100% !important; max-width: none !important; }
-        .google-btn-wrap.google-button-fallback { display: flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #d1d5db; color: #111827; background: #fff; }
-        :root[data-color-mode="dark"] .google-btn-wrap.google-button-fallback { border-color: rgb(255 255 255 / 16%); color: #f9fafb; background: #111315; }
-        :root[data-color-mode="dark"] .google-btn-wrap.google-button-rendered::before { position: absolute; z-index: 2147483646; top: 50%; left: -1px; width: 42px; height: 42px; border-radius: 50%; background: #1f1f1f; content: ""; pointer-events: none; transform: translateY(-50%); }
-        :root[data-color-mode="dark"] .google-btn-wrap.google-button-rendered::after { position: absolute; z-index: 2147483647; top: 50%; left: -1px; display: grid; width: 42px; height: 42px; place-items: center; background: linear-gradient(135deg,#4285f4 0 39%,#34a853 40% 59%,#fbbc05 60% 77%,#ea4335 78%); background-clip: text; color: transparent; content: "G"; font: 800 23px/1 Arial,sans-serif; -webkit-background-clip: text; -webkit-text-fill-color: transparent; pointer-events: none; transform: translateY(-50%); }
+        .google-btn-wrap { width: 100%; min-height: 50px; }
+        .google-custom-button { position: relative; display: flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; padding: 0 50px; border: 1px solid #d1d5db; border-radius: 9999px; color: #111827; background: #fff; font: inherit; font-size: 13px; font-weight: 700; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+        .google-custom-button:hover { border-color: #c4c9d1; background: #f3f4f6; }
+        .google-custom-button:active { transform: scale(.99); }
+        .google-custom-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 42%, transparent); outline-offset: 3px; }
+        .google-custom-button svg { position: absolute; left: 17px; width: 20px; height: 20px; }
+        :root[data-color-mode="dark"] .google-custom-button { border-color: rgb(255 255 255 / 16%); color: #f9fafb; background: #111315; }
+        :root[data-color-mode="dark"] .google-custom-button:hover { border-color: rgb(255 255 255 / 25%); background: #25282b; }
+        .google-signin-message { min-height: 50px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 8px 12px; color: var(--muted); font-size: 11px; text-align: center; }
+        .google-signin-message-inline { min-height: 0; padding: 8px 4px 0; font-size: 10px; }
         .product-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
         .detail-stage { min-height: 280px; display: grid; place-items: center; border-radius: 16px; background: var(--soft-bg); }
         .detail-stage img { width: 100%; height: 280px; object-fit: contain; mix-blend-mode: multiply; }
@@ -341,6 +352,7 @@
         .cart-drawer { position: fixed; z-index: 51; top: 0; right: 0; bottom: 0; width: min(430px, 100%); display: flex; flex-direction: column; padding: 22px; background: var(--surface); box-shadow: -20px 0 60px rgb(15 23 42 / 16%); animation: drawer-in .25s ease both; }
         .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
         .drawer-head h2 { margin: 0; font-size: 21px; font-weight: 900; }
+        .drawer-head #cartClose { width: 38px; height: 38px; flex: 0 0 38px; padding: 0; line-height: 1; }
         .drawer-items { flex: 1; overflow: auto; padding: 13px 0; }
         .cart-row { display: grid; grid-template-columns: 66px 1fr auto; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line); }
         .cart-thumb { width: 66px; height: 66px; display: grid; place-items: center; border-radius: 11px; background: var(--soft-bg); }
@@ -402,10 +414,10 @@
             .desktop-nav { display: none; }
             .hamburger { display: flex; }
             .category-search { top: 68px; }
-            .account-button { min-height: 39px; padding: 0 13px; font-size: 10px; }
+            .account-button { min-height: 42px; padding: 0 12px; font-size: 10px; }
             .account-identity { max-width: 105px; }
             .account-email { max-width: 105px; }
-            .nav-actions { margin-left: auto; gap: 7px; }
+            .nav-actions { margin-left: auto; gap: 10px; }
             .hero-grid { min-height: initial; grid-template-columns: 1fr; gap: 0; padding-block: 38px 28px; }
             .hero h1 { max-width: 520px; font-size: clamp(42px, 12vw, 60px); }
             .hero-description { font-size: 12px; }
@@ -440,10 +452,16 @@
             .brand-name { font-size: 14px; }
             .brand-tagline { display: none; }
             .brand-mark { width: 34px; height: 34px; }
-            .nav-actions { gap: 3px; }
-            .icon-button, .hamburger { width: 34px; height: 34px; }
-            .account-button { min-height: 36px; padding-inline: 7px; font-size: 9px; }
-            .account-identity { max-width: 72px; }
+            .nav-actions { gap: 10px; }
+            .hamburger { width: 42px; height: 42px; flex: 0 0 42px; }
+            .topbar .nav-actions > .account-button { width: 42px; flex: 0 0 42px; padding: 0; }
+            .account-icon { display: block; }
+            .account-avatar:not([hidden]) + .account-icon { display: none; }
+            .account-identity { display: none; }
+            .brand { min-width: 0; flex: 0 1 auto; }
+            .brand-mark { width: 30px; height: 30px; }
+            .brand-name { max-width: 68px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+            .brand-tagline { display: none; }
             .account-email { display: none; }
             .product-grid { gap: 8px; }
             .product-visual { height: 128px; }
@@ -481,6 +499,7 @@
                 </button>
                 <button class="account-button" id="accountOpen" type="button" aria-label="Account">
                     <span class="account-avatar" id="accountAvatar" hidden><span id="accountInitial">A</span><img id="accountAvatarImage" alt="" hidden></span>
+                    <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
                     <span class="account-identity"><span id="accountName">Account</span><span class="account-email" id="accountEmail" hidden></span></span>
                 </button>
                 <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -575,13 +594,12 @@
     </aside>
 
     <dialog class="modal" id="wishlistDialog" aria-label="Saved products">
-        <div class="modal-inner"><button class="view-back" type="button" data-view-back="wishlistDialog">← Back</button><button class="modal-close" type="button" data-close="wishlistDialog" aria-label="Close wishlist">×</button><h2>Saved products</h2><p class="modal-subtitle">Your wishlist is saved to your account.</p><div id="wishlistItems"></div></div>
+        <div class="modal-inner"><div class="modal-header"><button class="view-back" type="button" data-view-back="wishlistDialog">← Back</button><button class="modal-close" type="button" data-close="wishlistDialog" aria-label="Close wishlist">×</button></div><h2>Saved products</h2><p class="modal-subtitle">Your wishlist is saved to your account.</p><div id="wishlistItems"></div></div>
     </dialog>
 
     <dialog class="modal" id="checkoutDialog" aria-label="Cash on delivery checkout">
         <div class="modal-inner">
-            <button class="view-back" type="button" data-view-back="checkoutDialog">← Back</button>
-            <button class="modal-close" type="button" data-close="checkoutDialog" aria-label="Close checkout">×</button>
+            <div class="modal-header"><button class="view-back" type="button" data-view-back="checkoutDialog">← Back</button><button class="modal-close" type="button" data-close="checkoutDialog" aria-label="Close checkout">×</button></div>
             <h2>Delivery details</h2><p class="modal-subtitle">Place your order with cash on delivery. Stock and prices are verified before it is saved.</p>
             <form class="form-grid checkout-grid" id="checkoutForm">
                 <label>Full name<input name="fullName" autocomplete="name" maxlength="100" required></label>
@@ -599,13 +617,12 @@
     </dialog>
 
     <dialog class="modal" id="productDialog" aria-label="Product details">
-        <div class="modal-inner"><button class="view-back" type="button" data-view-back="productDialog">← Back</button><button class="modal-close" type="button" data-close="productDialog" aria-label="Close details">×</button><div id="productDetail"></div></div>
+        <div class="modal-inner"><div class="modal-header"><button class="view-back" type="button" data-view-back="productDialog">← Back</button><button class="modal-close" type="button" data-close="productDialog" aria-label="Close details">×</button></div><div id="productDetail"></div></div>
     </dialog>
 
     <dialog class="modal" id="accountDialog" aria-label="Account login and registration">
         <div class="modal-inner">
-            <button class="view-back" type="button" data-view-back="accountDialog">← Back</button>
-            <button class="modal-close" type="button" data-close="accountDialog" aria-label="Close account">×</button>
+            <div class="modal-header"><button class="view-back" type="button" data-view-back="accountDialog">← Back</button><button class="modal-close" type="button" data-close="accountDialog" aria-label="Close account">×</button></div>
             <div class="auth-brand"><span class="brand-mark" aria-hidden="true">R</span><span>RedStore Account</span></div>
             <div class="auth-column">
                 <div class="auth-switch" id="authSwitch" role="tablist">
@@ -636,7 +653,13 @@
                 </section>
                 <div class="google-auth" id="googleAuthPanel">
                     <div class="auth-divider" aria-hidden="true">OR</div>
-                    <div class="google-button-slot google-btn-wrap" id="googleSignInBtn" role="group" aria-label="Continue with Google">Loading Google sign-in…</div>
+                    <div class="google-btn-wrap" id="googleSignInBtn">
+                        <button class="google-custom-button" id="googleSignInTrigger" type="button" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.44a5.51 5.51 0 0 1-2.39 3.62v3.01h3.87c2.27-2.09 3.57-5.17 3.57-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.93l-3.87-3.01c-1.08.72-2.46 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.25 14.24a7.2 7.2 0 0 1 0-4.48v-3.1h-4a12 12 0 0 0 0 10.68l4-3.1Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44A11.52 11.52 0 0 0 12 0 12 12 0 0 0 1.25 6.66l4 3.1C6.2 6.87 8.86 4.75 12 4.75Z"/></svg>
+                            <span>Continue with Google</span>
+                        </button>
+                        <p class="google-signin-message" id="googleSignInMessage" role="status" aria-live="polite">Loading Google sign-in…</p>
+                    </div>
                 </div>
             </div>
             <section id="otpPanel" hidden>
@@ -657,8 +680,7 @@
 
     <dialog class="modal settings-modal" id="settingsDialog" aria-label="Store settings">
         <div class="modal-inner">
-            <button class="view-back" type="button" data-view-back="settingsDialog">← Back</button>
-            <button class="modal-close" type="button" data-close="settingsDialog" aria-label="Close settings">×</button>
+            <div class="modal-header"><button class="view-back" type="button" data-view-back="settingsDialog">← Back</button><button class="modal-close" type="button" data-close="settingsDialog" aria-label="Close settings">×</button></div>
             <h2 class="settings-title">Settings</h2>
             <p class="modal-subtitle">Personalize RedStore and get help from our team.</p>
             <section class="settings-section" aria-labelledby="appearanceHeading">
@@ -718,8 +740,7 @@
 
     <dialog class="modal" id="vendorDialog" aria-label="Private Admin Panel">
         <div class="modal-inner">
-            <button class="view-back" type="button" data-view-back="vendorDialog">← Back</button>
-            <button class="modal-close" type="button" data-close="vendorDialog" aria-label="Close Admin Panel">×</button>
+            <div class="modal-header"><button class="view-back" type="button" data-view-back="vendorDialog">← Back</button><button class="modal-close" type="button" data-close="vendorDialog" aria-label="Close Admin Panel">×</button></div>
             <h2>Admin Panel</h2><p class="modal-subtitle">Add business-owner products. Category and brand scale are classified automatically unless you choose an override. Hosted HTTPS media works on Vercel; local uploads work only when running the server locally.</p>
             <form class="form-grid vendor-grid" id="vendorForm" enctype="multipart/form-data">
                 <label>Product name<input name="name" maxlength="120" required></label>
@@ -797,8 +818,7 @@
         const initialCategory=initialParams.get("category");
         const initialBrandScale=initialParams.get("brandScale");
         const state = {category:categories[initialCategory]?initialCategory:"sports",colorMode:"light",query:String(initialParams.get("q")||"").trim().slice(0,180),brandName:String(initialParams.get("brandName")||"").trim().slice(0,120),brandScale:brandScaleOptions.some(([scale])=>scale===initialBrandScale)?initialBrandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),wishlist:new Set(),selectedProduct:null,user:null,developer:false,themeSaving:false,googleSigningIn:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
-        let googleClientId = "", googleRenderedTheme = "", googleButtonResizeObserver = null;
-        let googleRenderedWidth = 0, googleButtonReady = false;
+        let googleClientId = "", googleButtonReady = false, googlePromptTimer = null;
         const $ = id => document.getElementById(id);
         const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
         const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:0});
@@ -1216,7 +1236,14 @@
             $("googleAuthPanel").hidden=false;
             $("loginMessage").textContent="";$("loginMessage").classList.remove("success");
             $("registerMessage").textContent="";$("registerMessage").classList.remove("success");
-            $("otpMessage").textContent="";
+            $("otpMessage").textContent="";$("otpMessage").classList.remove("success");
+        }
+        function showOtpVerification(email,message="") {
+            setAuthTab(false);
+            $("loginPanel").hidden=true;$("registerPanel").hidden=true;
+            $("googleAuthPanel").hidden=true;$("otpPanel").hidden=false;
+            $("otpEmail").textContent=email;$("otpForm").reset();
+            $("otpMessage").textContent=message;$("otpMessage").classList.toggle("success",Boolean(message));
         }
         function showAccount(user) {
             const previousUserId=String(state.user?.id||"");
@@ -1307,7 +1334,7 @@
         }
         async function sendOtpCode() {
             const button=$("resendOtpButton");button.disabled=true;$("otpMessage").textContent="Sending a verification code…";$("otpMessage").classList.remove("success");
-            try {const result=await api("/auth/otp/send",{method:"POST"});$("otpMessage").textContent=result.message;$("otpMessage").classList.add("success");startOtpCooldown();}
+            try {const result=await api("/auth/resend-otp",{method:"POST"});$("otpMessage").textContent=result.message;$("otpMessage").classList.add("success");startOtpCooldown();}
             catch(error){$("otpMessage").textContent=error.message;button.disabled=false;}
         }
         async function authSubmit(form,endpoint,messageId) {
@@ -1318,12 +1345,11 @@
             try {
                 const result=await api(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
                 if(endpoint==="/auth/register"){
-                    form.reset();$("loginForm").elements.email.value=result.user.email;setAuthTab(false);
-                    $("loginMessage").textContent="Account created. Sign in with your password to receive an email verification code.";
-                    $("loginMessage").classList.add("success");return;
+                    form.reset();$("loginForm").elements.email.value=result.email||result.user.email;
+                    showOtpVerification(result.email||result.user.email,result.message);
+                    startOtpCooldown();$("otpForm").elements.otp.focus();return;
                 }
-                $("loginPanel").hidden=true;$("registerPanel").hidden=true;$("authSwitch").hidden=true;$("googleAuthPanel").hidden=true;$("otpPanel").hidden=false;
-                $("otpEmail").textContent=result.email;$("otpForm").reset();$("otpMessage").textContent="";
+                showOtpVerification(result.email);
                 await sendOtpCode();
             } catch(error){$(messageId).textContent=error.message;}finally{button.disabled=false;}
         }
@@ -1334,40 +1360,48 @@
         }
         async function googleSignIn(credential) {
             if(state.googleSigningIn)return;
-            state.googleSigningIn=true;$("googleSignInBtn").setAttribute("aria-busy","true");
+            clearTimeout(googlePromptTimer);googlePromptTimer=null;
+            state.googleSigningIn=true;$("googleSignInTrigger").disabled=true;$("googleSignInTrigger").setAttribute("aria-busy","true");
             try {
                 const result=await api("/auth/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential,remember:$("loginForm").elements.remember.checked})});
                 showAccount(result.user);closeOverlay("accountDialog");toast("Signed in with Google.");
             } catch(error){$("loginMessage").textContent=error.message;$("registerMessage").textContent=error.message;}
-            finally {state.googleSigningIn=false;$("googleSignInBtn").removeAttribute("aria-busy");}
+            finally {state.googleSigningIn=false;$("googleSignInTrigger").disabled=false;$("googleSignInTrigger").removeAttribute("aria-busy");}
         }
-        function renderGoogleSignInButton(measuredWidth) {
-            const wrapper=$("googleSignInBtn");
+        function renderGoogleSignInButton() {
             if(!googleButtonReady||!window.google?.accounts?.id||!$("accountDialog").open||$("googleAuthPanel").hidden)return;
-            const availableWidth=Number.isFinite(measuredWidth)?measuredWidth:wrapper.getBoundingClientRect().width;
-            if(availableWidth<=0)return;
-            const width=Math.max(120,Math.min(400,Math.round(availableWidth)));
-            const theme=state.colorMode==="dark"?"filled_black":"outline";
-            if(width===googleRenderedWidth&&theme===googleRenderedTheme&&wrapper.querySelector("iframe"))return;
-            wrapper.replaceChildren();
-            wrapper.classList.remove("google-button-fallback");
-            wrapper.classList.remove("google-button-rendered");
+            $("googleSignInTrigger").hidden=false;
+            $("googleSignInMessage").hidden=true;
+        }
+        function showGoogleSignInMessage(message,keepButtonVisible=false) {
+            $("googleSignInTrigger").hidden=!keepButtonVisible;
+            const status=$("googleSignInMessage");
+            status.textContent=message;
+            status.classList.toggle("google-signin-message-inline",keepButtonVisible);
+            status.hidden=false;
+        }
+        function startGoogleSignIn() {
+            if(!googleButtonReady||state.googleSigningIn||googlePromptTimer)return;
+            $("googleSignInMessage").hidden=true;
+            const button=$("googleSignInTrigger");
+            button.disabled=true;button.setAttribute("aria-busy","true");
+            googlePromptTimer=setTimeout(()=>{
+                googlePromptTimer=null;button.disabled=false;button.removeAttribute("aria-busy");
+                showGoogleSignInMessage("Google sign-in didn't complete. Please try again or use email and password.",true);
+            },15000);
             try {
-                window.google.accounts.id.renderButton(wrapper,{theme,shape:"pill",size:"large",text:"continue_with",width});
-                wrapper.classList.add("google-button-rendered");
-                googleRenderedWidth=width;googleRenderedTheme=theme;
+                window.google.accounts.id.prompt();
             } catch(error) {
-                wrapper.textContent="Google sign-in is unavailable. Please try again later.";
-                wrapper.classList.remove("google-button-rendered");
-                wrapper.classList.add("google-button-fallback");
-                console.warn("Google sign-in button could not be rendered:",error.message);
+                clearTimeout(googlePromptTimer);googlePromptTimer=null;button.disabled=false;button.removeAttribute("aria-busy");
+                showGoogleSignInMessage("Google sign-in is unavailable. Please try again later.");
+                console.warn("Google sign-in prompt could not be opened:",error.message);
             }
         }
         async function initializeGoogleSignIn() {
-            const button=$("googleSignInBtn");
+            const button=$("googleSignInTrigger");
             try {
                 ({googleClientId}=await api("/auth/config"));
-                if(!googleClientId){button.textContent="Google sign-in is not configured.";button.classList.add("google-button-fallback");return;}
+                if(!googleClientId){showGoogleSignInMessage("Google sign-in is not configured.");return;}
                 const googleDebug=location.hostname==="localhost"||location.hostname==="127.0.0.1"||new URLSearchParams(location.search).get("debug")==="google";
                 if(googleDebug){
                     const maskedClientId=googleClientId.length>20?`${googleClientId.slice(0,8)}…${googleClientId.slice(-12)}`:`${googleClientId.slice(0,3)}…`;
@@ -1382,16 +1416,13 @@
                         script.addEventListener("error",()=>{clearTimeout(timeout);reject(new Error("Google sign-in could not be loaded."));},{once:true});
                     });
                 }
-                window.google.accounts.id.initialize({client_id:googleClientId,callback:response=>{
+                window.google.accounts.id.initialize({client_id:googleClientId,use_fedcm_for_prompt:true,callback:response=>{
                     if(response.credential)googleSignIn(response.credential);
-                    else $("loginMessage").textContent="Google did not return a sign-in credential. Please try again.";
+                    else {clearTimeout(googlePromptTimer);googlePromptTimer=null;$("googleSignInTrigger").disabled=false;$("googleSignInTrigger").removeAttribute("aria-busy");showGoogleSignInMessage("Google did not return a sign-in credential. Please try again.",true);}
                 }});
                 googleButtonReady=true;
-                googleButtonResizeObserver=new ResizeObserver(entries=>renderGoogleSignInButton(entries[0]?.contentRect.width));
-                googleButtonResizeObserver.observe(button);
-                window.addEventListener("resize",()=>renderGoogleSignInButton());
                 requestAnimationFrame(()=>renderGoogleSignInButton());
-            } catch(error){button.textContent="Google sign-in is unavailable. Please try again later.";button.classList.add("google-button-fallback");console.warn("Google sign-in could not be initialized:",error.message);}
+            } catch(error){showGoogleSignInMessage("Google sign-in is unavailable. Please try again later.");console.warn("Google sign-in could not be initialized:",error.message);}
         }
         function disableGoogleAutoSelect() {
             window.google?.accounts?.id?.disableAutoSelect();
@@ -1492,6 +1523,7 @@
         $("darkModeButton").addEventListener("click",()=>chooseColorMode("dark"));
         $("feedbackForm").addEventListener("submit",event=>{event.preventDefault();submitFeedback(event.currentTarget);});
         $("authSwitch").addEventListener("click",event=>{if(event.target.id==="loginTab")setAuthTab(false);if(event.target.id==="registerTab")setAuthTab(true);});
+        $("googleSignInTrigger").addEventListener("click",startGoogleSignIn);
         $("loginForm").addEventListener("submit",event=>{event.preventDefault();authSubmit(event.currentTarget,"/auth/login","loginMessage");});
         $("registerForm").addEventListener("submit",event=>{event.preventDefault();authSubmit(event.currentTarget,"/auth/register","registerMessage");});
         $("otpForm").addEventListener("submit",event=>{event.preventDefault();verifyOtp(event.currentTarget);});
