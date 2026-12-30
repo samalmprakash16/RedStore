@@ -45,6 +45,7 @@ app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
 app.use(helmet({
     crossOriginOpenerPolicy: {policy: "same-origin-allow-popups"},
+    referrerPolicy: {policy: "strict-origin-when-cross-origin"},
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],

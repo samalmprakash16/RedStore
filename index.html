@@ -1101,6 +1101,11 @@
             try {
                 const {googleClientId}=await api("/auth/config");
                 if(!googleClientId){button.textContent="Google sign-in is not configured.";return;}
+                const googleDebug=location.hostname==="localhost"||location.hostname==="127.0.0.1"||new URLSearchParams(location.search).get("debug")==="google";
+                if(googleDebug){
+                    const maskedClientId=googleClientId.length>20?`${googleClientId.slice(0,8)}…${googleClientId.slice(-12)}`:`${googleClientId.slice(0,3)}…`;
+                    console.debug("[RedStore Google GSI]",{clientId:maskedClientId,origin:window.location.origin});
+                }
                 if(!window.google?.accounts?.id){
                     await new Promise((resolve,reject)=>{
                         const script=document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
