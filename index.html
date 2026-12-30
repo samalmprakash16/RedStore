@@ -255,17 +255,11 @@
         .google-auth { margin-top: 0; }
         .auth-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted); font-size: 10px; font-weight: 800; text-align: center; }
         .auth-divider::before, .auth-divider::after { height: 1px; background: var(--line); content: ""; }
-        .google-button-slot { display: flex; justify-content: center; align-items: center; min-height: 48px; color: var(--muted); font-size: 11px; text-align: center; }
-        .google-btn-wrap { position: relative; display: flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; overflow: hidden; padding: 0 48px; border: 1px solid #d1d5db; border-radius: 9999px; color: #111827; background: #ffffff; font-size: 12px; font-weight: 700; text-align: center; transition: background-color .16s ease, border-color .16s ease; appearance: none; }
-        .google-btn-wrap:hover { background: #f3f4f6; }
-        .google-btn-wrap:active { background: #e5e7eb; }
-        .google-btn-wrap:disabled { cursor: default; opacity: 1; }
-        .google-btn-wrap.google-button-fallback { padding-inline: 14px; }
-        .google-button-label { display: block; width: 100%; text-align: center; white-space: nowrap; }
-        .google-mark { position: absolute; left: 17px; width: 20px; height: 20px; }
-        :root[data-color-mode="dark"] .google-btn-wrap { border-color: rgb(255 255 255 / 16%); color: #f9fafb; background: #111315; }
-        :root[data-color-mode="dark"] .google-btn-wrap:hover { background: #1b1d20; }
-        :root[data-color-mode="dark"] .google-btn-wrap:active { background: #24272b; }
+        .google-button-slot { width: 100%; min-height: 50px; color: var(--muted); font-size: 11px; text-align: center; }
+        .google-btn-wrap { width: 100%; max-width: 400px; min-height: 50px; overflow: hidden; border-radius: 9999px; }
+        .google-btn-wrap > div, .google-btn-wrap iframe { display: block !important; width: 100% !important; max-width: none !important; }
+        .google-btn-wrap.google-button-fallback { display: flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #d1d5db; color: #111827; background: #fff; }
+        :root[data-color-mode="dark"] .google-btn-wrap.google-button-fallback { border-color: rgb(255 255 255 / 16%); color: #f9fafb; background: #111315; }
         .product-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
         .detail-stage { min-height: 280px; display: grid; place-items: center; border-radius: 16px; background: var(--soft-bg); }
         .detail-stage img { width: 100%; height: 280px; object-fit: contain; mix-blend-mode: multiply; }
@@ -555,7 +549,7 @@
                 </section>
                 <div class="google-auth" id="googleAuthPanel">
                     <div class="auth-divider" aria-hidden="true">OR</div>
-                    <button class="google-button-slot google-btn-wrap" id="googleSignInBtn" type="button" aria-label="Continue with Google" disabled>Loading Google sign-in…</button>
+                    <div class="google-button-slot google-btn-wrap" id="googleSignInBtn" role="group" aria-label="Continue with Google">Loading Google sign-in…</div>
                 </div>
             </div>
             <section id="otpPanel" hidden>
@@ -713,7 +707,8 @@
         const brandScaleLabels = {"small-scale":"Small-Scale",d2c:"D2C",mainstream:"Mainstream",luxury:"Luxury"};
         const brandScaleOptions = [["","All brands"],["small-scale","Small-Scale"],["d2c","D2C"],["mainstream","Mainstream"],["luxury","Luxury"]];
         const state = {category:"sports",colorMode:"light",query:"",brandName:"",brandScale:"",brands:[],brandRequest:0,page:1,total:0,hasMore:false,loading:false,request:0,products:new Map(),cart:new Map(),user:null,developer:false,themeSaving:false,googleSigningIn:false,toastTimer:null,overlays:[],rotationFrames:[],rotationAngle:0,rotationTimer:null};
-        let googleClientId = "";
+        let googleClientId = "", googleRenderedTheme = "", googleButtonResizeObserver = null;
+        let googleRenderedWidth = 0, googleButtonReady = false;
         const $ = id => document.getElementById(id);
         const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
         const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:0});
@@ -791,6 +786,7 @@
             $("lightModeButton").setAttribute("aria-pressed",String(state.colorMode==="light"));
             $("darkModeButton").setAttribute("aria-pressed",String(state.colorMode==="dark"));
             document.querySelector('meta[name="theme-color"]').setAttribute("content",state.colorMode==="dark"?"#0f172a":"#fff8f6");
+            renderGoogleSignInButton();
         }
         function setTheme(id) {
             const key=categories[id]?id:"sports", data=categories[key];
@@ -1110,6 +1106,25 @@
             } catch(error){$("loginMessage").textContent=error.message;$("registerMessage").textContent=error.message;}
             finally {state.googleSigningIn=false;$("googleSignInBtn").removeAttribute("aria-busy");}
         }
+        function renderGoogleSignInButton(measuredWidth) {
+            const wrapper=$("googleSignInBtn");
+            if(!googleButtonReady||!window.google?.accounts?.id||!$("accountDialog").open||$("googleAuthPanel").hidden)return;
+            const availableWidth=Number.isFinite(measuredWidth)?measuredWidth:wrapper.getBoundingClientRect().width;
+            if(availableWidth<=0)return;
+            const width=Math.max(120,Math.min(400,Math.round(availableWidth)));
+            const theme=state.colorMode==="dark"?"filled_black":"outline";
+            if(width===googleRenderedWidth&&theme===googleRenderedTheme&&wrapper.querySelector("iframe"))return;
+            wrapper.replaceChildren();
+            wrapper.classList.remove("google-button-fallback");
+            try {
+                window.google.accounts.id.renderButton(wrapper,{theme,shape:"pill",size:"large",text:"continue_with",width});
+                googleRenderedWidth=width;googleRenderedTheme=theme;
+            } catch(error) {
+                wrapper.textContent="Google sign-in is unavailable. Please try again later.";
+                wrapper.classList.add("google-button-fallback");
+                console.warn("Google sign-in button could not be rendered:",error.message);
+            }
+        }
         async function initializeGoogleSignIn() {
             const button=$("googleSignInBtn");
             try {
@@ -1133,19 +1148,12 @@
                     if(response.credential)googleSignIn(response.credential);
                     else $("loginMessage").textContent="Google did not return a sign-in credential. Please try again.";
                 }});
-                button.innerHTML='<svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.37 14.97 1.5 12 1.5c-4.3 0-7.99 2.47-9.82 6.07l3.66 2.84C6.71 7.11 9.14 5.38 12 5.38z"/></svg><span class="google-button-label">Continue with Google</span>';
-                button.disabled=false;
+                googleButtonReady=true;
+                googleButtonResizeObserver=new ResizeObserver(entries=>renderGoogleSignInButton(entries[0]?.contentRect.width));
+                googleButtonResizeObserver.observe(button);
+                window.addEventListener("resize",()=>renderGoogleSignInButton());
+                requestAnimationFrame(()=>renderGoogleSignInButton());
             } catch(error){button.textContent="Google sign-in is unavailable. Please try again later.";button.classList.add("google-button-fallback");console.warn("Google sign-in could not be initialized:",error.message);}
-        }
-        function startGoogleSignIn() {
-            if(!googleClientId||!window.google?.accounts?.id)return;
-            $("loginMessage").textContent="";$("registerMessage").textContent="";
-            window.google.accounts.id.prompt(notification=>{
-                if(notification.isNotDisplayed()){
-                    const message="Google sign-in could not be opened. Check that this site is authorized in your Google client settings.";
-                    $("loginMessage").textContent=message;$("registerMessage").textContent=message;
-                }
-            });
         }
         function disableGoogleAutoSelect() {
             window.google?.accounts?.id?.disableAutoSelect();
@@ -1227,7 +1235,7 @@
         $("cartOpen").addEventListener("click",openCart);$("cartClose").addEventListener("click",closeCart);$("cartShade").addEventListener("click",closeCart);
         $("cartItems").addEventListener("click",event=>{const remove=event.target.closest("[data-remove]");if(remove){state.cart.delete(remove.dataset.remove);renderCart();return;}const quantity=event.target.closest("[data-quantity]");if(quantity){const id=quantity.dataset.id,item=state.cart.get(id);if(!item)return;const next=item.quantity+Number(quantity.dataset.quantity);if(next<=0)state.cart.delete(id);else if(next<=Number(item.product.stockCount))state.cart.set(id,{...item,quantity:next});else toast("Only the available stock can be added.",true);renderCart();}});
         $("checkoutButton").addEventListener("click",()=>toast("Checkout is not enabled yet."));
-        $("accountOpen").addEventListener("click",()=>{showOverlay("accountDialog");if(state.user)showAccount(state.user);else{$("authSwitch").hidden=false;setAuthTab(false);}});
+        $("accountOpen").addEventListener("click",()=>{showOverlay("accountDialog");if(state.user)showAccount(state.user);else{$("authSwitch").hidden=false;setAuthTab(false);requestAnimationFrame(()=>renderGoogleSignInButton());}});
         $("adminPanelOpen").addEventListener("click",()=>{if(!state.developer){toast("Admin access is required.",true);return;}$("vendorMessage").textContent="";showOverlay("vendorDialog");});
         $("settingsOpen").addEventListener("click",openSettings);
         $("lightModeButton").addEventListener("click",()=>chooseColorMode("light"));
@@ -1241,7 +1249,6 @@
         $("otpBackButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch(error){console.warn("Could not clear the pending sign-in attempt:",error.message);}clearInterval(otpCountdownInterval);otpCountdownInterval=null;setAuthTab(false);});
         $("logoutButton").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});disableGoogleAutoSelect();state.user=null;state.developer=false;showAccount(null);$("authSwitch").hidden=false;setAuthTab(false);toast("Signed out.");}catch(error){toast(error.message,true);}});
         $("deleteAccountButton").addEventListener("click",deleteAccount);
-        $("googleSignInBtn").addEventListener("click",startGoogleSignIn);
         $("vendorForm").addEventListener("submit",event=>{event.preventDefault();submitVendor(event.currentTarget);});
         document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeDialog(button.dataset.close)));
         document.querySelectorAll("[data-view-back]").forEach(button=>button.addEventListener("click",()=>closeOverlay(button.dataset.viewBack)));
